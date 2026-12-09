@@ -6,7 +6,7 @@ import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import axios from "axios";
 import createServer from "@inertiajs/react/server";
 import { renderToString } from "react-dom/server";
-// \0rolldown/runtime.js
+//#region \0rolldown/runtime.js
 var __defProp = Object.defineProperty;
 var __exportAll = (all, no_symbols) => {
 	let target = {};
@@ -17,7 +17,8 @@ var __exportAll = (all, no_symbols) => {
 	if (!no_symbols) __defProp(target, Symbol.toStringTag, { value: "Module" });
 	return target;
 };
-// resources/js/components/admin/AdminSidebar.jsx
+//#endregion
+//#region resources/js/components/admin/AdminSidebar.jsx
 function AdminSidebar({ isOpen, onClose }) {
 	const { url, props } = usePage();
 	const currentPath = url.split("?")[0];
@@ -330,7 +331,8 @@ function AdminSidebar({ isOpen, onClose }) {
 		]
 	})] });
 }
-// resources/js/components/common/NotificationDropdown.jsx
+//#endregion
+//#region resources/js/components/common/NotificationDropdown.jsx
 function NotificationDropdown() {
 	const { props } = usePage();
 	const serverNotifications = (props.notifications || {
@@ -523,7 +525,8 @@ function NotificationDropdown() {
 		})]
 	});
 }
-// resources/js/components/admin/AdminNavbar.jsx
+//#endregion
+//#region resources/js/components/admin/AdminNavbar.jsx
 function AdminNavbar({ onToggleSidebar }) {
 	const { url, props } = usePage();
 	const currentPath = url.split("?")[0];
@@ -651,7 +654,8 @@ function AdminNavbar({ onToggleSidebar }) {
 		})]
 	});
 }
-// resources/js/components/common/ContentLoader.jsx
+//#endregion
+//#region resources/js/components/common/ContentLoader.jsx
 function ContentLoader() {
 	const [loading, setLoading] = useState(false);
 	useEffect(() => {
@@ -700,7 +704,8 @@ function ContentLoader() {
 		})
 	});
 }
-// resources/js/layouts/AdminLayout.jsx
+//#endregion
+//#region resources/js/layouts/AdminLayout.jsx
 function AdminLayout({ children }) {
 	const [sidebarOpen, setSidebarOpen] = useState(false);
 	const { flash } = usePage().props;
@@ -732,7 +737,8 @@ function AdminLayout({ children }) {
 		})]
 	});
 }
-// resources/js/Pages/admin/Dashboard.jsx
+//#endregion
+//#region resources/js/Pages/admin/Dashboard.jsx
 var Dashboard_exports$1 = /* @__PURE__ */ __exportAll({ default: () => Dashboard$1 });
 function Dashboard$1({ stats = {}, recentProducts = [], recentEnquiries = [] }) {
 	const totalProducts = stats.totalProducts ?? 0;
@@ -1159,7 +1165,8 @@ function Dashboard$1({ stats = {}, recentProducts = [], recentEnquiries = [] }) 
 		]
 	}) });
 }
-// resources/js/Pages/admin/category/CategoryForm.jsx
+//#endregion
+//#region resources/js/Pages/admin/category/CategoryForm.jsx
 var CategoryForm_exports = /* @__PURE__ */ __exportAll({ default: () => CategoryForm });
 var ucfirst$1 = (str) => {
 	if (!str) return "";
@@ -1382,7 +1389,8 @@ function CategoryForm({ category = null, parentCategories = [] }) {
 		})]
 	}) });
 }
-// resources/js/components/common/ConfirmModal.jsx
+//#endregion
+//#region resources/js/components/common/ConfirmModal.jsx
 function ConfirmModal({ isOpen, onClose, onConfirm, title = "Confirm Action", message = "Are you sure you want to proceed? This action cannot be undone.", confirmText = "Confirm", cancelText = "Cancel", loadingText = null, isDanger = true, isLoading = false, icon = null, children = null }) {
 	useEffect(() => {
 		if (!isOpen) return;
@@ -1461,7 +1469,8 @@ function ConfirmModal({ isOpen, onClose, onConfirm, title = "Confirm Action", me
 		})]
 	});
 }
-// resources/js/components/common/SearchBar.jsx
+//#endregion
+//#region resources/js/components/common/SearchBar.jsx
 /**
 * Standard Reusable SearchBar component for all Ciplon MR & Admin pages.
 *
@@ -1506,7 +1515,8 @@ function SearchBar({ value = "", onChange, onClear, placeholder = "Search...", c
 		]
 	});
 }
-// resources/js/Pages/admin/category/CategoryList.jsx
+//#endregion
+//#region resources/js/Pages/admin/category/CategoryList.jsx
 var CategoryList_exports = /* @__PURE__ */ __exportAll({ default: () => CategoryList });
 function CategoryList({ categories: paginatedCategories, filters = {} }) {
 	const categories = Array.isArray(paginatedCategories) ? paginatedCategories : paginatedCategories?.data || [];
@@ -1905,7 +1915,8 @@ function CategoryList({ categories: paginatedCategories, filters = {} }) {
 		]
 	}) });
 }
-// resources/js/Pages/admin/enquiry/EnquiryIndex.jsx
+//#endregion
+//#region resources/js/Pages/admin/enquiry/EnquiryIndex.jsx
 var EnquiryIndex_exports = /* @__PURE__ */ __exportAll({ default: () => EnquiryIndex });
 function EnquiryIndex({ enquiries = {}, stats = {}, filters = {} }) {
 	const [searchTerm, setSearchTerm] = useState(filters.search || "");
@@ -2346,7 +2357,8 @@ function EnquiryIndex({ enquiries = {}, stats = {}, filters = {} }) {
 		isLoading: isDeleting
 	})] });
 }
-// resources/js/Pages/admin/product/ProductDetails.jsx
+//#endregion
+//#region resources/js/Pages/admin/product/ProductDetails.jsx
 var ProductDetails_exports = /* @__PURE__ */ __exportAll({ default: () => ProductDetails });
 var capitalizeFirst$1 = (text) => {
 	if (!text || typeof text !== "string") return text;
@@ -2687,7 +2699,8 @@ function ProductDetails({ product }) {
 		]
 	}) });
 }
-// resources/js/utils/media.js
+//#endregion
+//#region resources/js/utils/media.js
 /**
 * Resolve a product or media image object/string into a displayable URL.
 * Prefers the backend-resolved `url` (e.g. Cloudflare R2 public URL or static `/images/...` path),
@@ -2714,7 +2727,8 @@ function resolveProductImageUrl(product, fallback = null) {
 	if (!product) return fallback;
 	return product.imageUrl || product.image_url || product.image || resolveImageUrl(product.primary_image) || resolveImageUrl(product.primaryImage) || (Array.isArray(product.images) && product.images.length > 0 ? resolveImageUrl(product.images[0]) : null) || fallback;
 }
-// resources/js/Pages/admin/product/ProductForm.jsx
+//#endregion
+//#region resources/js/Pages/admin/product/ProductForm.jsx
 var ProductForm_exports = /* @__PURE__ */ __exportAll({ default: () => ProductForm });
 var FieldError$1 = ({ message }) => {
 	if (!message) return null;
@@ -3744,7 +3758,8 @@ function ProductForm({ product = null, categories: propCategories = [] }) {
 		})]
 	}) });
 }
-// resources/js/Pages/admin/product/ProductList.jsx
+//#endregion
+//#region resources/js/Pages/admin/product/ProductList.jsx
 var ProductList_exports = /* @__PURE__ */ __exportAll({ default: () => ProductList });
 function ProductList({ products: paginatedProducts, categories: initialCategories = [], filters = {} }) {
 	const products = Array.isArray(paginatedProducts) ? paginatedProducts : paginatedProducts?.data || [];
@@ -4295,7 +4310,8 @@ function ProductList({ products: paginatedProducts, categories: initialCategorie
 		]
 	}) });
 }
-// resources/js/Pages/admin/roles/RoleForm.jsx
+//#endregion
+//#region resources/js/Pages/admin/roles/RoleForm.jsx
 var RoleForm_exports = /* @__PURE__ */ __exportAll({ default: () => RoleForm });
 function RoleForm({ isEdit = false, role = null, groupedPermissions = {} }) {
 	const isSuperAdmin = role?.name === "super_admin";
@@ -4466,7 +4482,8 @@ function RoleForm({ isEdit = false, role = null, groupedPermissions = {} }) {
 		})]
 	}) });
 }
-// resources/js/Pages/admin/roles/RoleList.jsx
+//#endregion
+//#region resources/js/Pages/admin/roles/RoleList.jsx
 var RoleList_exports = /* @__PURE__ */ __exportAll({ default: () => RoleList });
 function RoleList({ roles = [] }) {
 	const [deletingRole, setDeletingRole] = useState(null);
@@ -4596,7 +4613,8 @@ function RoleList({ roles = [] }) {
 		isLoading: isDeleting
 	})] });
 }
-// resources/js/Pages/admin/settings/Settings.jsx
+//#endregion
+//#region resources/js/Pages/admin/settings/Settings.jsx
 var Settings_exports = /* @__PURE__ */ __exportAll({ default: () => Settings$1 });
 function Settings$1({ grouped = {}, settings: initialSettings = {} }) {
 	const { errors = {} } = usePage().props;
@@ -5382,7 +5400,8 @@ function Settings$1({ grouped = {}, settings: initialSettings = {} }) {
 		]
 	}) });
 }
-// resources/js/Pages/admin/staff/StaffForm.jsx
+//#endregion
+//#region resources/js/Pages/admin/staff/StaffForm.jsx
 var StaffForm_exports = /* @__PURE__ */ __exportAll({ default: () => StaffForm });
 var capitalizeWords$1 = (str) => {
 	if (!str || typeof str !== "string") return "";
@@ -5547,7 +5566,8 @@ function StaffForm({ isEdit = false, staff = null, roles = [] }) {
 		})
 	}) });
 }
-// resources/js/Pages/admin/staff/StaffList.jsx
+//#endregion
+//#region resources/js/Pages/admin/staff/StaffList.jsx
 var StaffList_exports = /* @__PURE__ */ __exportAll({ default: () => StaffList });
 var capitalizeWords = (str) => {
 	if (!str || typeof str !== "string") return "";
@@ -5792,7 +5812,8 @@ function StaffList({ staff, filters = {}, roles = [] }) {
 		isLoading: isDeleting
 	})] });
 }
-// resources/js/components/maps/DoctorMovementMap.jsx
+//#endregion
+//#region resources/js/components/maps/DoctorMovementMap.jsx
 /**
 * DoctorMovementMap Component
 * Integrates Mapbox GL JS SDK with fallback vector canvas/tiles
@@ -6204,7 +6225,8 @@ function DoctorMovementMap({ mapboxConfig = {}, doctorStops = {}, activeMR = nul
 		})]
 	});
 }
-// resources/js/Pages/admin/tracking/TrackingDashboard.jsx
+//#endregion
+//#region resources/js/Pages/admin/tracking/TrackingDashboard.jsx
 var TrackingDashboard_exports = /* @__PURE__ */ __exportAll({ default: () => TrackingDashboard });
 function TrackingDashboard({ mapbox = {}, kpi = {}, field_representatives = [], active_mr = null, doctor_stops = {}, leaderboard = [] }) {
 	const [selectedMRId, setSelectedMRId] = useState(active_mr?.id || field_representatives[0]?.id || null);
@@ -6691,7 +6713,8 @@ function TrackingDashboard({ mapbox = {}, kpi = {}, field_representatives = [], 
 		]
 	}) });
 }
-// resources/js/components/auth/ForgotPasswordModal.jsx
+//#endregion
+//#region resources/js/components/auth/ForgotPasswordModal.jsx
 function FieldError({ error }) {
 	if (!error) return null;
 	return /* @__PURE__ */ jsxs("p", {
@@ -7149,7 +7172,8 @@ function ForgotPasswordModal({ isOpen, onClose, onSuccess }) {
 		})
 	});
 }
-// resources/js/Pages/auth/LoginPage.jsx
+//#endregion
+//#region resources/js/Pages/auth/LoginPage.jsx
 var LoginPage_exports = /* @__PURE__ */ __exportAll({ default: () => LoginPage });
 function LoginPage() {
 	const { props } = usePage();
@@ -7401,7 +7425,8 @@ function LoginPage() {
 		]
 	});
 }
-// resources/js/layouts/MR/MRSidebar.jsx
+//#endregion
+//#region resources/js/layouts/MR/MRSidebar.jsx
 function MRSidebar({ isOpen, onClose }) {
 	const { url, props } = usePage();
 	const currentPath = url.split("?")[0];
@@ -7655,7 +7680,8 @@ function MRSidebar({ isOpen, onClose }) {
 		]
 	})] });
 }
-// resources/js/services/api.js
+//#endregion
+//#region resources/js/services/api.js
 var api = axios.create({
 	baseURL: "/",
 	headers: {
@@ -7664,7 +7690,8 @@ var api = axios.create({
 	},
 	withCredentials: true
 });
-// resources/js/layouts/MR/MRHeader.jsx
+//#endregion
+//#region resources/js/layouts/MR/MRHeader.jsx
 function MRHeader({ onToggleSidebar, title = "MR Dashboard" }) {
 	const { props } = usePage();
 	const authUser = props.auth?.user || {};
@@ -7839,7 +7866,8 @@ function MRHeader({ onToggleSidebar, title = "MR Dashboard" }) {
 		})]
 	});
 }
-// resources/js/layouts/MR/MRLayout.jsx
+//#endregion
+//#region resources/js/layouts/MR/MRLayout.jsx
 function MRLayout({ children, title = "MR Dashboard" }) {
 	const [sidebarOpen, setSidebarOpen] = useState(false);
 	const { url, props } = usePage();
@@ -7922,7 +7950,8 @@ function MRLayout({ children, title = "MR Dashboard" }) {
 		]
 	});
 }
-// resources/js/Pages/mr/Dashboard.jsx
+//#endregion
+//#region resources/js/Pages/mr/Dashboard.jsx
 var Dashboard_exports = /* @__PURE__ */ __exportAll({ default: () => Dashboard });
 function Dashboard({ initialData = null }) {
 	const { props } = usePage();
@@ -8410,7 +8439,8 @@ function Dashboard({ initialData = null }) {
 		})
 	});
 }
-// resources/js/Pages/mr/Detailing.jsx
+//#endregion
+//#region resources/js/Pages/mr/Detailing.jsx
 var Detailing_exports = /* @__PURE__ */ __exportAll({ default: () => Detailing });
 function Detailing({ products = [], doctors = [], company = {} }) {
 	const [selectedDoctorId, setSelectedDoctorId] = useState("");
@@ -9368,7 +9398,8 @@ function Detailing({ products = [], doctors = [], company = {} }) {
 		})]
 	});
 }
-// resources/js/Pages/mr/DoctorForm.jsx
+//#endregion
+//#region resources/js/Pages/mr/DoctorForm.jsx
 var DoctorForm_exports = /* @__PURE__ */ __exportAll({ default: () => DoctorForm });
 var SPECIALTY_OPTIONS$1 = [
 	"General Medicine",
@@ -9934,7 +9965,8 @@ function DoctorForm({ mode = "create", doctorId = null }) {
 		})
 	});
 }
-// resources/js/Pages/mr/Doctors.jsx
+//#endregion
+//#region resources/js/Pages/mr/Doctors.jsx
 var Doctors_exports = /* @__PURE__ */ __exportAll({ default: () => Doctors });
 var SPECIALTY_OPTIONS = [
 	"General Medicine",
@@ -10744,7 +10776,8 @@ function Doctors({ initialFilters = {} }) {
 		]
 	});
 }
-// resources/js/Pages/mr/Products.jsx
+//#endregion
+//#region resources/js/Pages/mr/Products.jsx
 var Products_exports = /* @__PURE__ */ __exportAll({ default: () => Products });
 function Products({ initialFilters = {} }) {
 	const [products, setProducts] = useState([]);
@@ -11115,7 +11148,8 @@ function Products({ initialFilters = {} }) {
 		})
 	});
 }
-// resources/js/Pages/mr/Schedule.jsx
+//#endregion
+//#region resources/js/Pages/mr/Schedule.jsx
 var Schedule_exports = /* @__PURE__ */ __exportAll({ default: () => Schedule });
 var CALL_OUTCOMES$1 = [
 	"Spoke with Doctor - Positive response",
@@ -12126,7 +12160,8 @@ function Schedule({ schedules = [], metrics = {}, doctors = [], products = [], t
 		})
 	});
 }
-// resources/js/Pages/mr/Visits.jsx
+//#endregion
+//#region resources/js/Pages/mr/Visits.jsx
 var Visits_exports = /* @__PURE__ */ __exportAll({ default: () => Visits });
 var CALL_OUTCOMES = [
 	"Spoke with Doctor - Positive response",
@@ -13761,7 +13796,8 @@ function Visits({ schedules = [], metrics = {}, doctors = [], products = [], tod
 		})
 	});
 }
-// resources/js/Pages/mrconnect/AllReports.jsx
+//#endregion
+//#region resources/js/Pages/mrconnect/AllReports.jsx
 var AllReports_exports = /* @__PURE__ */ __exportAll({ default: () => AllReports });
 function AllReports({ reports = [] }) {
 	const { props } = usePage();
@@ -13830,7 +13866,8 @@ function AllReports({ reports = [] }) {
 		})
 	});
 }
-// resources/js/Pages/mrconnect/FieldExpenses.jsx
+//#endregion
+//#region resources/js/Pages/mrconnect/FieldExpenses.jsx
 var FieldExpenses_exports = /* @__PURE__ */ __exportAll({ default: () => FieldExpenses });
 function FieldExpenses({ expenses = [], summary = {} }) {
 	const { props } = usePage();
@@ -14662,7 +14699,8 @@ function FieldExpenses({ expenses = [], summary = {} }) {
 		]
 	});
 }
-// resources/js/Pages/mrconnect/Leave.jsx
+//#endregion
+//#region resources/js/Pages/mrconnect/Leave.jsx
 var Leave_exports = /* @__PURE__ */ __exportAll({ default: () => Leave });
 function Leave({ leaves = [], stats = {}, balances = {} }) {
 	const { props } = usePage();
@@ -15265,7 +15303,8 @@ function Leave({ leaves = [], stats = {}, balances = {} }) {
 		]
 	});
 }
-// resources/js/components/admin/MRLiveTrackingModal.jsx
+//#endregion
+//#region resources/js/components/admin/MRLiveTrackingModal.jsx
 function MRLiveTrackingModal({ mr = null, isOpen = false, onClose, mapboxConfig = {} }) {
 	const [copied, setCopied] = useState(false);
 	const [mapLoaded, setMapLoaded] = useState(false);
@@ -15657,7 +15696,8 @@ function MRLiveTrackingModal({ mr = null, isOpen = false, onClose, mapboxConfig 
 		})
 	});
 }
-// resources/js/Pages/mrconnect/MRDirectory.jsx
+//#endregion
+//#region resources/js/Pages/mrconnect/MRDirectory.jsx
 var MRDirectory_exports = /* @__PURE__ */ __exportAll({ default: () => MRDirectory });
 function MRDirectory({ mrs = [], mapbox = {} }) {
 	const [searchQuery, setSearchQuery] = useState("");
@@ -15899,7 +15939,8 @@ function MRDirectory({ mrs = [], mapbox = {} }) {
 		})
 	});
 }
-// resources/js/Pages/mrconnect/Notice.jsx
+//#endregion
+//#region resources/js/Pages/mrconnect/Notice.jsx
 var Notice_exports = /* @__PURE__ */ __exportAll({ default: () => Notice });
 var capitalizeFirst = (text) => {
 	if (!text) return "";
@@ -16159,7 +16200,8 @@ function Notice({ notices = [] }) {
 		})
 	});
 }
-// resources/js/Pages/mrconnect/PobOrder.jsx
+//#endregion
+//#region resources/js/Pages/mrconnect/PobOrder.jsx
 var PobOrder_exports = /* @__PURE__ */ __exportAll({ default: () => PobOrder });
 var formatDoctorName = (name) => {
 	if (!name) return "";
@@ -17135,7 +17177,8 @@ function PobOrder({ orders = [], doctors = [], products = [], summary = {}, isAd
 		})
 	] });
 }
-// resources/js/Pages/mrconnect/PrimarySales.jsx
+//#endregion
+//#region resources/js/Pages/mrconnect/PrimarySales.jsx
 var PrimarySales_exports = /* @__PURE__ */ __exportAll({ default: () => PrimarySales });
 function PrimarySales({ sales = [], summary = {} }) {
 	const { props } = usePage();
@@ -17296,7 +17339,8 @@ function PrimarySales({ sales = [], summary = {} }) {
 		})
 	});
 }
-// resources/js/Pages/mrconnect/Scheme.jsx
+//#endregion
+//#region resources/js/Pages/mrconnect/Scheme.jsx
 var Scheme_exports = /* @__PURE__ */ __exportAll({ default: () => Scheme });
 function Scheme({ schemes = [] }) {
 	const { props } = usePage();
@@ -17359,7 +17403,8 @@ function Scheme({ schemes = [] }) {
 		})
 	});
 }
-// resources/js/Pages/mrconnect/SetTarget.jsx
+//#endregion
+//#region resources/js/Pages/mrconnect/SetTarget.jsx
 var SetTarget_exports = /* @__PURE__ */ __exportAll({ default: () => SetTarget });
 function SetTarget({ targets = [], representatives = [], summary = {}, isAdmin = false }) {
 	const { props } = usePage();
@@ -18074,7 +18119,8 @@ function SetTarget({ targets = [], representatives = [], summary = {}, isAdmin =
 		]
 	});
 }
-// resources/js/Pages/mrconnect/Slider.jsx
+//#endregion
+//#region resources/js/Pages/mrconnect/Slider.jsx
 var Slider_exports = /* @__PURE__ */ __exportAll({ default: () => Slider });
 function Slider({ slides = [] }) {
 	const { props } = usePage();
@@ -18131,7 +18177,8 @@ function Slider({ slides = [] }) {
 		})
 	});
 }
-// resources/js/Pages/mrconnect/Sponsor.jsx
+//#endregion
+//#region resources/js/Pages/mrconnect/Sponsor.jsx
 var Sponsor_exports = /* @__PURE__ */ __exportAll({ default: () => Sponsor });
 function Sponsor({ sponsorships = [] }) {
 	const { props } = usePage();
@@ -18237,7 +18284,8 @@ function Sponsor({ sponsorships = [] }) {
 		})
 	});
 }
-// resources/js/Pages/mrconnect/VideoLibrary.jsx
+//#endregion
+//#region resources/js/Pages/mrconnect/VideoLibrary.jsx
 var VideoLibrary_exports = /* @__PURE__ */ __exportAll({ default: () => VideoLibrary });
 function VideoLibrary({ videos = [] }) {
 	const { props } = usePage();
@@ -18315,7 +18363,8 @@ function VideoLibrary({ videos = [] }) {
 		})
 	});
 }
-// resources/js/components/common/Container.jsx
+//#endregion
+//#region resources/js/components/common/Container.jsx
 function Container({ children, className = "", size = "default" }) {
 	const sizeClasses = {
 		narrow: "max-w-5xl",
@@ -18328,7 +18377,8 @@ function Container({ children, className = "", size = "default" }) {
 		children
 	});
 }
-// resources/js/components/common/Button.jsx
+//#endregion
+//#region resources/js/components/common/Button.jsx
 function Button({ children, variant = "primary", size = "md", href, onClick, type = "button", icon: Icon, iconPosition = "right", className = "", disabled = false, ...props }) {
 	const baseStyles = "inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer";
 	const variants = {
@@ -18373,7 +18423,8 @@ function Button({ children, variant = "primary", size = "md", href, onClick, typ
 		children: content
 	});
 }
-// resources/js/components/Header.jsx
+//#endregion
+//#region resources/js/components/Header.jsx
 function Header({ companyData, onOpenEnquiryModal }) {
 	const [isScrolled, setIsScrolled] = useState(false);
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -18466,7 +18517,7 @@ function Header({ companyData, onOpenEnquiryModal }) {
 								children: /* @__PURE__ */ jsx("img", {
 									src: logoUrl || "/images/ciplon_logo.png",
 									alt: "Ciplon Pharma Private Limited",
-									className: "h-8 sm:h-9 lg:h-10 w-auto max-w-[160px] sm:max-w-[190px] lg:max-w-[210px] object-contain transition-all",
+									className: "h-11 sm:h-12 lg:h-14 w-auto max-w-[200px] sm:max-w-[240px] lg:max-w-[280px] object-contain transition-all",
 									onError: (e) => {
 										e.currentTarget.src = "/images/ciplon_logo.png";
 									}
@@ -18685,7 +18736,8 @@ function Header({ companyData, onOpenEnquiryModal }) {
 		})
 	});
 }
-// resources/js/components/Footer.jsx
+//#endregion
+//#region resources/js/components/Footer.jsx
 var CURRENT_YEAR = (/* @__PURE__ */ new Date()).getFullYear();
 function Footer({ companyData, categories = [], onOpenEnquiryModal }) {
 	const { auth } = usePage().props;
@@ -18999,7 +19051,8 @@ function Footer({ companyData, categories = [], onOpenEnquiryModal }) {
 		]
 	});
 }
-// resources/js/components/home/EnquiryModal.jsx
+//#endregion
+//#region resources/js/components/home/EnquiryModal.jsx
 function EnquiryModal({ isOpen, onClose, initialProduct = null }) {
 	const brandName = initialProduct?.brand_name || initialProduct?.brandName || "";
 	const genericName = initialProduct?.generic_name || initialProduct?.genericName || "";
@@ -19279,7 +19332,8 @@ function EnquiryModal({ isOpen, onClose, initialProduct = null }) {
 		})
 	});
 }
-// resources/js/layouts/PublicLayout.jsx
+//#endregion
+//#region resources/js/layouts/PublicLayout.jsx
 function PublicLayout({ children, companyData: propCompanyData, categories: propCategories }) {
 	const { url, props } = usePage();
 	const companyData = propCompanyData || props.company || {};
@@ -19314,7 +19368,8 @@ function PublicLayout({ children, companyData: propCompanyData, categories: prop
 		]
 	});
 }
-// resources/js/components/common/SeoHead.jsx
+//#endregion
+//#region resources/js/components/common/SeoHead.jsx
 /**
 * SeoHead component for dynamic page SEO, OpenGraph, Twitter Cards, and JSON-LD schema
 */
@@ -19396,7 +19451,8 @@ function SeoHead({ title, description, keywords, canonicalUrl, ogImage = "/image
 		})
 	] });
 }
-// resources/js/Pages/public/AboutPage.jsx
+//#endregion
+//#region resources/js/Pages/public/AboutPage.jsx
 var AboutPage_exports = /* @__PURE__ */ __exportAll({ default: () => AboutPage });
 function AboutPage({ company, categories = [], featuredProducts = [] }) {
 	return /* @__PURE__ */ jsxs(PublicLayout, {
@@ -19833,7 +19889,8 @@ function AboutPage({ company, categories = [], featuredProducts = [] }) {
 		})]
 	});
 }
-// resources/js/Pages/public/ContactPage.jsx
+//#endregion
+//#region resources/js/Pages/public/ContactPage.jsx
 var ContactPage_exports = /* @__PURE__ */ __exportAll({ default: () => ContactPage });
 function ContactPage({ company }) {
 	const companyData = company || {};
@@ -20323,7 +20380,8 @@ function ContactPage({ company }) {
 		})]
 	});
 }
-// resources/js/Pages/public/DeleteAccountPage.jsx
+//#endregion
+//#region resources/js/Pages/public/DeleteAccountPage.jsx
 var DeleteAccountPage_exports = /* @__PURE__ */ __exportAll({ default: () => DeleteAccountPage });
 function DeleteAccountPage({ company }) {
 	const companyData = company || {};
@@ -20580,7 +20638,8 @@ Thank you.`;
 		})]
 	});
 }
-// resources/js/components/home/IntasHeroBanner.jsx
+//#endregion
+//#region resources/js/components/home/IntasHeroBanner.jsx
 function IntasHeroBanner({ onExploreProducts, onContactUs, onOpenEnquiryModal }) {
 	const [activeSlide, setActiveSlide] = useState(0);
 	const [activeMobileCard, setActiveMobileCard] = useState(0);
@@ -20865,7 +20924,8 @@ function IntasHeroBanner({ onExploreProducts, onContactUs, onOpenEnquiryModal })
 		})]
 	});
 }
-// resources/js/components/home/CompanyIntroSection.jsx
+//#endregion
+//#region resources/js/components/home/CompanyIntroSection.jsx
 function CompanyIntroSection() {
 	const [isModalOpen, setIsModalOpen] = useState(false);
 	return /* @__PURE__ */ jsxs("section", {
@@ -21080,7 +21140,8 @@ function CompanyIntroSection() {
 		})]
 	});
 }
-// resources/js/components/home/ExcellenceStatsSection.jsx
+//#endregion
+//#region resources/js/components/home/ExcellenceStatsSection.jsx
 function ExcellenceStatsSection() {
 	const [activeIdx, setActiveIdx] = useState(0);
 	const scrollContainerRef = useRef(null);
@@ -21262,7 +21323,8 @@ function ExcellenceStatsSection() {
 		})]
 	});
 }
-// resources/js/components/home/ScienceIntoSmilesSection.jsx
+//#endregion
+//#region resources/js/components/home/ScienceIntoSmilesSection.jsx
 function ScienceIntoSmilesSection() {
 	const [isModalOpen, setIsModalOpen] = useState(false);
 	return /* @__PURE__ */ jsxs("section", {
@@ -21468,7 +21530,8 @@ function ScienceIntoSmilesSection() {
 		})]
 	});
 }
-// resources/js/components/home/FeaturedProductsSection.jsx
+//#endregion
+//#region resources/js/components/home/FeaturedProductsSection.jsx
 function FeaturedProductsSection({ products = [], onOpenEnquiryModal }) {
 	const [selectedFilter, setSelectedFilter] = useState("ALL");
 	const formattedItems = useMemo(() => {
@@ -21614,7 +21677,8 @@ function FeaturedProductsSection({ products = [], onOpenEnquiryModal }) {
 		] })
 	});
 }
-// resources/js/Pages/public/HomePage.jsx
+//#endregion
+//#region resources/js/Pages/public/HomePage.jsx
 var HomePage_exports = /* @__PURE__ */ __exportAll({ default: () => HomePage });
 function HomePage({ featuredProducts = [], categories = [], company = null }) {
 	const { props } = usePage();
@@ -21683,7 +21747,8 @@ function HomePage({ featuredProducts = [], categories = [], company = null }) {
 		})]
 	});
 }
-// resources/js/Pages/public/PrivacyPolicyPage.jsx
+//#endregion
+//#region resources/js/Pages/public/PrivacyPolicyPage.jsx
 var PrivacyPolicyPage_exports = /* @__PURE__ */ __exportAll({ default: () => PrivacyPolicyPage });
 function PrivacyPolicyPage({ company }) {
 	const companyData = company || {};
@@ -21990,7 +22055,8 @@ function PrivacyPolicyPage({ company }) {
 		})]
 	});
 }
-// resources/js/Pages/public/ProductDetailsPage.jsx
+//#endregion
+//#region resources/js/Pages/public/ProductDetailsPage.jsx
 var ProductDetailsPage_exports = /* @__PURE__ */ __exportAll({ default: () => ProductDetailsPage });
 function ProductDetailsPage({ product, relatedProducts: initialRelated = [], categories = [] }) {
 	const [selectedImageIndex, setSelectedImageIndex] = useState(0);
@@ -22475,7 +22541,8 @@ function ProductDetailsPage({ product, relatedProducts: initialRelated = [], cat
 		})]
 	});
 }
-// resources/js/components/home/ProductCard.jsx
+//#endregion
+//#region resources/js/components/home/ProductCard.jsx
 function ProductCard({ product }) {
 	const [imgError, setImgError] = useState(false);
 	if (!product) return null;
@@ -22577,7 +22644,8 @@ function ProductCard({ product }) {
 		})]
 	});
 }
-// resources/js/Pages/public/ProductsPage.jsx
+//#endregion
+//#region resources/js/Pages/public/ProductsPage.jsx
 var ProductsPage_exports = /* @__PURE__ */ __exportAll({ default: () => ProductsPage });
 function ProductsPage({ products = [], categories = [], filters = {} }) {
 	const searchQuery = filters.search || "";
@@ -22741,7 +22809,8 @@ function ProductsPage({ products = [], categories = [], filters = {} }) {
 		})]
 	});
 }
-// resources/js/Pages/public/QualityPage.jsx
+//#endregion
+//#region resources/js/Pages/public/QualityPage.jsx
 var QualityPage_exports = /* @__PURE__ */ __exportAll({ default: () => QualityPage });
 function QualityPage({ company }) {
 	return /* @__PURE__ */ jsxs(PublicLayout, {
@@ -23044,7 +23113,8 @@ function QualityPage({ company }) {
 		})]
 	});
 }
-// resources/js/ssr.jsx
+//#endregion
+//#region resources/js/ssr.jsx
 createServer((page) => createInertiaApp({
 	page,
 	render: renderToString,
@@ -23098,4 +23168,5 @@ createServer((page) => createInertiaApp({
 	setup: ({ App, props }) => /* @__PURE__ */ jsx(App, { ...props }),
 	title: (title) => title ? `${title} - Ciplon Pharma` : "Ciplon Pharma — WHO-GMP & ISO 9001:2015 Certified Finished Formulations"
 }));
+//#endregion
 export {};

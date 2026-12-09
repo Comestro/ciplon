@@ -106,7 +106,7 @@ export default function Header({ companyData, onOpenEnquiryModal }) {
               <img
                 src={logoUrl || '/images/ciplon_logo.png'}
                 alt="Ciplon Pharma Private Limited"
-                className="h-8 sm:h-9 lg:h-10 w-auto max-w-[160px] sm:max-w-[190px] lg:max-w-[210px] object-contain transition-all"
+                className="h-11 sm:h-12 lg:h-14 w-auto max-w-[200px] sm:max-w-[240px] lg:max-w-[280px] object-contain transition-all"
                 onError={(e) => {
                   e.currentTarget.src = '/images/ciplon_logo.png';
                 }}

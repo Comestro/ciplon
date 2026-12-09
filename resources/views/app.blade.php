@@ -3,7 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="description" content="Ciplon Pharmaceuticals — Advancing healthcare through research, quality manufacturing, and global distribution of finished pharmaceutical formulations." />
 
     <title inertia>{{ config('app.name', 'Ciplon') }}</title>
