@@ -47,6 +47,36 @@ export default function ContactPage({ company }) {
         title="Contact Us & Commercial Inquiries — PCD Distributorship & Institutional Supply"
         description="Contact Ciplon Pharma Private Limited for PCD pharma franchise inquiries, hospital supply, third-party manufacturing partnerships, or regulatory dossier requests."
         canonicalUrl="https://www.ciplonpharma.in/contact"
+        schemaJson={{
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'How can I request Certificates of Analysis (COA)?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Every batch marketed by Ciplon is accompanied by an authenticated Certificate of Analysis (COA) issued by our certified manufacturing partners (Walpar Wellness or Akums Group / Pure & Cure Healthcare). You can submit a request with the batch number via our contact form or by emailing info@ciplonpharma.in.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Do you provide PCD Franchise & Distributorship rights?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Yes, Ciplon Pharma offers monopoly-based district and territorial PCD distributorship agreements backed by promotional inputs, visual aids, MR training kits, and timely product delivery.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'What regulatory standards govern your formulation packaging?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'All formulations comply strictly with Schedule M (WHO-GMP guidelines), FSSAI license 10426340000172 regulations, and ISO 9001:2015 quality assurance protocols with tamper-evident packaging.',
+              },
+            },
+          ],
+        }}
       />
       <div className="bg-white text-slate-900">
         

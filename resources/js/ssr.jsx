@@ -15,10 +15,12 @@ createServer((page) =>
       return resolvedPage;
     },
     setup: ({ App, props }) => <App {...props} />,
-    title: (title) =>
-      title
-        ? `${title} - Ciplon Pharma`
-        : 'Ciplon Pharma — WHO-GMP & ISO 9001:2015 Certified Finished Formulations',
+    title: (title) => {
+      if (!title) {
+        return 'Ciplon Pharma — WHO-GMP & ISO 9001:2015 Certified Finished Formulations';
+      }
+      return title.includes('Ciplon') ? title : `${title} | Ciplon Pharma`;
+    },
   })
 );
 

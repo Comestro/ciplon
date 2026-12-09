@@ -19370,6 +19370,15 @@ function PublicLayout({ children, companyData: propCompanyData, categories: prop
 }
 //#endregion
 //#region resources/js/components/common/SeoHead.jsx
+var SITE_URL = "https://www.ciplonpharma.in";
+/**
+* Resolve a relative asset path to an absolute URL for OpenGraph / Twitter crawlers.
+*/
+function toAbsoluteUrl(path) {
+	if (!path) return `${SITE_URL}/images/ciplon_logo.png`;
+	if (path.startsWith("http://") || path.startsWith("https://")) return path;
+	return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+}
 /**
 * SeoHead component for dynamic page SEO, OpenGraph, Twitter Cards, and JSON-LD schema
 */
@@ -19377,75 +19386,94 @@ function SeoHead({ title, description, keywords, canonicalUrl, ogImage = "/image
 	const defaultTitle = "Ciplon Pharma — WHO-GMP & ISO 9001:2015 Certified Finished Formulations";
 	const defaultDesc = "Ciplon Pharma Private Limited is an ISO 9001:2015 certified pharmaceutical company marketing WHO-GMP finished formulations manufactured by certified leaders Walpar Wellness Pvt. Ltd. and Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare).";
 	const defaultKeywords = "Ciplon Pharma, pharmaceutical marketing company, WHO-GMP formulations, Walpar Wellness, Akums Drugs, Pure & Cure Healthcare, PCD pharma franchise India, medicine distribution Delhi";
-	const metaTitle = title ? `${title} | Ciplon Pharma` : defaultTitle;
+	const metaTitle = title ? title.includes("Ciplon Pharma") ? title : `${title} | Ciplon Pharma` : defaultTitle;
 	const metaDescription = description || defaultDesc;
+	const metaKeywords = keywords || defaultKeywords;
+	const absoluteOgImage = toAbsoluteUrl(ogImage);
 	return /* @__PURE__ */ jsxs(Head, { children: [
 		/* @__PURE__ */ jsx("title", { children: metaTitle }),
 		/* @__PURE__ */ jsx("meta", {
+			"head-key": "description",
 			name: "description",
 			content: metaDescription
 		}),
 		/* @__PURE__ */ jsx("meta", {
+			"head-key": "keywords",
 			name: "keywords",
-			content: keywords || defaultKeywords
+			content: metaKeywords
 		}),
 		/* @__PURE__ */ jsx("meta", {
+			"head-key": "robots",
 			name: "robots",
 			content: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
 		}),
 		canonicalUrl && /* @__PURE__ */ jsx("link", {
+			"head-key": "canonical",
 			rel: "canonical",
 			href: canonicalUrl
 		}),
 		/* @__PURE__ */ jsx("meta", {
+			"head-key": "og:title",
 			property: "og:title",
 			content: metaTitle
 		}),
 		/* @__PURE__ */ jsx("meta", {
+			"head-key": "og:description",
 			property: "og:description",
 			content: metaDescription
 		}),
 		/* @__PURE__ */ jsx("meta", {
+			"head-key": "og:type",
 			property: "og:type",
 			content: ogType
 		}),
 		canonicalUrl && /* @__PURE__ */ jsx("meta", {
+			"head-key": "og:url",
 			property: "og:url",
 			content: canonicalUrl
 		}),
 		/* @__PURE__ */ jsx("meta", {
+			"head-key": "og:image",
 			property: "og:image",
-			content: ogImage
+			content: absoluteOgImage
 		}),
 		/* @__PURE__ */ jsx("meta", {
+			"head-key": "og:site_name",
 			property: "og:site_name",
 			content: "Ciplon Pharma Private Limited"
 		}),
 		/* @__PURE__ */ jsx("meta", {
+			"head-key": "og:locale",
 			property: "og:locale",
 			content: "en_IN"
 		}),
 		/* @__PURE__ */ jsx("meta", {
+			"head-key": "twitter:card",
 			name: "twitter:card",
 			content: "summary_large_image"
 		}),
 		/* @__PURE__ */ jsx("meta", {
+			"head-key": "twitter:title",
 			name: "twitter:title",
 			content: metaTitle
 		}),
 		/* @__PURE__ */ jsx("meta", {
+			"head-key": "twitter:description",
 			name: "twitter:description",
 			content: metaDescription
 		}),
 		/* @__PURE__ */ jsx("meta", {
+			"head-key": "twitter:image",
 			name: "twitter:image",
-			content: ogImage
+			content: absoluteOgImage
 		}),
 		/* @__PURE__ */ jsx("meta", {
+			"head-key": "twitter:site",
 			name: "twitter:site",
 			content: "@ciplon_pharma"
 		}),
 		schemaJson && /* @__PURE__ */ jsx("script", {
+			"head-key": "schema-json",
 			type: "application/ld+json",
 			dangerouslySetInnerHTML: { __html: JSON.stringify(schemaJson) }
 		})
@@ -19918,7 +19946,37 @@ function ContactPage({ company }) {
 		children: [/* @__PURE__ */ jsx(SeoHead, {
 			title: "Contact Us & Commercial Inquiries — PCD Distributorship & Institutional Supply",
 			description: "Contact Ciplon Pharma Private Limited for PCD pharma franchise inquiries, hospital supply, third-party manufacturing partnerships, or regulatory dossier requests.",
-			canonicalUrl: "https://www.ciplonpharma.in/contact"
+			canonicalUrl: "https://www.ciplonpharma.in/contact",
+			schemaJson: {
+				"@context": "https://schema.org",
+				"@type": "FAQPage",
+				mainEntity: [
+					{
+						"@type": "Question",
+						name: "How can I request Certificates of Analysis (COA)?",
+						acceptedAnswer: {
+							"@type": "Answer",
+							text: "Every batch marketed by Ciplon is accompanied by an authenticated Certificate of Analysis (COA) issued by our certified manufacturing partners (Walpar Wellness or Akums Group / Pure & Cure Healthcare). You can submit a request with the batch number via our contact form or by emailing info@ciplonpharma.in."
+						}
+					},
+					{
+						"@type": "Question",
+						name: "Do you provide PCD Franchise & Distributorship rights?",
+						acceptedAnswer: {
+							"@type": "Answer",
+							text: "Yes, Ciplon Pharma offers monopoly-based district and territorial PCD distributorship agreements backed by promotional inputs, visual aids, MR training kits, and timely product delivery."
+						}
+					},
+					{
+						"@type": "Question",
+						name: "What regulatory standards govern your formulation packaging?",
+						acceptedAnswer: {
+							"@type": "Answer",
+							text: "All formulations comply strictly with Schedule M (WHO-GMP guidelines), FSSAI license 10426340000172 regulations, and ISO 9001:2015 quality assurance protocols with tamper-evident packaging."
+						}
+					}
+				]
+			}
 		}), /* @__PURE__ */ jsxs("div", {
 			className: "bg-white text-slate-900",
 			children: [
@@ -23166,7 +23224,10 @@ createServer((page) => createInertiaApp({
 		return resolvedPage;
 	},
 	setup: ({ App, props }) => /* @__PURE__ */ jsx(App, { ...props }),
-	title: (title) => title ? `${title} - Ciplon Pharma` : "Ciplon Pharma — WHO-GMP & ISO 9001:2015 Certified Finished Formulations"
+	title: (title) => {
+		if (!title) return "Ciplon Pharma — WHO-GMP & ISO 9001:2015 Certified Finished Formulations";
+		return title.includes("Ciplon") ? title : `${title} | Ciplon Pharma`;
+	}
 }));
 //#endregion
 export {};

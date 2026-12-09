@@ -5,7 +5,12 @@ import { Toaster } from 'react-hot-toast';
 
 
 createInertiaApp({
-  title: (title) => (title ? `${title} - Ciplon` : 'Ciplon Pharmaceuticals — Advancing Healthcare Through Quality & Innovation'),
+  title: (title) => {
+    if (!title) {
+      return 'Ciplon Pharma — WHO-GMP & ISO 9001:2015 Certified Finished Formulations';
+    }
+    return title.includes('Ciplon') ? title : `${title} | Ciplon Pharma`;
+  },
   resolve: (name) => {
     const pages = import.meta.glob('./Pages/**/*.jsx', { eager: true });
     const page = pages[`./Pages/${name}.jsx`];
