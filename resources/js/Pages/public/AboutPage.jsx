@@ -45,7 +45,7 @@ export default function AboutPage({ company, categories = [], featuredProducts =
 
   const milestones = [
     { year: 'Incorporation', title: 'Founded with a Vision', desc: 'Established Ciplon Pharma Private Limited with a core dedication to therapeutic excellence and patient-first healthcare.' },
-    { year: 'WHO-GMP Alignment', title: 'State-of-the-Art Partnering', desc: 'Partnered with premier WHO-GMP manufacturing leaders Walpar Wellness Pvt. Ltd. (Khatraj Unit) and Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare).' },
+    { year: 'WHO-GMP Alignment', title: 'State-of-the-Art Partnering', desc: 'Partnered with premier WHO-GMP manufacturing leaders Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare) and Walpar Wellness Pvt. Ltd. (Khatraj Unit).' },
     { year: 'ISO 9001:2015', title: 'Quality System Certified', desc: 'Attained formal ISO 9001:2015 quality management standards across all procurement, supply chain, and packaging stages.' },
     { year: 'Nationwide Expansion', title: '9,738+ Registrations', desc: 'Scaled multi-state distribution channels, institutional hospital supply, and specialized medical representative networks.' },
   ];
@@ -54,7 +54,7 @@ export default function AboutPage({ company, categories = [], featuredProducts =
     <PublicLayout companyData={companyData} categories={categories}>
       <SeoHead
         title="About Us — Corporate Profile & Manufacturing Heritage"
-        description="Learn about Ciplon Pharma Private Limited, our ISO 9001:2015 certification, and our certified manufacturing partners Walpar Wellness Pvt. Ltd. and Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare)."
+        description="Learn about Ciplon Pharma Private Limited, our ISO 9001:2015 certification, and our certified manufacturing partners Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare) and Walpar Wellness Pvt. Ltd."
         canonicalUrl="https://www.ciplonpharma.in/about"
       />
       <div className="bg-white text-slate-900">
@@ -159,7 +159,7 @@ export default function AboutPage({ company, categories = [], featuredProducts =
                   </div>
                   <div>
                     <p className="text-xs text-slate-300">Mfg Partners</p>
-                    <p className="text-sm font-bold text-white leading-snug">Walpar Wellness & Akums Group</p>
+                    <p className="text-sm font-bold text-white leading-snug">Akums Group & Walpar Wellness</p>
                   </div>
                 </div>
               </div>
@@ -213,17 +213,17 @@ export default function AboutPage({ company, categories = [], featuredProducts =
                 {/* Partner Badges */}
                 <div className="grid grid-cols-2 gap-4">
                   <div className="p-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm flex items-center gap-3">
-                    <img src="/images/walpar_logo.png" alt="Walpar Wellness" className="h-9 w-auto object-contain bg-white/90 p-1 rounded-lg" />
-                    <div>
-                      <p className="text-xs font-bold text-white">Walpar Wellness</p>
-                      <p className="text-[10px] text-[#dfad36]">WHO-GMP Khatraj Unit</p>
-                    </div>
-                  </div>
-                  <div className="p-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm flex items-center gap-3">
                     <img src="/images/akums_logo.png" alt="Akums Group" className="h-9 w-auto object-contain bg-white/90 p-1 rounded-lg" />
                     <div>
                       <p className="text-xs font-bold text-white">Akums Group</p>
                       <p className="text-[10px] text-[#dfad36]">Pure & Cure Healthcare</p>
+                    </div>
+                  </div>
+                  <div className="p-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm flex items-center gap-3">
+                    <img src="/images/walpar_logo.png" alt="Walpar Wellness" className="h-9 w-auto object-contain bg-white/90 p-1 rounded-lg" />
+                    <div>
+                      <p className="text-xs font-bold text-white">Walpar Wellness</p>
+                      <p className="text-[10px] text-[#dfad36]">WHO-GMP Khatraj Unit</p>
                     </div>
                   </div>
                 </div>
@@ -235,20 +235,10 @@ export default function AboutPage({ company, categories = [], featuredProducts =
                   Premier Contract Manufacturing Partners — Precision at Scale
                 </h2>
                 <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
-                  Ciplon Pharma is a specialized pharmaceutical formulations enterprise. We deliberately do not own captive plants; instead, all our formulations are manufactured under strict loan licensing and contract agreements at India’s premier WHO-GMP certified facilities: <strong>Walpar Wellness Pvt. Ltd.</strong> and <strong>Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare Pvt. Ltd.)</strong>.
+                  Ciplon Pharma is a specialized pharmaceutical formulations enterprise. We deliberately do not own captive plants; instead, all our formulations are manufactured under strict loan licensing and contract agreements at India’s premier WHO-GMP certified facilities: <strong>Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare Pvt. Ltd.)</strong> and <strong>Walpar Wellness Pvt. Ltd.</strong>.
                 </p>
 
                 <div className="space-y-4">
-                  <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1">
-                    <div className="flex items-center gap-2">
-                      <CheckCircle2 className="w-5 h-5 text-[#dfad36] shrink-0" />
-                      <strong className="text-sm text-white">Walpar Wellness Pvt. Ltd. (Khatraj Unit, Gujarat)</strong>
-                    </div>
-                    <p className="text-xs text-slate-300 pl-7">
-                      Plot No. 2/A & 06, Opp. Sabarmati Gas Station, Khatraj, Kalol, Gandhinagar, Gujarat - 382721. WHO-GMP & ISO 9001:2015 accredited unit featuring high-speed blistering and serialization.
-                    </p>
-                  </div>
-
                   <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1">
                     <div className="flex items-center gap-2">
                       <CheckCircle2 className="w-5 h-5 text-[#dfad36] shrink-0" />
@@ -256,6 +246,16 @@ export default function AboutPage({ company, categories = [], featuredProducts =
                     </div>
                     <p className="text-xs text-slate-300 pl-7">
                       Sector-8A, IIE SIDCUL Ranipur, Haridwar, Uttarakhand & Baddi Units. One of India’s largest pharmaceutical manufacturing groups with international quality accreditations.
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1">
+                    <div className="flex items-center gap-2">
+                      <CheckCircle2 className="w-5 h-5 text-[#dfad36] shrink-0" />
+                      <strong className="text-sm text-white">Walpar Wellness Pvt. Ltd. (Khatraj Unit, Gujarat)</strong>
+                    </div>
+                    <p className="text-xs text-slate-300 pl-7">
+                      Plot No. 2/A & 06, Opp. Sabarmati Gas Station, Khatraj, Kalol, Gandhinagar, Gujarat - 382721. WHO-GMP & ISO 9001:2015 accredited unit featuring high-speed blistering and serialization.
                     </p>
                   </div>
                 </div>

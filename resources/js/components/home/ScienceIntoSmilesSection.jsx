@@ -8,7 +8,7 @@ export default function ScienceIntoSmilesSection() {
   const bulletPoints = [
     {
       highlight: "WHO-GMP & cGMP",
-      text: "manufactured by certified leaders Walpar Wellness & Akums Group",
+      text: "manufactured by certified leaders Akums Drugs & Pharmaceuticals Ltd. & Walpar Wellness Pvt. Ltd.",
     },
     {
       highlight: "Over 1,00,000 sq ft",
@@ -106,7 +106,7 @@ export default function ScienceIntoSmilesSection() {
           {/* Right Column: R&D Narrative & Highlight Bullets */}
           <div className="lg:col-span-6 space-y-6">
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-normal">
-              At Ciplon Pharma, delivering reliable therapeutic formulations is at the heart of our mission. In partnership with industry leaders <strong>Walpar Wellness Pvt. Ltd.</strong> and <strong>Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare)</strong>, we ensure every batch meets stringent pharmacopoeial purity standards, optimal dissolution profiles, and trusted clinical efficacy.
+              At Ciplon Pharma, delivering reliable therapeutic formulations is at the heart of our mission. In partnership with industry leaders <strong>Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare)</strong> and <strong>Walpar Wellness Pvt. Ltd.</strong>, we ensure every batch meets stringent pharmacopoeial purity standards, optimal dissolution profiles, and trusted clinical efficacy.
             </p>
 
             {/* Bullets with Golden Chevrons */}

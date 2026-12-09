@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, router, usePage } from '@inertiajs/react';
-import { Menu, X, ArrowRight, ShieldCheck, Search, LogIn } from 'lucide-react';
+import { Menu, X, ArrowRight, ShieldCheck, Search, LogIn, Home, Building2, Pill, Phone, Lock } from 'lucide-react';
 import Container from './common/Container';
 import Button from './common/Button';
 
@@ -62,16 +62,27 @@ export default function Header({ companyData, onOpenEnquiryModal }) {
     }
   };
 
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
+    }
+    return () => {
+      if (typeof document !== 'undefined') {
+        document.body.style.overflow = '';
+      }
+    };
+  }, [mobileMenuOpen]);
+
   const navLinks = [
-    { name: 'Home', href: '/' },
-    { name: 'About Us', href: '/about' },
-    { name: 'Products & Formulations', href: '/products' },
-    { name: 'Quality & WHO-GMP', href: '/quality' },
-    { name: 'Contact Corporate Desk', href: '/contact' },
+    { name: 'Home', href: '/', icon: Home },
+    { name: 'About Us', href: '/about', icon: Building2 },
+    { name: 'Products & Formulations', href: '/products', icon: Pill },
+    { name: 'Quality & WHO-GMP', href: '/quality', icon: ShieldCheck },
+    { name: 'Contact Corporate Desk', href: '/contact', icon: Phone },
   ];
 
   const rawCompanyName = companyData?.company_name || companyData?.companyName || 'Ciplon Life Sciences';
-  const companyPhone = companyData?.company_phone || companyData?.companyPhone || '+91 800 458 7290';
+  const companyPhone = companyData?.company_phone || companyData?.companyPhone || '+91 88939 57588';
   const logoUrl = companyData?.logo_url || companyData?.logoUrl;
 
   const displayBrandName = rawCompanyName
@@ -171,81 +182,22 @@ export default function Header({ companyData, onOpenEnquiryModal }) {
                 href="/#science"
                 className="hover:text-[#c59324] transition-colors uppercase whitespace-nowrap"
               >
-                R&amp;D
-              </a>
-
-              {/* MEDIA */}
-              <a
-                href="/#news"
-                className="hover:text-[#c59324] transition-colors uppercase whitespace-nowrap"
-              >
-                MEDIA
+                QUALITY &amp; R&amp;D
               </a>
 
               {/* CONTACT */}
               <Link
                 href="/contact"
-                className="hover:text-[#c59324] transition-colors uppercase whitespace-nowrap cursor-pointer"
+                className={`hover:text-[#c59324] transition-colors uppercase whitespace-nowrap cursor-pointer ${
+                  currentPath === '/contact' ? 'text-[#c59324]' : ''
+                }`}
               >
                 CONTACT
               </Link>
             </nav>
 
-            {/* Right Side: Minimalist Search Icon */}
-            <div className="hidden md:flex items-center shrink-0">
-              {/* Minimalist Search Icon Button */}
-              <div className="relative">
-                <button
-                  type="button"
-                  onClick={() => setMobileSearchOpen(!mobileSearchOpen)}
-                  className="p-1.5 text-slate-600 hover:text-[#c59324] transition-colors cursor-pointer rounded-full hover:bg-amber-50/50"
-                  aria-label="Search"
-                  title="Search products and molecules"
-                >
-                  <Search className="w-4 h-4 stroke-[2.2]" />
-                </button>
-
-                {/* Floating Search Popover if open */}
-                {mobileSearchOpen && (
-                  <div className="absolute right-0 top-full mt-2 w-72 bg-white rounded-2xl shadow-2xl border border-slate-200 p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-                    <form onSubmit={handleSearchSubmit} className="relative w-full">
-                      <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <input
-                        type="text"
-                        value={searchTerm}
-                        onChange={(e) => setSearchTerm(e.target.value)}
-                        placeholder="Search molecules, brands..."
-                        autoFocus
-                        className="w-full pl-9 pr-7 py-1.5 bg-slate-50 focus:bg-white border border-slate-200 focus:border-[#c59324] rounded-xl text-xs text-slate-800 focus:outline-none"
-                      />
-                      {searchTerm && (
-                        <button
-                          type="button"
-                          onClick={() => setSearchTerm('')}
-                          className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
-                        >
-                          <X className="w-3.5 h-3.5" />
-                        </button>
-                      )}
-                    </form>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Mobile Actions: Search toggle & Hamburger */}
-            <div className="flex items-center gap-1.5 lg:hidden">
-              <button
-                type="button"
-                onClick={() => setMobileSearchOpen(!mobileSearchOpen)}
-                className={`p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors md:hidden ${
-                  mobileSearchOpen ? 'bg-teal-50 text-teal-700' : ''
-                }`}
-                aria-label="Toggle mobile search"
-              >
-                <Search className="w-5 h-5" />
-              </button>
-
+            {/* Mobile Action: Hamburger Drawer Toggle */}
+            <div className="flex items-center lg:hidden">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -257,78 +209,131 @@ export default function Header({ companyData, onOpenEnquiryModal }) {
             </div>
           </div>
 
-          {/* Expandable Mobile Search Row */}
-          {mobileSearchOpen && (
-            <div className="md:hidden mt-2.5 pt-2.5 border-t border-slate-100 animate-in fade-in slide-in-from-top-1 duration-200">
-              <form onSubmit={handleSearchSubmit} className="relative w-full">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="text"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  placeholder="Search molecules, brands, indications..."
-                  autoFocus
-                  className="w-full pl-9 pr-8 py-2 bg-slate-100/90 focus:bg-white border border-slate-200 focus:border-[#c59324] rounded-xl text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#c59324]/20 transition-all"
-                />
-                {searchTerm && (
-                  <button
-                    type="button"
-                    onClick={handleClearSearch}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer p-0.5"
-                    aria-label="Clear search"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                )}
-              </form>
-            </div>
-          )}
-
-          {/* Mobile Menu Dropdown */}
-          {mobileMenuOpen && (
-            <div className="lg:hidden mt-3 pt-3 border-t border-slate-100 pb-4 space-y-2 bg-white animate-in fade-in duration-200">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 rounded-lg text-xs font-semibold text-slate-800 hover:bg-amber-50 hover:text-[#c59324] transition-colors"
-                >
-                  {link.name}
-                </Link>
-              ))}
-
-              <Link
-                href={portalHref}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-amber-50 hover:text-[#c59324] transition-colors flex items-center gap-2"
-              >
-                <LogIn className="w-4 h-4 text-slate-500" />
-                <span>{portalMobileLabel}</span>
-              </Link>
-
-              <div className="pt-2 mt-2 border-t border-slate-100 space-y-2">
-                <Link
-                  href="/products"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="w-full justify-center bg-gradient-to-r from-[#c59324] to-[#dfad36] hover:brightness-105 text-[#07172b] text-xs font-bold py-2.5 px-4 rounded-xl flex items-center gap-2 transition-all shadow-sm"
-                >
-                  <span>View Product Catalog</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-
-                {companyPhone && (
-                  <div className="pt-2 text-center text-xs text-slate-500">
-                    <a href={`tel:${companyPhone.replace(/\s+/g, '')}`} className="block py-1 font-medium text-[#c59324]">
-                      {companyPhone}
-                    </a>
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
         </Container>
       </nav>
+
+      {/* Mobile Slide-Over Navigation Drawer */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden fixed inset-0 z-50 flex justify-end">
+          {/* Backdrop */}
+          <div
+            className="fixed inset-0 bg-[#07172b]/60 backdrop-blur-xs transition-opacity"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-hidden="true"
+          />
+
+          {/* Drawer Panel */}
+          <aside className="relative z-10 w-[84%] max-w-xs h-full bg-white shadow-2xl flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-200">
+            <div>
+              {/* Drawer Header */}
+              <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+                <Link
+                  href="/"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center focus:outline-none"
+                >
+                  <img
+                    src={logoUrl || '/images/ciplon_logo.png'}
+                    alt="Ciplon Pharma Private Limited"
+                    className="h-10 w-auto max-w-[175px] object-contain"
+                  />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="p-2 rounded-xl text-slate-500 hover:text-[#0c2340] hover:bg-slate-100 transition-colors cursor-pointer"
+                  aria-label="Close navigation drawer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Navigation Links */}
+              <div className="px-4 py-4 space-y-1">
+                <p className="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                  Navigation
+                </p>
+                {navLinks.map((link) => {
+                  const Icon = link.icon;
+                  const isActive =
+                    link.href === '/'
+                      ? currentPath === '/'
+                      : currentPath.startsWith(link.href);
+
+                  return (
+                    <Link
+                      key={link.name}
+                      href={link.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
+                        isActive
+                          ? 'bg-amber-50/90 text-[#c59324] border border-amber-200/60'
+                          : 'text-slate-700 hover:bg-slate-50 hover:text-[#0c2340]'
+                      }`}
+                    >
+                      <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#c59324]' : 'text-slate-400'}`} />
+                      <span>{link.name}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+
+              {/* Portal & Admin Access Section */}
+              <div className="px-4 pt-2 pb-4 border-t border-slate-100 space-y-2">
+                <p className="px-3 pt-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                  Portals &amp; Access
+                </p>
+
+                <Link
+                  href={isAdmin ? '/admin' : '/admin/login'}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#0c2340] hover:bg-[#13335a] text-white text-xs font-bold transition-colors shadow-xs"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <Lock className="w-4 h-4 text-[#dfad36]" />
+                    <span>{isAdmin ? 'Admin Dashboard' : 'Admin Login'}</span>
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5 text-[#dfad36]" />
+                </Link>
+
+                <Link
+                  href={portalHref}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-amber-50/70 text-slate-700 hover:text-[#c59324] border border-slate-200/80 text-xs font-semibold transition-colors"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <LogIn className="w-4 h-4 text-slate-500" />
+                    <span>{isMR ? 'MR Connect Portal' : 'MR / Partner Login'}</span>
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Drawer Footer CTA & Phone */}
+            <div className="p-4 border-t border-slate-100 bg-slate-50/70 space-y-3">
+              <Link
+                href="/products"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full justify-center bg-gradient-to-r from-[#c59324] to-[#dfad36] hover:brightness-105 text-[#07172b] text-xs font-bold py-3 px-4 rounded-xl flex items-center gap-2 transition-all shadow-sm"
+              >
+                <span>View Product Catalog</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+
+              {companyPhone && (
+                <a
+                  href={`tel:${companyPhone.replace(/\s+/g, '')}`}
+                  className="flex items-center justify-center gap-2 py-1 text-xs font-semibold text-[#0c2340] hover:text-[#c59324] transition-colors"
+                >
+                  <Phone className="w-3.5 h-3.5 text-[#c59324]" />
+                  <span>{companyPhone}</span>
+                </a>
+              )}
+            </div>
+          </aside>
+        </div>
+      )}
     </header>
   );
 }

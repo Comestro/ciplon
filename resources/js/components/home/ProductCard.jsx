@@ -42,13 +42,13 @@ export default function ProductCard({ product }) {
       className="group bg-white rounded-2xl border border-slate-200/90 hover:border-[#c59324] hover:shadow-lg hover:shadow-slate-200/50 transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-pointer"
     >
       <div>
-        <div className="relative w-full h-52 sm:h-56 bg-gradient-to-b from-slate-50/50 via-white to-slate-50/30 border-b border-slate-100 flex items-center justify-center p-4">
-          <span className="absolute top-3 left-3 z-10 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#0c2340] text-white">
+        <div className="relative w-full h-32 sm:h-52 md:h-56 bg-gradient-to-b from-slate-50/50 via-white to-slate-50/30 border-b border-slate-100 flex items-center justify-center p-2.5 sm:p-4">
+          <span className="absolute top-2 left-2 sm:top-3 sm:left-3 z-10 inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-[#0c2340] text-white">
             {dosageForm}
           </span>
 
           {strength && (
-            <span className="absolute top-3 right-3 z-10 inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-[#0c2340] bg-amber-50 border border-amber-200/70">
+            <span className="absolute top-2 right-2 sm:top-3 sm:right-3 z-10 inline-flex items-center px-2 py-0.5 sm:px-2.5 rounded-full text-[10px] sm:text-[11px] font-semibold text-[#0c2340] bg-amber-50 border border-amber-200/70">
               {strength}
             </span>
           )}
@@ -62,42 +62,42 @@ export default function ProductCard({ product }) {
               className="max-h-full max-w-full object-contain filter drop-shadow-sm group-hover:scale-105 transition-transform duration-300"
             />
           ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center bg-slate-50/50 p-4">
-              <div className="w-14 h-14 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-[#c59324] group-hover:scale-105 transition-transform duration-200">
+            <div className="w-full h-full flex flex-col items-center justify-center bg-slate-50/50 p-3 sm:p-4">
+              <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-[#c59324] group-hover:scale-105 transition-transform duration-200">
                 {getDosageIcon(dosageForm)}
               </div>
             </div>
           )}
         </div>
 
-        <div className="p-4 sm:p-5">
+        <div className="p-3 sm:p-5">
           {categoryName && (
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#c59324] block mb-1">
+            <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#c59324] block mb-0.5 sm:mb-1 truncate">
               {categoryName}
             </span>
           )}
-          <h3 className="text-base font-bold text-[#0c2340] group-hover:text-[#c59324] transition-colors line-clamp-1">
+          <h3 className="text-sm sm:text-base font-bold text-[#0c2340] group-hover:text-[#c59324] transition-colors line-clamp-1">
             {brandName}
           </h3>
           {genericName ? (
-            <p className="text-xs text-slate-600 font-medium line-clamp-2 mt-1.5 leading-relaxed min-h-[2.5rem]">
+            <p className="text-[11px] sm:text-xs text-slate-600 font-medium line-clamp-1 sm:line-clamp-2 mt-1 sm:mt-1.5 leading-relaxed sm:min-h-[2.5rem]">
               {genericName}
             </p>
           ) : (
-            <p className="text-xs text-slate-400 font-medium line-clamp-1 mt-1.5">
+            <p className="text-[11px] sm:text-xs text-slate-400 font-medium line-clamp-1 mt-1 sm:mt-1.5">
               Clinical formulation monograph
             </p>
           )}
         </div>
       </div>
 
-      <div className="px-4 sm:px-5 pb-4 pt-0">
-        <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-          <span className="font-semibold text-slate-600 truncate flex items-center gap-1.5">
+      <div className="px-3 sm:px-5 pb-3 sm:pb-4 pt-0">
+        <div className="pt-2.5 sm:pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+          <span className="font-semibold text-slate-600 truncate flex items-center gap-1 sm:gap-1.5">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-            <span className="text-[11px]">WHO-GMP Validated</span>
+            <span className="text-[10px] sm:text-[11px]">WHO-GMP</span>
           </span>
-          <span className="text-[#c59324] font-bold inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform shrink-0">
+          <span className="text-[#c59324] font-bold inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform shrink-0 text-[11px] sm:text-xs">
             <span>Dossier</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </span>

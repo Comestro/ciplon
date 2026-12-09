@@ -105,7 +105,7 @@ export default function ProductDetailsPage({ product, relatedProducts: initialRe
     prescriptionStatus: prescriptionType,
     manufacturer: {
       '@type': 'Organization',
-      name: 'Walpar Wellness Pvt. Ltd. / Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare)',
+      name: 'Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare) / Walpar Wellness Pvt. Ltd.',
     },
     recognizingAuthority: {
       '@type': 'Organization',
@@ -371,8 +371,8 @@ export default function ProductDetailsPage({ product, relatedProducts: initialRe
                 <div className="border-t border-slate-200/70 pt-2 space-y-1.5">
                   <span className="font-bold text-[#c59324] text-[11px] uppercase tracking-wider block">Authorized Manufacturing Partners:</span>
                   <div className="space-y-1 text-slate-600 pl-2 border-l-2 border-[#c59324]/40">
-                    <p className="font-medium text-slate-800">1. Walpar Wellness Pvt. Ltd. <span className="text-[10px] text-slate-500 font-normal">(WHO-GMP & ISO 9001:2015 — Khatraj, Gujarat)</span></p>
-                    <p className="font-medium text-slate-800">2. Akums Drugs & Pharmaceuticals Ltd. <span className="text-[10px] text-slate-500 font-normal">(Pure & Cure Healthcare — Haridwar & Baddi)</span></p>
+                    <p className="font-medium text-slate-800">1. Akums Drugs & Pharmaceuticals Ltd. <span className="text-[10px] text-slate-500 font-normal">(Pure & Cure Healthcare — Haridwar & Baddi)</span></p>
+                    <p className="font-medium text-slate-800">2. Walpar Wellness Pvt. Ltd. <span className="text-[10px] text-slate-500 font-normal">(WHO-GMP & ISO 9001:2015 — Khatraj, Gujarat)</span></p>
                   </div>
                 </div>
               </div>

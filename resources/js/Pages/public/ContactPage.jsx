@@ -56,7 +56,7 @@ export default function ContactPage({ company }) {
               name: 'How can I request Certificates of Analysis (COA)?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Every batch marketed by Ciplon is accompanied by an authenticated Certificate of Analysis (COA) issued by our certified manufacturing partners (Walpar Wellness or Akums Group / Pure & Cure Healthcare). You can submit a request with the batch number via our contact form or by emailing info@ciplonpharma.in.',
+                text: 'Every batch marketed by Ciplon is accompanied by an authenticated Certificate of Analysis (COA) issued by our certified manufacturing partners (Akums Group / Pure & Cure Healthcare or Walpar Wellness). You can submit a request with the batch number via our contact form or by emailing info@ciplonpharma.in.',
               },
             },
             {
@@ -140,37 +140,20 @@ export default function ContactPage({ company }) {
                       <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                         M24/A, KH No. 294, 1st Floor, Batla House, Okhla, Jamia Nagar, South Delhi, Delhi - 110025, India
                       </p>
-                      <div className="mt-3 pt-3 border-t border-slate-100 flex flex-wrap gap-2 text-xs font-medium text-slate-500">
-                        <span className="bg-slate-100 px-2 py-0.5 rounded">ISO 9001:2015</span>
-                        <span className="bg-slate-100 px-2 py-0.5 rounded">FSSAI 10426340000172</span>
+                      <div className="mt-3 pt-3 border-t border-slate-100 space-y-1.5 text-xs">
+                        <div className="flex flex-wrap gap-1.5 font-medium text-slate-600">
+                          <span className="bg-slate-100 px-2 py-0.5 rounded font-mono text-[11px]">GST: {companyData?.gst_tax_id || '10AANCC6406L1ZH'}</span>
+                          <span className="bg-amber-50 text-[#c59324] px-2 py-0.5 rounded font-semibold text-[11px]">ISO 9001:2015</span>
+                        </div>
+                        <p className="text-[11px] font-mono text-slate-500">
+                          <strong className="font-sans text-slate-700">DL No:</strong> {companyData?.drug_license_no || 'WLF20B2026BR003829, WLF21B2026BR003792'}
+                        </p>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                {/* Card 2: Manufacturing Partner (Walpar Wellness) */}
-                <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-[#c59324]/40 transition-colors">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-slate-100 border border-slate-200 text-[#0c2340] flex items-center justify-center shrink-0 p-1.5">
-                      <img src="/images/walpar_logo.png" alt="Walpar" className="h-full w-auto object-contain" />
-                    </div>
-                    <div>
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Manufacturing Partner (Gujarat)</span>
-                      <h3 className="text-base font-bold text-[#0c2340] mt-0.5 mb-1.5">
-                        Walpar Wellness Pvt. Ltd.
-                      </h3>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Plot No. 2/A & 06, Opp. Sabarmati Gas Station, Khatraj, Kalol, Gandhinagar, Gujarat - 382721
-                      </p>
-                      <div className="mt-3 pt-3 border-t border-slate-100 flex flex-wrap gap-2 text-xs font-medium text-slate-500">
-                        <span className="bg-amber-50 text-[#c59324] px-2 py-0.5 rounded font-semibold">WHO-GMP Certified</span>
-                        <span className="bg-slate-100 px-2 py-0.5 rounded">ISO 9001:2015</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Card 3: Manufacturing Partner (Akums Group / Pure & Cure) */}
+                {/* Card 2: Manufacturing Partner (Akums Group / Pure & Cure) */}
                 <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-[#c59324]/40 transition-colors">
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 rounded-xl bg-slate-100 border border-slate-200 text-[#0c2340] flex items-center justify-center shrink-0 p-1.5">
@@ -192,6 +175,28 @@ export default function ContactPage({ company }) {
                   </div>
                 </div>
 
+                {/* Card 3: Manufacturing Partner (Walpar Wellness) */}
+                <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-[#c59324]/40 transition-colors">
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-xl bg-slate-100 border border-slate-200 text-[#0c2340] flex items-center justify-center shrink-0 p-1.5">
+                      <img src="/images/walpar_logo.png" alt="Walpar" className="h-full w-auto object-contain" />
+                    </div>
+                    <div>
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Manufacturing Partner (Gujarat)</span>
+                      <h3 className="text-base font-bold text-[#0c2340] mt-0.5 mb-1.5">
+                        Walpar Wellness Pvt. Ltd.
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Plot No. 2/A & 06, Opp. Sabarmati Gas Station, Khatraj, Kalol, Gandhinagar, Gujarat - 382721
+                      </p>
+                      <div className="mt-3 pt-3 border-t border-slate-100 flex flex-wrap gap-2 text-xs font-medium text-slate-500">
+                        <span className="bg-amber-50 text-[#c59324] px-2 py-0.5 rounded font-semibold">WHO-GMP Certified</span>
+                        <span className="bg-slate-100 px-2 py-0.5 rounded">ISO 9001:2015</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
                 {/* Direct Communications */}
                 <div className="p-6 rounded-2xl bg-[#0c2340] text-white">
                   <h4 className="text-sm font-bold text-[#dfad36] uppercase tracking-wider mb-4">
@@ -206,9 +211,9 @@ export default function ContactPage({ company }) {
                     </div>
                     <div className="flex items-center gap-3">
                       <Phone className="w-4 h-4 text-[#dfad36] shrink-0" />
-                      <span className="text-slate-200">
-                        {companyData?.company_phone || '+91 800 458 7290'}
-                      </span>
+                      <a href={`tel:${(companyData?.company_phone || '+91 88939 57588').replace(/\s+/g, '')}`} className="text-slate-200 hover:text-white font-semibold">
+                        {companyData?.company_phone || '+91 88939 57588'}
+                      </a>
                     </div>
                     <div className="flex items-center gap-3">
                       <Clock className="w-4 h-4 text-[#dfad36] shrink-0" />
@@ -375,7 +380,7 @@ export default function ContactPage({ company }) {
               <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200">
                 <h4 className="text-sm font-bold text-[#0c2340]">How can I request Certificates of Analysis (COA)?</h4>
                 <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                  Every batch marketed by Ciplon is accompanied by an authenticated Certificate of Analysis (COA) issued by our certified manufacturing partners (Walpar Wellness or Akums Group / Pure & Cure Healthcare). You can submit a request with the batch number via this form or by emailing info@ciplonpharma.in.
+                  Every batch marketed by Ciplon is accompanied by an authenticated Certificate of Analysis (COA) issued by our certified manufacturing partners (Akums Group / Pure & Cure Healthcare or Walpar Wellness). You can submit a request with the batch number via this form or by emailing info@ciplonpharma.in.
                 </p>
               </div>
 

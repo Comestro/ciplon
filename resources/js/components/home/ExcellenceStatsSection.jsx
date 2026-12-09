@@ -18,7 +18,7 @@ export default function ExcellenceStatsSection() {
       icon: TrendingUp,
       badge: 'Certified Facilities',
       mainText: '2 Manufacturing Partners',
-      subText: 'Walpar Wellness (Gujarat) & Akums Group (Uttarakhand)',
+      subText: 'Akums Drugs & Pharmaceuticals (Uttarakhand) & Walpar Wellness (Gujarat)',
       footnote: 'Automated Blistering & Serialization',
     },
     {

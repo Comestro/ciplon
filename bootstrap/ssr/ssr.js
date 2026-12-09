@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Head, Link, createInertiaApp, router, useForm, usePage } from "@inertiajs/react";
-import { Activity, AlertCircle, AlertTriangle, Archive, ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Award, Battery, BatteryCharging, Bell, Briefcase, Building2, Calendar, CalendarCheck, CalendarClock, CalendarRange, Check, CheckCheck, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Clock, Compass, Copy, Crosshair, Database, Download, Droplet, Edit2, Edit3, ExternalLink, Eye, EyeOff, Factory, FileCheck2, FileText, Film, Filter, FlaskConical, Folder, FolderEdit, FolderPlus, FolderTree, Gift, Globe, Globe2, GripVertical, Handshake, HeartPulse, Image, ImageIcon, Key, KeyRound, Layers, LayoutDashboard, LayoutGrid, Link as Link$1, List, Loader2, Lock, LogIn, LogOut, Mail, MapPin, Maximize, Megaphone, Menu, MessageSquare, Microscope, Minimize, Navigation, Package, Percent, Phone, PhoneCall, Pill, Play, Plus, PlusCircle, Presentation, Radio, Receipt, RefreshCw, RotateCcw, RotateCw, Save, Search, Send, Settings, Share2, Shield, ShieldAlert, ShieldCheck, ShoppingBag, Sliders, Smartphone, Sparkles, Star, Stethoscope, Store, Target, Thermometer, ToggleLeft, Trash2, TrendingUp, Truck, Upload, UploadCloud, User, UserCheck, UserPlus, Users, X, XCircle } from "lucide-react";
+import { Activity, AlertCircle, AlertTriangle, Archive, ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Award, Battery, BatteryCharging, Bell, Briefcase, Building2, Calendar, CalendarCheck, CalendarClock, CalendarRange, Check, CheckCheck, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Clock, Compass, Copy, Crosshair, Database, Download, Droplet, Edit2, Edit3, ExternalLink, Eye, EyeOff, Factory, FileCheck2, FileText, Film, Filter, FlaskConical, Folder, FolderEdit, FolderPlus, FolderTree, Gift, Globe, Globe2, GripVertical, Handshake, HeartPulse, Home, Image, ImageIcon, Key, KeyRound, Layers, LayoutDashboard, LayoutGrid, Link as Link$1, List, Loader2, Lock, LogIn, LogOut, Mail, MapPin, Maximize, Megaphone, Menu, MessageSquare, Microscope, Minimize, Navigation, Package, Percent, Phone, PhoneCall, Pill, Play, Plus, PlusCircle, Presentation, Radio, Receipt, RefreshCw, RotateCcw, RotateCw, Save, Search, Send, Settings, Share2, Shield, ShieldAlert, ShieldCheck, ShoppingBag, Sliders, Smartphone, Sparkles, Star, Stethoscope, Store, Target, Thermometer, ToggleLeft, Trash2, TrendingUp, Truck, Upload, UploadCloud, User, UserCheck, UserPlus, Users, X, XCircle } from "lucide-react";
 import toast from "react-hot-toast";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import axios from "axios";
@@ -6714,6 +6714,353 @@ function TrackingDashboard({ mapbox = {}, kpi = {}, field_representatives = [], 
 	}) });
 }
 //#endregion
+//#region resources/js/components/common/Container.jsx
+function Container({ children, className = "", size = "default" }) {
+	const sizeClasses = {
+		narrow: "max-w-5xl",
+		default: "max-w-7xl",
+		wide: "max-w-[1400px]",
+		full: "max-w-full"
+	};
+	return /* @__PURE__ */ jsx("div", {
+		className: `mx-auto w-full px-4 sm:px-6 lg:px-8 ${sizeClasses[size] || sizeClasses.default} ${className}`,
+		children
+	});
+}
+//#endregion
+//#region resources/js/components/common/Button.jsx
+function Button({ children, variant = "primary", size = "md", href, onClick, type = "button", icon: Icon, iconPosition = "right", className = "", disabled = false, ...props }) {
+	const baseStyles = "inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer";
+	const variants = {
+		primary: "bg-[#0c2340] text-white hover:bg-[#123055] active:bg-[#07172b] focus:ring-[#c59324] shadow-xs",
+		medical: "bg-gradient-to-r from-[#c59324] via-[#d4a029] to-[#b8831b] text-white hover:from-[#b8831b] hover:to-[#9f6d0f] focus:ring-[#c59324] shadow-xs",
+		secondary: "bg-amber-50 text-[#0c2340] border border-amber-200/80 hover:bg-amber-100/70 focus:ring-[#c59324]",
+		outline: "bg-white text-slate-700 border border-slate-200 hover:border-[#c59324] hover:text-[#0c2340] active:bg-slate-100 focus:ring-[#c59324]",
+		white: "bg-white text-slate-900 hover:bg-slate-100 active:bg-slate-200 focus:ring-white",
+		ghost: "bg-transparent text-slate-700 hover:bg-amber-50/50 hover:text-[#0c2340] active:bg-slate-200 focus:ring-[#c59324]"
+	};
+	const sizes = {
+		sm: "px-3.5 py-1.5 text-xs gap-1.5",
+		md: "px-5 py-2.5 text-sm gap-2",
+		lg: "px-6 py-3 text-base gap-2.5 font-semibold"
+	};
+	const combinedClasses = `${baseStyles} ${variants[variant] || variants.primary} ${sizes[size] || sizes.md} ${className}`;
+	const content = /* @__PURE__ */ jsxs(Fragment, { children: [
+		Icon && iconPosition === "left" && /* @__PURE__ */ jsx(Icon, { className: "w-4 h-4 shrink-0 transition-transform group-hover:-translate-x-0.5" }),
+		/* @__PURE__ */ jsx("span", { children }),
+		Icon && iconPosition === "right" && /* @__PURE__ */ jsx(Icon, { className: "w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5" })
+	] });
+	if (href) {
+		if (href.startsWith("/") && !href.includes("#")) return /* @__PURE__ */ jsx(Link, {
+			href,
+			className: `group ${combinedClasses}`,
+			...props,
+			children: content
+		});
+		return /* @__PURE__ */ jsx("a", {
+			href,
+			className: `group ${combinedClasses}`,
+			...props,
+			children: content
+		});
+	}
+	return /* @__PURE__ */ jsx("button", {
+		type,
+		onClick,
+		disabled,
+		className: `group ${combinedClasses}`,
+		...props,
+		children: content
+	});
+}
+//#endregion
+//#region resources/js/components/Header.jsx
+function Header({ companyData, onOpenEnquiryModal }) {
+	const [isScrolled, setIsScrolled] = useState(false);
+	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+	const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+	const { url, props } = usePage();
+	const user = props?.auth?.user;
+	const isMR = user && (user.role === "mr" || user.roles?.includes("mr"));
+	const isAdmin = user && (user.role === "admin" || user.role === "super_admin" || user.role === "manager" || user.roles?.includes("admin") || user.roles?.includes("super_admin"));
+	const portalHref = isMR ? "/mr/dashboard" : isAdmin ? "/admin" : "/login";
+	const currentPath = url.split("?")[0];
+	currentPath.startsWith("/products");
+	const getQueryParam = (param) => {
+		try {
+			return new URLSearchParams(url.split("?")[1] || "").get(param) || "";
+		} catch {
+			return "";
+		}
+	};
+	const [searchTerm, setSearchTerm] = useState(getQueryParam("search"));
+	useEffect(() => {
+		setSearchTerm(getQueryParam("search"));
+	}, [url]);
+	useEffect(() => {
+		const handleScroll = () => {
+			setIsScrolled(window.scrollY > 20);
+		};
+		window.addEventListener("scroll", handleScroll, { passive: true });
+		return () => window.removeEventListener("scroll", handleScroll);
+	}, []);
+	useEffect(() => {
+		if (typeof document !== "undefined") document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
+		return () => {
+			if (typeof document !== "undefined") document.body.style.overflow = "";
+		};
+	}, [mobileMenuOpen]);
+	const navLinks = [
+		{
+			name: "Home",
+			href: "/",
+			icon: Home
+		},
+		{
+			name: "About Us",
+			href: "/about",
+			icon: Building2
+		},
+		{
+			name: "Products & Formulations",
+			href: "/products",
+			icon: Pill
+		},
+		{
+			name: "Quality & WHO-GMP",
+			href: "/quality",
+			icon: ShieldCheck
+		},
+		{
+			name: "Contact Corporate Desk",
+			href: "/contact",
+			icon: Phone
+		}
+	];
+	const rawCompanyName = companyData?.company_name || companyData?.companyName || "Ciplon Life Sciences";
+	const companyPhone = companyData?.company_phone || companyData?.companyPhone || "+91 88939 57588";
+	const logoUrl = companyData?.logo_url || companyData?.logoUrl;
+	rawCompanyName.toUpperCase().replace(" PHARMACEUTICALS", "").replace(" LIFE SCIENCES", "").replace(" PVT. LTD.", "").replace(" LTD.", "").trim();
+	return /* @__PURE__ */ jsxs("header", {
+		className: "sticky top-0 z-50 w-full transition-all duration-300",
+		children: [/* @__PURE__ */ jsx("nav", {
+			className: `bg-white/95 backdrop-blur-xs border-b border-slate-200 transition-all duration-200 ${isScrolled ? "py-1.5 shadow-xs" : "py-2"}`,
+			children: /* @__PURE__ */ jsx(Container, {
+				size: "wide",
+				children: /* @__PURE__ */ jsxs("div", {
+					className: "flex items-center justify-between gap-4 xl:gap-8",
+					children: [
+						/* @__PURE__ */ jsx(Link, {
+							href: "/",
+							onClick: () => {
+								if (window.location.pathname === "/") window.scrollTo({
+									top: 0,
+									behavior: "smooth"
+								});
+							},
+							className: "flex items-center shrink-0 group focus:outline-none py-0.5",
+							title: "Ciplon Pharmaceuticals",
+							children: /* @__PURE__ */ jsx("img", {
+								src: logoUrl || "/images/ciplon_logo.png",
+								alt: "Ciplon Pharma Private Limited",
+								className: "h-11 sm:h-12 lg:h-14 w-auto max-w-[200px] sm:max-w-[240px] lg:max-w-[280px] object-contain transition-all",
+								onError: (e) => {
+									e.currentTarget.src = "/images/ciplon_logo.png";
+								}
+							})
+						}),
+						/* @__PURE__ */ jsxs("nav", {
+							className: "hidden lg:flex items-center gap-4 xl:gap-6 text-xs font-semibold tracking-wide text-slate-700 whitespace-nowrap",
+							children: [
+								/* @__PURE__ */ jsx(Link, {
+									href: "/",
+									className: `hover:text-[#c59324] transition-colors uppercase whitespace-nowrap ${currentPath === "/" ? "text-[#c59324]" : ""}`,
+									children: "HOME"
+								}),
+								/* @__PURE__ */ jsxs("div", {
+									className: "relative group/menu py-1",
+									children: [/* @__PURE__ */ jsxs(Link, {
+										href: "/about",
+										className: "flex items-center gap-1 hover:text-[#c59324] transition-colors uppercase whitespace-nowrap cursor-pointer",
+										children: [/* @__PURE__ */ jsx("span", { children: "ABOUT US" }), /* @__PURE__ */ jsx("span", {
+											className: "text-[8px] text-slate-400 group-hover/menu:text-[#c59324] transition-transform group-hover/menu:rotate-180",
+											children: "▼"
+										})]
+									}), /* @__PURE__ */ jsxs("div", {
+										className: "absolute top-full left-0 hidden group-hover/menu:block min-w-[240px] w-max bg-white rounded-2xl shadow-xl border border-slate-100 py-2.5 px-1.5 z-50 animate-in fade-in slide-in-from-top-1 duration-150",
+										children: [
+											/* @__PURE__ */ jsx(Link, {
+												href: "/about",
+												className: "block px-4 py-2 text-xs font-medium text-slate-700 hover:bg-amber-50/60 hover:text-[#c59324] rounded-lg transition-colors whitespace-nowrap",
+												children: "Corporate Overview"
+											}),
+											/* @__PURE__ */ jsx(Link, {
+												href: "/about",
+												className: "block px-4 py-2 text-xs font-medium text-slate-700 hover:bg-amber-50/60 hover:text-[#c59324] rounded-lg transition-colors whitespace-nowrap",
+												children: "Walpar Manufacturing"
+											}),
+											/* @__PURE__ */ jsx(Link, {
+												href: "/quality",
+												className: "block px-4 py-2 text-xs font-medium text-slate-700 hover:bg-amber-50/60 hover:text-[#c59324] rounded-lg transition-colors whitespace-nowrap",
+												children: "Quality & Certifications"
+											}),
+											/* @__PURE__ */ jsx("a", {
+												href: "/#news",
+												className: "block px-4 py-2 text-xs font-medium text-slate-700 hover:bg-amber-50/60 hover:text-[#c59324] rounded-lg transition-colors whitespace-nowrap",
+												children: "Corporate Media"
+											})
+										]
+									})]
+								}),
+								/* @__PURE__ */ jsx(Link, {
+									href: "/products",
+									className: "hover:text-[#c59324] transition-colors uppercase whitespace-nowrap",
+									children: "PRODUCTS"
+								}),
+								/* @__PURE__ */ jsxs("div", {
+									className: "relative group/menu py-1",
+									children: [/* @__PURE__ */ jsxs(Link, {
+										href: "/quality",
+										className: "flex items-center gap-1 hover:text-[#c59324] transition-colors uppercase whitespace-nowrap cursor-pointer",
+										children: [/* @__PURE__ */ jsx("span", { children: "QUALITY & GMP" }), /* @__PURE__ */ jsx("span", {
+											className: "text-[8px] text-slate-400 group-hover/menu:text-[#c59324] transition-transform group-hover/menu:rotate-180",
+											children: "▼"
+										})]
+									}), /* @__PURE__ */ jsxs("div", {
+										className: "absolute top-full left-0 hidden group-hover/menu:block min-w-[240px] w-max bg-white rounded-2xl shadow-xl border border-slate-100 py-2 px-1 z-50 animate-in fade-in slide-in-from-top-1 duration-150",
+										children: [
+											/* @__PURE__ */ jsx(Link, {
+												href: "/quality",
+												className: "block px-4 py-2 text-xs font-medium text-slate-700 hover:bg-amber-50/60 hover:text-[#c59324] rounded-lg transition-colors whitespace-nowrap",
+												children: "WHO-GMP Facilities"
+											}),
+											/* @__PURE__ */ jsx(Link, {
+												href: "/quality",
+												className: "block px-4 py-2 text-xs font-medium text-slate-700 hover:bg-amber-50/60 hover:text-[#c59324] rounded-lg transition-colors whitespace-nowrap",
+												children: "ISO 9001:2015 Standards"
+											}),
+											/* @__PURE__ */ jsx(Link, {
+												href: "/quality",
+												className: "block px-4 py-2 text-xs font-medium text-slate-700 hover:bg-amber-50/60 hover:text-[#c59324] rounded-lg transition-colors whitespace-nowrap",
+												children: "Quality Control (QC)"
+											})
+										]
+									})]
+								}),
+								/* @__PURE__ */ jsx("a", {
+									href: "/#science",
+									className: "hover:text-[#c59324] transition-colors uppercase whitespace-nowrap",
+									children: "QUALITY & R&D"
+								}),
+								/* @__PURE__ */ jsx(Link, {
+									href: "/contact",
+									className: `hover:text-[#c59324] transition-colors uppercase whitespace-nowrap cursor-pointer ${currentPath === "/contact" ? "text-[#c59324]" : ""}`,
+									children: "CONTACT"
+								})
+							]
+						}),
+						/* @__PURE__ */ jsx("div", {
+							className: "flex items-center lg:hidden",
+							children: /* @__PURE__ */ jsx("button", {
+								type: "button",
+								onClick: () => setMobileMenuOpen(!mobileMenuOpen),
+								className: "p-2 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#c59324] cursor-pointer",
+								"aria-label": "Toggle navigation menu",
+								children: mobileMenuOpen ? /* @__PURE__ */ jsx(X, { className: "w-6 h-6" }) : /* @__PURE__ */ jsx(Menu, { className: "w-6 h-6" })
+							})
+						})
+					]
+				})
+			})
+		}), mobileMenuOpen && /* @__PURE__ */ jsxs("div", {
+			className: "lg:hidden fixed inset-0 z-50 flex justify-end",
+			children: [/* @__PURE__ */ jsx("div", {
+				className: "fixed inset-0 bg-[#07172b]/60 backdrop-blur-xs transition-opacity",
+				onClick: () => setMobileMenuOpen(false),
+				"aria-hidden": "true"
+			}), /* @__PURE__ */ jsxs("aside", {
+				className: "relative z-10 w-[84%] max-w-xs h-full bg-white shadow-2xl flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-200",
+				children: [/* @__PURE__ */ jsxs("div", { children: [
+					/* @__PURE__ */ jsxs("div", {
+						className: "flex items-center justify-between px-5 py-4 border-b border-slate-100",
+						children: [/* @__PURE__ */ jsx(Link, {
+							href: "/",
+							onClick: () => setMobileMenuOpen(false),
+							className: "flex items-center focus:outline-none",
+							children: /* @__PURE__ */ jsx("img", {
+								src: logoUrl || "/images/ciplon_logo.png",
+								alt: "Ciplon Pharma Private Limited",
+								className: "h-10 w-auto max-w-[175px] object-contain"
+							})
+						}), /* @__PURE__ */ jsx("button", {
+							type: "button",
+							onClick: () => setMobileMenuOpen(false),
+							className: "p-2 rounded-xl text-slate-500 hover:text-[#0c2340] hover:bg-slate-100 transition-colors cursor-pointer",
+							"aria-label": "Close navigation drawer",
+							children: /* @__PURE__ */ jsx(X, { className: "w-5 h-5" })
+						})]
+					}),
+					/* @__PURE__ */ jsxs("div", {
+						className: "px-4 py-4 space-y-1",
+						children: [/* @__PURE__ */ jsx("p", {
+							className: "px-3 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400",
+							children: "Navigation"
+						}), navLinks.map((link) => {
+							const Icon = link.icon;
+							const isActive = link.href === "/" ? currentPath === "/" : currentPath.startsWith(link.href);
+							return /* @__PURE__ */ jsxs(Link, {
+								href: link.href,
+								onClick: () => setMobileMenuOpen(false),
+								className: `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${isActive ? "bg-amber-50/90 text-[#c59324] border border-amber-200/60" : "text-slate-700 hover:bg-slate-50 hover:text-[#0c2340]"}`,
+								children: [/* @__PURE__ */ jsx(Icon, { className: `w-4 h-4 shrink-0 ${isActive ? "text-[#c59324]" : "text-slate-400"}` }), /* @__PURE__ */ jsx("span", { children: link.name })]
+							}, link.name);
+						})]
+					}),
+					/* @__PURE__ */ jsxs("div", {
+						className: "px-4 pt-2 pb-4 border-t border-slate-100 space-y-2",
+						children: [
+							/* @__PURE__ */ jsx("p", {
+								className: "px-3 pt-2 text-[10px] font-bold uppercase tracking-widest text-slate-400",
+								children: "Portals & Access"
+							}),
+							/* @__PURE__ */ jsxs(Link, {
+								href: isAdmin ? "/admin" : "/admin/login",
+								onClick: () => setMobileMenuOpen(false),
+								className: "flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#0c2340] hover:bg-[#13335a] text-white text-xs font-bold transition-colors shadow-xs",
+								children: [/* @__PURE__ */ jsxs("span", {
+									className: "flex items-center gap-2.5",
+									children: [/* @__PURE__ */ jsx(Lock, { className: "w-4 h-4 text-[#dfad36]" }), /* @__PURE__ */ jsx("span", { children: isAdmin ? "Admin Dashboard" : "Admin Login" })]
+								}), /* @__PURE__ */ jsx(ArrowRight, { className: "w-3.5 h-3.5 text-[#dfad36]" })]
+							}),
+							/* @__PURE__ */ jsxs(Link, {
+								href: portalHref,
+								onClick: () => setMobileMenuOpen(false),
+								className: "flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-amber-50/70 text-slate-700 hover:text-[#c59324] border border-slate-200/80 text-xs font-semibold transition-colors",
+								children: [/* @__PURE__ */ jsxs("span", {
+									className: "flex items-center gap-2.5",
+									children: [/* @__PURE__ */ jsx(LogIn, { className: "w-4 h-4 text-slate-500" }), /* @__PURE__ */ jsx("span", { children: isMR ? "MR Connect Portal" : "MR / Partner Login" })]
+								}), /* @__PURE__ */ jsx(ArrowRight, { className: "w-3.5 h-3.5 text-slate-400" })]
+							})
+						]
+					})
+				] }), /* @__PURE__ */ jsxs("div", {
+					className: "p-4 border-t border-slate-100 bg-slate-50/70 space-y-3",
+					children: [/* @__PURE__ */ jsxs(Link, {
+						href: "/products",
+						onClick: () => setMobileMenuOpen(false),
+						className: "w-full justify-center bg-gradient-to-r from-[#c59324] to-[#dfad36] hover:brightness-105 text-[#07172b] text-xs font-bold py-3 px-4 rounded-xl flex items-center gap-2 transition-all shadow-sm",
+						children: [/* @__PURE__ */ jsx("span", { children: "View Product Catalog" }), /* @__PURE__ */ jsx(ArrowRight, { className: "w-4 h-4" })]
+					}), companyPhone && /* @__PURE__ */ jsxs("a", {
+						href: `tel:${companyPhone.replace(/\s+/g, "")}`,
+						className: "flex items-center justify-center gap-2 py-1 text-xs font-semibold text-[#0c2340] hover:text-[#c59324] transition-colors",
+						children: [/* @__PURE__ */ jsx(Phone, { className: "w-3.5 h-3.5 text-[#c59324]" }), /* @__PURE__ */ jsx("span", { children: companyPhone })]
+					})]
+				})]
+			})]
+		})]
+	});
+}
+//#endregion
 //#region resources/js/components/auth/ForgotPasswordModal.jsx
 function FieldError({ error }) {
 	if (!error) return null;
@@ -7179,7 +7526,6 @@ function LoginPage() {
 	const { props } = usePage();
 	const companyProfile = props.company || {};
 	const [showPassword, setShowPassword] = useState(false);
-	const [demoLoading, setDemoLoading] = useState(null);
 	const [showForgotModal, setShowForgotModal] = useState(false);
 	useEffect(() => {
 		if (typeof window !== "undefined") {
@@ -7195,54 +7541,14 @@ function LoginPage() {
 		e.preventDefault();
 		post("/login", { onFinish: () => reset("password") });
 	};
-	const handleQuickLogin = (role) => {
-		const email = role === "mr" ? "mr@ciplon.com" : "admin@gmail.com";
-		const password = "123456789";
-		setDemoLoading(role);
-		setData("email", email);
-		setData("password", password);
-		router.post("/login", {
-			email,
-			password,
-			remember: true
-		}, { onFinish: () => {
-			setDemoLoading(null);
-			reset("password");
-		} });
-	};
 	const companyName = companyProfile?.company_name || "Ciplon Pharma Private Limited";
 	companyProfile?.logo_url;
 	return /* @__PURE__ */ jsxs("div", {
-		className: "min-h-screen bg-[#fbfbfd] flex flex-col justify-between p-4 sm:p-6 font-sans text-slate-800",
+		className: "min-h-screen bg-[#fbfbfd] flex flex-col justify-between font-sans text-slate-800",
 		children: [
-			/* @__PURE__ */ jsxs("header", {
-				className: "max-w-6xl w-full mx-auto flex items-center justify-between py-2 border-b border-slate-100",
-				children: [/* @__PURE__ */ jsxs(Link, {
-					href: "/",
-					className: "flex items-center gap-2.5 group cursor-pointer",
-					children: [/* @__PURE__ */ jsx("div", {
-						className: "w-8 h-8 rounded-xl bg-gradient-to-br from-violet-600 via-indigo-600 to-purple-700 text-white flex items-center justify-center font-semibold text-xs shrink-0",
-						children: "CP"
-					}), /* @__PURE__ */ jsxs("div", {
-						className: "flex flex-col",
-						children: [/* @__PURE__ */ jsx("span", {
-							className: "text-xs font-semibold tracking-tight text-slate-800",
-							children: companyName
-						}), /* @__PURE__ */ jsx("span", {
-							className: "text-[10px] text-slate-400 font-normal",
-							children: "Enterprise Field & Admin Suite"
-						})]
-					})]
-				}), /* @__PURE__ */ jsx("div", {
-					className: "flex items-center gap-2",
-					children: /* @__PURE__ */ jsxs("span", {
-						className: "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100 text-[10px] font-medium",
-						children: [/* @__PURE__ */ jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" }), "System Operational"]
-					})
-				})]
-			}),
+			/* @__PURE__ */ jsx(Header, { companyData: companyProfile }),
 			/* @__PURE__ */ jsx("main", {
-				className: "flex-1 flex items-center justify-center py-10 px-2 sm:px-4",
+				className: "flex-1 flex items-center justify-center py-10 px-4",
 				children: /* @__PURE__ */ jsxs("div", {
 					className: "w-full max-w-sm space-y-6",
 					children: [
@@ -7260,9 +7566,9 @@ function LoginPage() {
 							className: "p-3 rounded-xl bg-rose-50 text-rose-700 text-xs border border-rose-200/60 flex items-center gap-2",
 							children: [/* @__PURE__ */ jsx(AlertCircle, { className: "w-4 h-4 shrink-0 text-rose-500" }), /* @__PURE__ */ jsx("span", { children: props.flash.error })]
 						}),
-						/* @__PURE__ */ jsxs("div", {
+						/* @__PURE__ */ jsx("div", {
 							className: "bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-7 space-y-4",
-							children: [/* @__PURE__ */ jsxs("form", {
+							children: /* @__PURE__ */ jsxs("form", {
 								onSubmit: handleSubmit,
 								noValidate: true,
 								className: "space-y-4",
@@ -7350,38 +7656,12 @@ function LoginPage() {
 									}),
 									/* @__PURE__ */ jsx("button", {
 										type: "submit",
-										disabled: processing || demoLoading !== null,
-										className: "w-full mt-2 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60",
-										children: processing && demoLoading === null ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("div", { className: "w-3.5 h-3.5 border-2 border-white/60 border-t-white rounded-full animate-spin" }), /* @__PURE__ */ jsx("span", { children: "Authenticating..." })] }) : /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("span", { children: "Sign In" }), /* @__PURE__ */ jsx(ArrowRight, { className: "w-3.5 h-3.5 text-violet-400" })] })
+										disabled: processing,
+										className: "w-full mt-2 py-2.5 px-4 rounded-xl bg-[#0c2340] hover:bg-[#13335a] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60",
+										children: processing ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("div", { className: "w-3.5 h-3.5 border-2 border-white/60 border-t-white rounded-full animate-spin" }), /* @__PURE__ */ jsx("span", { children: "Authenticating..." })] }) : /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("span", { children: "Sign In" }), /* @__PURE__ */ jsx(ArrowRight, { className: "w-3.5 h-3.5 text-[#dfad36]" })] })
 									})
 								]
-							}), /* @__PURE__ */ jsxs("div", {
-								className: "pt-3 border-t border-slate-100 space-y-2",
-								children: [/* @__PURE__ */ jsxs("div", {
-									className: "flex items-center justify-between text-[11px] text-slate-400 font-normal",
-									children: [/* @__PURE__ */ jsx("span", { children: "1-Click Fast Login" }), /* @__PURE__ */ jsx("span", {
-										className: "font-mono text-[10px] text-violet-600 bg-violet-50 px-1.5 py-0.2 rounded",
-										children: "Demo Ready"
-									})]
-								}), /* @__PURE__ */ jsxs("div", {
-									className: "grid grid-cols-2 gap-2",
-									children: [/* @__PURE__ */ jsxs("button", {
-										type: "button",
-										disabled: processing || demoLoading !== null,
-										onClick: () => handleQuickLogin("mr"),
-										className: "py-1.5 px-2.5 rounded-xl border border-slate-200/80 hover:bg-slate-50 text-slate-700 text-xs font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50",
-										title: "Sign in as Medical Representative",
-										children: [demoLoading === "mr" ? /* @__PURE__ */ jsx("div", { className: "w-3 h-3 border-2 border-slate-400 border-t-slate-800 rounded-full animate-spin" }) : /* @__PURE__ */ jsx(Stethoscope, { className: "w-3.5 h-3.5 text-violet-600" }), /* @__PURE__ */ jsx("span", { children: "Demo MR" })]
-									}), /* @__PURE__ */ jsxs("button", {
-										type: "button",
-										disabled: processing || demoLoading !== null,
-										onClick: () => handleQuickLogin("admin"),
-										className: "py-1.5 px-2.5 rounded-xl border border-slate-200/80 hover:bg-slate-50 text-slate-700 text-xs font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50",
-										title: "Sign in as System Admin",
-										children: [demoLoading === "admin" ? /* @__PURE__ */ jsx("div", { className: "w-3 h-3 border-2 border-slate-400 border-t-slate-800 rounded-full animate-spin" }) : /* @__PURE__ */ jsx(ShieldCheck, { className: "w-3.5 h-3.5 text-indigo-600" }), /* @__PURE__ */ jsx("span", { children: "Demo Admin" })]
-									})]
-								})]
-							})]
+							})
 						}),
 						/* @__PURE__ */ jsx("div", {
 							className: "text-center",
@@ -18364,379 +18644,6 @@ function VideoLibrary({ videos = [] }) {
 	});
 }
 //#endregion
-//#region resources/js/components/common/Container.jsx
-function Container({ children, className = "", size = "default" }) {
-	const sizeClasses = {
-		narrow: "max-w-5xl",
-		default: "max-w-7xl",
-		wide: "max-w-[1400px]",
-		full: "max-w-full"
-	};
-	return /* @__PURE__ */ jsx("div", {
-		className: `mx-auto w-full px-4 sm:px-6 lg:px-8 ${sizeClasses[size] || sizeClasses.default} ${className}`,
-		children
-	});
-}
-//#endregion
-//#region resources/js/components/common/Button.jsx
-function Button({ children, variant = "primary", size = "md", href, onClick, type = "button", icon: Icon, iconPosition = "right", className = "", disabled = false, ...props }) {
-	const baseStyles = "inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer";
-	const variants = {
-		primary: "bg-[#0c2340] text-white hover:bg-[#123055] active:bg-[#07172b] focus:ring-[#c59324] shadow-xs",
-		medical: "bg-gradient-to-r from-[#c59324] via-[#d4a029] to-[#b8831b] text-white hover:from-[#b8831b] hover:to-[#9f6d0f] focus:ring-[#c59324] shadow-xs",
-		secondary: "bg-amber-50 text-[#0c2340] border border-amber-200/80 hover:bg-amber-100/70 focus:ring-[#c59324]",
-		outline: "bg-white text-slate-700 border border-slate-200 hover:border-[#c59324] hover:text-[#0c2340] active:bg-slate-100 focus:ring-[#c59324]",
-		white: "bg-white text-slate-900 hover:bg-slate-100 active:bg-slate-200 focus:ring-white",
-		ghost: "bg-transparent text-slate-700 hover:bg-amber-50/50 hover:text-[#0c2340] active:bg-slate-200 focus:ring-[#c59324]"
-	};
-	const sizes = {
-		sm: "px-3.5 py-1.5 text-xs gap-1.5",
-		md: "px-5 py-2.5 text-sm gap-2",
-		lg: "px-6 py-3 text-base gap-2.5 font-semibold"
-	};
-	const combinedClasses = `${baseStyles} ${variants[variant] || variants.primary} ${sizes[size] || sizes.md} ${className}`;
-	const content = /* @__PURE__ */ jsxs(Fragment, { children: [
-		Icon && iconPosition === "left" && /* @__PURE__ */ jsx(Icon, { className: "w-4 h-4 shrink-0 transition-transform group-hover:-translate-x-0.5" }),
-		/* @__PURE__ */ jsx("span", { children }),
-		Icon && iconPosition === "right" && /* @__PURE__ */ jsx(Icon, { className: "w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5" })
-	] });
-	if (href) {
-		if (href.startsWith("/") && !href.includes("#")) return /* @__PURE__ */ jsx(Link, {
-			href,
-			className: `group ${combinedClasses}`,
-			...props,
-			children: content
-		});
-		return /* @__PURE__ */ jsx("a", {
-			href,
-			className: `group ${combinedClasses}`,
-			...props,
-			children: content
-		});
-	}
-	return /* @__PURE__ */ jsx("button", {
-		type,
-		onClick,
-		disabled,
-		className: `group ${combinedClasses}`,
-		...props,
-		children: content
-	});
-}
-//#endregion
-//#region resources/js/components/Header.jsx
-function Header({ companyData, onOpenEnquiryModal }) {
-	const [isScrolled, setIsScrolled] = useState(false);
-	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-	const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
-	const { url, props } = usePage();
-	const user = props?.auth?.user;
-	const isMR = user && (user.role === "mr" || user.roles?.includes("mr"));
-	const isAdmin = user && (user.role === "admin" || user.role === "super_admin" || user.role === "manager" || user.roles?.includes("admin") || user.roles?.includes("super_admin"));
-	const portalHref = isMR ? "/mr/dashboard" : isAdmin ? "/admin" : "/login";
-	const portalMobileLabel = isMR ? "MR Portal" : isAdmin ? "Admin Portal" : "Portal Login";
-	const currentPath = url.split("?")[0];
-	const isProductsPage = currentPath.startsWith("/products");
-	const getQueryParam = (param) => {
-		try {
-			return new URLSearchParams(url.split("?")[1] || "").get(param) || "";
-		} catch {
-			return "";
-		}
-	};
-	const [searchTerm, setSearchTerm] = useState(getQueryParam("search"));
-	useEffect(() => {
-		setSearchTerm(getQueryParam("search"));
-	}, [url]);
-	useEffect(() => {
-		const handleScroll = () => {
-			setIsScrolled(window.scrollY > 20);
-		};
-		window.addEventListener("scroll", handleScroll, { passive: true });
-		return () => window.removeEventListener("scroll", handleScroll);
-	}, []);
-	const handleSearchSubmit = (e) => {
-		e.preventDefault();
-		const trimmed = searchTerm.trim();
-		if (trimmed) {
-			router.get(`/products?search=${encodeURIComponent(trimmed)}`);
-			setMobileSearchOpen(false);
-			setMobileMenuOpen(false);
-		} else if (isProductsPage) router.get("/products");
-	};
-	const handleClearSearch = () => {
-		setSearchTerm("");
-		if (isProductsPage && getQueryParam("search")) router.get("/products");
-	};
-	const navLinks = [
-		{
-			name: "Home",
-			href: "/"
-		},
-		{
-			name: "About Us",
-			href: "/about"
-		},
-		{
-			name: "Products & Formulations",
-			href: "/products"
-		},
-		{
-			name: "Quality & WHO-GMP",
-			href: "/quality"
-		},
-		{
-			name: "Contact Corporate Desk",
-			href: "/contact"
-		}
-	];
-	const rawCompanyName = companyData?.company_name || companyData?.companyName || "Ciplon Life Sciences";
-	const companyPhone = companyData?.company_phone || companyData?.companyPhone || "+91 800 458 7290";
-	const logoUrl = companyData?.logo_url || companyData?.logoUrl;
-	rawCompanyName.toUpperCase().replace(" PHARMACEUTICALS", "").replace(" LIFE SCIENCES", "").replace(" PVT. LTD.", "").replace(" LTD.", "").trim();
-	return /* @__PURE__ */ jsx("header", {
-		className: "sticky top-0 z-50 w-full transition-all duration-300",
-		children: /* @__PURE__ */ jsx("nav", {
-			className: `bg-white/95 backdrop-blur-xs border-b border-slate-200 transition-all duration-200 ${isScrolled ? "py-1.5 shadow-xs" : "py-2"}`,
-			children: /* @__PURE__ */ jsxs(Container, {
-				size: "wide",
-				children: [
-					/* @__PURE__ */ jsxs("div", {
-						className: "flex items-center justify-between gap-4 xl:gap-8",
-						children: [
-							/* @__PURE__ */ jsx(Link, {
-								href: "/",
-								onClick: () => {
-									if (window.location.pathname === "/") window.scrollTo({
-										top: 0,
-										behavior: "smooth"
-									});
-								},
-								className: "flex items-center shrink-0 group focus:outline-none py-0.5",
-								title: "Ciplon Pharmaceuticals",
-								children: /* @__PURE__ */ jsx("img", {
-									src: logoUrl || "/images/ciplon_logo.png",
-									alt: "Ciplon Pharma Private Limited",
-									className: "h-11 sm:h-12 lg:h-14 w-auto max-w-[200px] sm:max-w-[240px] lg:max-w-[280px] object-contain transition-all",
-									onError: (e) => {
-										e.currentTarget.src = "/images/ciplon_logo.png";
-									}
-								})
-							}),
-							/* @__PURE__ */ jsxs("nav", {
-								className: "hidden lg:flex items-center gap-4 xl:gap-6 text-xs font-semibold tracking-wide text-slate-700 whitespace-nowrap",
-								children: [
-									/* @__PURE__ */ jsx(Link, {
-										href: "/",
-										className: `hover:text-[#c59324] transition-colors uppercase whitespace-nowrap ${currentPath === "/" ? "text-[#c59324]" : ""}`,
-										children: "HOME"
-									}),
-									/* @__PURE__ */ jsxs("div", {
-										className: "relative group/menu py-1",
-										children: [/* @__PURE__ */ jsxs(Link, {
-											href: "/about",
-											className: "flex items-center gap-1 hover:text-[#c59324] transition-colors uppercase whitespace-nowrap cursor-pointer",
-											children: [/* @__PURE__ */ jsx("span", { children: "ABOUT US" }), /* @__PURE__ */ jsx("span", {
-												className: "text-[8px] text-slate-400 group-hover/menu:text-[#c59324] transition-transform group-hover/menu:rotate-180",
-												children: "▼"
-											})]
-										}), /* @__PURE__ */ jsxs("div", {
-											className: "absolute top-full left-0 hidden group-hover/menu:block min-w-[240px] w-max bg-white rounded-2xl shadow-xl border border-slate-100 py-2.5 px-1.5 z-50 animate-in fade-in slide-in-from-top-1 duration-150",
-											children: [
-												/* @__PURE__ */ jsx(Link, {
-													href: "/about",
-													className: "block px-4 py-2 text-xs font-medium text-slate-700 hover:bg-amber-50/60 hover:text-[#c59324] rounded-lg transition-colors whitespace-nowrap",
-													children: "Corporate Overview"
-												}),
-												/* @__PURE__ */ jsx(Link, {
-													href: "/about",
-													className: "block px-4 py-2 text-xs font-medium text-slate-700 hover:bg-amber-50/60 hover:text-[#c59324] rounded-lg transition-colors whitespace-nowrap",
-													children: "Walpar Manufacturing"
-												}),
-												/* @__PURE__ */ jsx(Link, {
-													href: "/quality",
-													className: "block px-4 py-2 text-xs font-medium text-slate-700 hover:bg-amber-50/60 hover:text-[#c59324] rounded-lg transition-colors whitespace-nowrap",
-													children: "Quality & Certifications"
-												}),
-												/* @__PURE__ */ jsx("a", {
-													href: "/#news",
-													className: "block px-4 py-2 text-xs font-medium text-slate-700 hover:bg-amber-50/60 hover:text-[#c59324] rounded-lg transition-colors whitespace-nowrap",
-													children: "Corporate Media"
-												})
-											]
-										})]
-									}),
-									/* @__PURE__ */ jsx(Link, {
-										href: "/products",
-										className: "hover:text-[#c59324] transition-colors uppercase whitespace-nowrap",
-										children: "PRODUCTS"
-									}),
-									/* @__PURE__ */ jsxs("div", {
-										className: "relative group/menu py-1",
-										children: [/* @__PURE__ */ jsxs(Link, {
-											href: "/quality",
-											className: "flex items-center gap-1 hover:text-[#c59324] transition-colors uppercase whitespace-nowrap cursor-pointer",
-											children: [/* @__PURE__ */ jsx("span", { children: "QUALITY & GMP" }), /* @__PURE__ */ jsx("span", {
-												className: "text-[8px] text-slate-400 group-hover/menu:text-[#c59324] transition-transform group-hover/menu:rotate-180",
-												children: "▼"
-											})]
-										}), /* @__PURE__ */ jsxs("div", {
-											className: "absolute top-full left-0 hidden group-hover/menu:block min-w-[240px] w-max bg-white rounded-2xl shadow-xl border border-slate-100 py-2 px-1 z-50 animate-in fade-in slide-in-from-top-1 duration-150",
-											children: [
-												/* @__PURE__ */ jsx(Link, {
-													href: "/quality",
-													className: "block px-4 py-2 text-xs font-medium text-slate-700 hover:bg-amber-50/60 hover:text-[#c59324] rounded-lg transition-colors whitespace-nowrap",
-													children: "WHO-GMP Facilities"
-												}),
-												/* @__PURE__ */ jsx(Link, {
-													href: "/quality",
-													className: "block px-4 py-2 text-xs font-medium text-slate-700 hover:bg-amber-50/60 hover:text-[#c59324] rounded-lg transition-colors whitespace-nowrap",
-													children: "ISO 9001:2015 Standards"
-												}),
-												/* @__PURE__ */ jsx(Link, {
-													href: "/quality",
-													className: "block px-4 py-2 text-xs font-medium text-slate-700 hover:bg-amber-50/60 hover:text-[#c59324] rounded-lg transition-colors whitespace-nowrap",
-													children: "Quality Control (QC)"
-												})
-											]
-										})]
-									}),
-									/* @__PURE__ */ jsx("a", {
-										href: "/#science",
-										className: "hover:text-[#c59324] transition-colors uppercase whitespace-nowrap",
-										children: "R&D"
-									}),
-									/* @__PURE__ */ jsx("a", {
-										href: "/#news",
-										className: "hover:text-[#c59324] transition-colors uppercase whitespace-nowrap",
-										children: "MEDIA"
-									}),
-									/* @__PURE__ */ jsx(Link, {
-										href: "/contact",
-										className: "hover:text-[#c59324] transition-colors uppercase whitespace-nowrap cursor-pointer",
-										children: "CONTACT"
-									})
-								]
-							}),
-							/* @__PURE__ */ jsx("div", {
-								className: "hidden md:flex items-center shrink-0",
-								children: /* @__PURE__ */ jsxs("div", {
-									className: "relative",
-									children: [/* @__PURE__ */ jsx("button", {
-										type: "button",
-										onClick: () => setMobileSearchOpen(!mobileSearchOpen),
-										className: "p-1.5 text-slate-600 hover:text-[#c59324] transition-colors cursor-pointer rounded-full hover:bg-amber-50/50",
-										"aria-label": "Search",
-										title: "Search products and molecules",
-										children: /* @__PURE__ */ jsx(Search, { className: "w-4 h-4 stroke-[2.2]" })
-									}), mobileSearchOpen && /* @__PURE__ */ jsx("div", {
-										className: "absolute right-0 top-full mt-2 w-72 bg-white rounded-2xl shadow-2xl border border-slate-200 p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150",
-										children: /* @__PURE__ */ jsxs("form", {
-											onSubmit: handleSearchSubmit,
-											className: "relative w-full",
-											children: [
-												/* @__PURE__ */ jsx(Search, { className: "w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" }),
-												/* @__PURE__ */ jsx("input", {
-													type: "text",
-													value: searchTerm,
-													onChange: (e) => setSearchTerm(e.target.value),
-													placeholder: "Search molecules, brands...",
-													autoFocus: true,
-													className: "w-full pl-9 pr-7 py-1.5 bg-slate-50 focus:bg-white border border-slate-200 focus:border-[#c59324] rounded-xl text-xs text-slate-800 focus:outline-none"
-												}),
-												searchTerm && /* @__PURE__ */ jsx("button", {
-													type: "button",
-													onClick: () => setSearchTerm(""),
-													className: "absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600",
-													children: /* @__PURE__ */ jsx(X, { className: "w-3.5 h-3.5" })
-												})
-											]
-										})
-									})]
-								})
-							}),
-							/* @__PURE__ */ jsxs("div", {
-								className: "flex items-center gap-1.5 lg:hidden",
-								children: [/* @__PURE__ */ jsx("button", {
-									type: "button",
-									onClick: () => setMobileSearchOpen(!mobileSearchOpen),
-									className: `p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors md:hidden ${mobileSearchOpen ? "bg-teal-50 text-teal-700" : ""}`,
-									"aria-label": "Toggle mobile search",
-									children: /* @__PURE__ */ jsx(Search, { className: "w-5 h-5" })
-								}), /* @__PURE__ */ jsx("button", {
-									type: "button",
-									onClick: () => setMobileMenuOpen(!mobileMenuOpen),
-									className: "p-2 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#c59324] cursor-pointer",
-									"aria-label": "Toggle navigation menu",
-									children: mobileMenuOpen ? /* @__PURE__ */ jsx(X, { className: "w-6 h-6" }) : /* @__PURE__ */ jsx(Menu, { className: "w-6 h-6" })
-								})]
-							})
-						]
-					}),
-					mobileSearchOpen && /* @__PURE__ */ jsx("div", {
-						className: "md:hidden mt-2.5 pt-2.5 border-t border-slate-100 animate-in fade-in slide-in-from-top-1 duration-200",
-						children: /* @__PURE__ */ jsxs("form", {
-							onSubmit: handleSearchSubmit,
-							className: "relative w-full",
-							children: [
-								/* @__PURE__ */ jsx(Search, { className: "w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" }),
-								/* @__PURE__ */ jsx("input", {
-									type: "text",
-									value: searchTerm,
-									onChange: (e) => setSearchTerm(e.target.value),
-									placeholder: "Search molecules, brands, indications...",
-									autoFocus: true,
-									className: "w-full pl-9 pr-8 py-2 bg-slate-100/90 focus:bg-white border border-slate-200 focus:border-[#c59324] rounded-xl text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#c59324]/20 transition-all"
-								}),
-								searchTerm && /* @__PURE__ */ jsx("button", {
-									type: "button",
-									onClick: handleClearSearch,
-									className: "absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer p-0.5",
-									"aria-label": "Clear search",
-									children: /* @__PURE__ */ jsx(X, { className: "w-3.5 h-3.5" })
-								})
-							]
-						})
-					}),
-					mobileMenuOpen && /* @__PURE__ */ jsxs("div", {
-						className: "lg:hidden mt-3 pt-3 border-t border-slate-100 pb-4 space-y-2 bg-white animate-in fade-in duration-200",
-						children: [
-							navLinks.map((link) => /* @__PURE__ */ jsx(Link, {
-								href: link.href,
-								onClick: () => setMobileMenuOpen(false),
-								className: "block px-3 py-2 rounded-lg text-xs font-semibold text-slate-800 hover:bg-amber-50 hover:text-[#c59324] transition-colors",
-								children: link.name
-							}, link.name)),
-							/* @__PURE__ */ jsxs(Link, {
-								href: portalHref,
-								onClick: () => setMobileMenuOpen(false),
-								className: "block px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-amber-50 hover:text-[#c59324] transition-colors flex items-center gap-2",
-								children: [/* @__PURE__ */ jsx(LogIn, { className: "w-4 h-4 text-slate-500" }), /* @__PURE__ */ jsx("span", { children: portalMobileLabel })]
-							}),
-							/* @__PURE__ */ jsxs("div", {
-								className: "pt-2 mt-2 border-t border-slate-100 space-y-2",
-								children: [/* @__PURE__ */ jsxs(Link, {
-									href: "/products",
-									onClick: () => setMobileMenuOpen(false),
-									className: "w-full justify-center bg-gradient-to-r from-[#c59324] to-[#dfad36] hover:brightness-105 text-[#07172b] text-xs font-bold py-2.5 px-4 rounded-xl flex items-center gap-2 transition-all shadow-sm",
-									children: [/* @__PURE__ */ jsx("span", { children: "View Product Catalog" }), /* @__PURE__ */ jsx(ArrowRight, { className: "w-4 h-4" })]
-								}), companyPhone && /* @__PURE__ */ jsx("div", {
-									className: "pt-2 text-center text-xs text-slate-500",
-									children: /* @__PURE__ */ jsx("a", {
-										href: `tel:${companyPhone.replace(/\s+/g, "")}`,
-										className: "block py-1 font-medium text-[#c59324]",
-										children: companyPhone
-									})
-								})]
-							})
-						]
-					})
-				]
-			})
-		})
-	});
-}
-//#endregion
 //#region resources/js/components/Footer.jsx
 var CURRENT_YEAR = (/* @__PURE__ */ new Date()).getFullYear();
 function Footer({ companyData, categories = [], onOpenEnquiryModal }) {
@@ -18752,7 +18659,10 @@ function Footer({ companyData, categories = [], onOpenEnquiryModal }) {
 	const postalCode = companyData?.postal_code || "110025";
 	const country = companyData?.country || "India";
 	const email = companyData?.company_email || companyData?.enquiries_email || "info@ciplonpharma.in";
+	const phone = companyData?.company_phone || "+91 88939 57588";
 	const website = companyData?.website_url || "https://www.ciplonpharma.in";
+	const drugLicenseNo = companyData?.drug_license_no || "WLF20B2026BR003829, WLF21B2026BR003792";
+	const gstNo = companyData?.gst_tax_id || "10AANCC6406L1ZH";
 	const fssaiLicNo = companyData?.fssai_lic_no || "10426340000172";
 	const trademarkStatus = companyData?.trademark_status || "TM-Trademark Under Registration";
 	const isoCertification = companyData?.iso_certification || "An ISO 9001: 2015 Certified Company";
@@ -18800,6 +18710,28 @@ function Footer({ companyData, categories = [], onOpenEnquiryModal }) {
 									}), /* @__PURE__ */ jsxs("span", {
 										className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-medium text-emerald-300",
 										children: [/* @__PURE__ */ jsx(Award, { className: "w-3.5 h-3.5 text-emerald-400" }), /* @__PURE__ */ jsx("span", { children: "WHO-GMP Partnered" })]
+									})]
+								}),
+								/* @__PURE__ */ jsxs("div", {
+									className: "p-3 rounded-xl bg-white/5 border border-white/10 text-[11px] space-y-1.5",
+									children: [/* @__PURE__ */ jsxs("div", {
+										className: "flex items-start justify-between gap-2",
+										children: [/* @__PURE__ */ jsx("span", {
+											className: "text-slate-400 font-semibold uppercase tracking-wider shrink-0",
+											children: "DL No:"
+										}), /* @__PURE__ */ jsx("span", {
+											className: "text-white font-mono text-right leading-snug",
+											children: drugLicenseNo
+										})]
+									}), /* @__PURE__ */ jsxs("div", {
+										className: "flex items-center justify-between gap-2 border-t border-white/10 pt-1.5",
+										children: [/* @__PURE__ */ jsx("span", {
+											className: "text-slate-400 font-semibold uppercase tracking-wider shrink-0",
+											children: "GST No:"
+										}), /* @__PURE__ */ jsx("span", {
+											className: "text-amber-300 font-mono font-semibold",
+											children: gstNo
+										})]
 									})]
 								}),
 								/* @__PURE__ */ jsxs("div", {
@@ -18897,6 +18829,14 @@ function Footer({ companyData, categories = [], onOpenEnquiryModal }) {
 										}),
 										/* @__PURE__ */ jsxs("div", {
 											className: "flex items-center gap-2.5 pt-1",
+											children: [/* @__PURE__ */ jsx(Phone, { className: "w-4 h-4 text-[#c59324] shrink-0" }), /* @__PURE__ */ jsx("a", {
+												href: `tel:${phone.replace(/\s+/g, "")}`,
+												className: "text-white hover:text-amber-300 transition-colors font-semibold",
+												children: phone
+											})]
+										}),
+										/* @__PURE__ */ jsxs("div", {
+											className: "flex items-center gap-2.5",
 											children: [/* @__PURE__ */ jsx(Mail, { className: "w-4 h-4 text-[#c59324] shrink-0" }), /* @__PURE__ */ jsx("a", {
 												href: `mailto:${email}`,
 												className: "text-amber-200 hover:text-white transition-colors underline",
@@ -18923,33 +18863,36 @@ function Footer({ companyData, categories = [], onOpenEnquiryModal }) {
 											children: "Manufacturing Partners:"
 										}),
 										/* @__PURE__ */ jsxs("div", {
-											className: "p-2 rounded-lg bg-white/5 border border-white/10 space-y-0.5",
+											className: "p-2.5 rounded-lg bg-white/5 border border-white/10 space-y-1",
 											children: [/* @__PURE__ */ jsxs("div", {
-												className: "flex items-center gap-1.5",
-												children: [/* @__PURE__ */ jsx("div", { className: "w-1.5 h-1.5 rounded-full bg-[#dfad36]" }), /* @__PURE__ */ jsx("span", {
-													className: "text-xs font-semibold text-white",
-													children: "Walpar Wellness Pvt. Ltd."
-												})]
-											}), /* @__PURE__ */ jsx("p", {
-												className: "text-[10px] text-amber-300/80 pl-3",
-												children: "WHO-GMP & ISO 9001:2015 (Khatraj, Gujarat)"
-											})]
-										}),
-										/* @__PURE__ */ jsxs("div", {
-											className: "p-2 rounded-lg bg-white/5 border border-white/10 space-y-0.5",
-											children: [/* @__PURE__ */ jsxs("div", {
-												className: "flex items-center gap-1.5",
-												children: [/* @__PURE__ */ jsx("img", {
-													src: "/images/akums_logo.png",
-													alt: "Akums",
-													className: "h-3 w-auto object-contain brightness-200"
+												className: "flex items-center gap-2",
+												children: [/* @__PURE__ */ jsx("span", {
+													className: "bg-white rounded px-1 py-0.5 flex items-center justify-center shrink-0",
+													children: /* @__PURE__ */ jsx("img", {
+														src: "/images/akums_logo.png",
+														alt: "Akums",
+														className: "h-3.5 w-auto object-contain"
+													})
 												}), /* @__PURE__ */ jsx("span", {
 													className: "text-xs font-semibold text-white",
 													children: "Akums Drugs & Pharmaceuticals Ltd."
 												})]
 											}), /* @__PURE__ */ jsx("p", {
-												className: "text-[10px] text-amber-300/80 pl-3",
+												className: "text-[10px] text-amber-300/80 pl-1",
 												children: "Pure & Cure Healthcare (Haridwar & Baddi Units)"
+											})]
+										}),
+										/* @__PURE__ */ jsxs("div", {
+											className: "p-2.5 rounded-lg bg-white/5 border border-white/10 space-y-1",
+											children: [/* @__PURE__ */ jsxs("div", {
+												className: "flex items-center gap-2",
+												children: [/* @__PURE__ */ jsx("div", { className: "w-2 h-2 rounded-full bg-[#dfad36] shrink-0" }), /* @__PURE__ */ jsx("span", {
+													className: "text-xs font-semibold text-white",
+													children: "Walpar Wellness Pvt. Ltd."
+												})]
+											}), /* @__PURE__ */ jsx("p", {
+												className: "text-[10px] text-amber-300/80 pl-1",
+												children: "WHO-GMP & ISO 9001:2015 (Khatraj, Gujarat)"
 											})]
 										})
 									]
@@ -19339,12 +19282,46 @@ function PublicLayout({ children, companyData: propCompanyData, categories: prop
 	const companyData = propCompanyData || props.company || {};
 	const categories = propCategories || props.navCategories || [];
 	const [isEnquiryModalOpen, setIsEnquiryModalOpen] = useState(false);
+	const currentPath = (url || "/").split("?")[0];
+	const isProductDetailPage = /^\/products\/[^/]+$/.test(currentPath);
 	useEffect(() => {
 		window.scrollTo({
 			top: 0,
 			behavior: "instant"
 		});
 	}, [url]);
+	const mobileTabs = [
+		{
+			name: "Home",
+			href: "/",
+			icon: Home,
+			active: currentPath === "/"
+		},
+		{
+			name: "Products",
+			href: "/products",
+			icon: Pill,
+			active: currentPath === "/products"
+		},
+		{
+			name: "Quality",
+			href: "/quality",
+			icon: ShieldCheck,
+			active: currentPath === "/quality"
+		},
+		{
+			name: "About",
+			href: "/about",
+			icon: Building2,
+			active: currentPath === "/about"
+		},
+		{
+			name: "Contact",
+			href: "/contact",
+			icon: Phone,
+			active: currentPath === "/contact"
+		}
+	];
 	return /* @__PURE__ */ jsxs("div", {
 		className: "min-h-screen flex flex-col bg-white text-slate-900 selection:bg-[#c59324] selection:text-white antialiased",
 		children: [
@@ -19357,9 +19334,34 @@ function PublicLayout({ children, companyData: propCompanyData, categories: prop
 				className: "flex-1 w-full",
 				children: typeof children === "function" ? children({ openEnquiryModal: () => setIsEnquiryModalOpen(true) }) : children
 			}),
-			/* @__PURE__ */ jsx(Footer, {
-				companyData,
-				categories
+			/* @__PURE__ */ jsx("div", {
+				className: isProductDetailPage ? "pb-16 md:pb-0" : "pb-16 md:pb-0",
+				children: /* @__PURE__ */ jsx(Footer, {
+					companyData,
+					categories
+				})
+			}),
+			!isProductDetailPage && /* @__PURE__ */ jsx("nav", {
+				"aria-label": "Mobile Navigation",
+				className: "md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 shadow-[0_-4px_20px_rgba(12,35,64,0.06)]",
+				children: /* @__PURE__ */ jsx("div", {
+					className: "grid grid-cols-5 h-16 max-w-md mx-auto px-1",
+					children: mobileTabs.map((tab) => {
+						const Icon = tab.icon;
+						return /* @__PURE__ */ jsxs(Link, {
+							href: tab.href,
+							className: `flex flex-col items-center justify-center gap-1 transition-colors relative ${tab.active ? "text-[#c59324]" : "text-slate-500 hover:text-[#0c2340]"}`,
+							children: [
+								tab.active && /* @__PURE__ */ jsx("span", { className: "absolute top-0 w-8 h-0.5 rounded-full bg-[#c59324]" }),
+								/* @__PURE__ */ jsx(Icon, { className: `w-5 h-5 ${tab.active ? "stroke-[2.4]" : "stroke-[1.9]"}` }),
+								/* @__PURE__ */ jsx("span", {
+									className: `text-[10px] tracking-tight ${tab.active ? "font-bold" : "font-medium"}`,
+									children: tab.name
+								})
+							]
+						}, tab.name);
+					})
+				})
 			}),
 			/* @__PURE__ */ jsx(EnquiryModal, {
 				isOpen: isEnquiryModalOpen,
@@ -19384,8 +19386,8 @@ function toAbsoluteUrl(path) {
 */
 function SeoHead({ title, description, keywords, canonicalUrl, ogImage = "/images/ciplon_logo.png", ogType = "website", schemaJson }) {
 	const defaultTitle = "Ciplon Pharma — WHO-GMP & ISO 9001:2015 Certified Finished Formulations";
-	const defaultDesc = "Ciplon Pharma Private Limited is an ISO 9001:2015 certified pharmaceutical company marketing WHO-GMP finished formulations manufactured by certified leaders Walpar Wellness Pvt. Ltd. and Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare).";
-	const defaultKeywords = "Ciplon Pharma, pharmaceutical marketing company, WHO-GMP formulations, Walpar Wellness, Akums Drugs, Pure & Cure Healthcare, PCD pharma franchise India, medicine distribution Delhi";
+	const defaultDesc = "Ciplon Pharma Private Limited is an ISO 9001:2015 certified pharmaceutical company marketing WHO-GMP finished formulations manufactured by certified leaders Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare) and Walpar Wellness Pvt. Ltd.";
+	const defaultKeywords = "Ciplon Pharma, pharmaceutical marketing company, WHO-GMP formulations, Akums Drugs, Pure & Cure Healthcare, Walpar Wellness, PCD pharma franchise India, medicine distribution Delhi";
 	const metaTitle = title ? title.includes("Ciplon Pharma") ? title : `${title} | Ciplon Pharma` : defaultTitle;
 	const metaDescription = description || defaultDesc;
 	const metaKeywords = keywords || defaultKeywords;
@@ -19488,7 +19490,7 @@ function AboutPage({ company, categories = [], featuredProducts = [] }) {
 		categories,
 		children: [/* @__PURE__ */ jsx(SeoHead, {
 			title: "About Us — Corporate Profile & Manufacturing Heritage",
-			description: "Learn about Ciplon Pharma Private Limited, our ISO 9001:2015 certification, and our certified manufacturing partners Walpar Wellness Pvt. Ltd. and Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare).",
+			description: "Learn about Ciplon Pharma Private Limited, our ISO 9001:2015 certification, and our certified manufacturing partners Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare) and Walpar Wellness Pvt. Ltd.",
 			canonicalUrl: "https://www.ciplonpharma.in/about"
 		}), /* @__PURE__ */ jsxs("div", {
 			className: "bg-white text-slate-900",
@@ -19648,7 +19650,7 @@ function AboutPage({ company, categories = [], featuredProducts = [] }) {
 										children: "Mfg Partners"
 									}), /* @__PURE__ */ jsx("p", {
 										className: "text-sm font-bold text-white leading-snug",
-										children: "Walpar Wellness & Akums Group"
+										children: "Akums Group & Walpar Wellness"
 									})] })]
 								})]
 							})]
@@ -19738,19 +19740,6 @@ function AboutPage({ company, categories = [], featuredProducts = [] }) {
 									children: [/* @__PURE__ */ jsxs("div", {
 										className: "p-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm flex items-center gap-3",
 										children: [/* @__PURE__ */ jsx("img", {
-											src: "/images/walpar_logo.png",
-											alt: "Walpar Wellness",
-											className: "h-9 w-auto object-contain bg-white/90 p-1 rounded-lg"
-										}), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("p", {
-											className: "text-xs font-bold text-white",
-											children: "Walpar Wellness"
-										}), /* @__PURE__ */ jsx("p", {
-											className: "text-[10px] text-[#dfad36]",
-											children: "WHO-GMP Khatraj Unit"
-										})] })]
-									}), /* @__PURE__ */ jsxs("div", {
-										className: "p-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm flex items-center gap-3",
-										children: [/* @__PURE__ */ jsx("img", {
 											src: "/images/akums_logo.png",
 											alt: "Akums Group",
 											className: "h-9 w-auto object-contain bg-white/90 p-1 rounded-lg"
@@ -19760,6 +19749,19 @@ function AboutPage({ company, categories = [], featuredProducts = [] }) {
 										}), /* @__PURE__ */ jsx("p", {
 											className: "text-[10px] text-[#dfad36]",
 											children: "Pure & Cure Healthcare"
+										})] })]
+									}), /* @__PURE__ */ jsxs("div", {
+										className: "p-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm flex items-center gap-3",
+										children: [/* @__PURE__ */ jsx("img", {
+											src: "/images/walpar_logo.png",
+											alt: "Walpar Wellness",
+											className: "h-9 w-auto object-contain bg-white/90 p-1 rounded-lg"
+										}), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("p", {
+											className: "text-xs font-bold text-white",
+											children: "Walpar Wellness"
+										}), /* @__PURE__ */ jsx("p", {
+											className: "text-[10px] text-[#dfad36]",
+											children: "WHO-GMP Khatraj Unit"
 										})] })]
 									})]
 								})]
@@ -19778,9 +19780,9 @@ function AboutPage({ company, categories = [], featuredProducts = [] }) {
 										className: "text-slate-300 text-sm sm:text-base leading-relaxed mb-6",
 										children: [
 											"Ciplon Pharma is a specialized pharmaceutical formulations enterprise. We deliberately do not own captive plants; instead, all our formulations are manufactured under strict loan licensing and contract agreements at India’s premier WHO-GMP certified facilities: ",
-											/* @__PURE__ */ jsx("strong", { children: "Walpar Wellness Pvt. Ltd." }),
-											" and ",
 											/* @__PURE__ */ jsx("strong", { children: "Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare Pvt. Ltd.)" }),
+											" and ",
+											/* @__PURE__ */ jsx("strong", { children: "Walpar Wellness Pvt. Ltd." }),
 											"."
 										]
 									}),
@@ -19792,11 +19794,11 @@ function AboutPage({ company, categories = [], featuredProducts = [] }) {
 												className: "flex items-center gap-2",
 												children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-5 h-5 text-[#dfad36] shrink-0" }), /* @__PURE__ */ jsx("strong", {
 													className: "text-sm text-white",
-													children: "Walpar Wellness Pvt. Ltd. (Khatraj Unit, Gujarat)"
+													children: "Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare)"
 												})]
 											}), /* @__PURE__ */ jsx("p", {
 												className: "text-xs text-slate-300 pl-7",
-												children: "Plot No. 2/A & 06, Opp. Sabarmati Gas Station, Khatraj, Kalol, Gandhinagar, Gujarat - 382721. WHO-GMP & ISO 9001:2015 accredited unit featuring high-speed blistering and serialization."
+												children: "Sector-8A, IIE SIDCUL Ranipur, Haridwar, Uttarakhand & Baddi Units. One of India’s largest pharmaceutical manufacturing groups with international quality accreditations."
 											})]
 										}), /* @__PURE__ */ jsxs("div", {
 											className: "p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1",
@@ -19804,11 +19806,11 @@ function AboutPage({ company, categories = [], featuredProducts = [] }) {
 												className: "flex items-center gap-2",
 												children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-5 h-5 text-[#dfad36] shrink-0" }), /* @__PURE__ */ jsx("strong", {
 													className: "text-sm text-white",
-													children: "Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare)"
+													children: "Walpar Wellness Pvt. Ltd. (Khatraj Unit, Gujarat)"
 												})]
 											}), /* @__PURE__ */ jsx("p", {
 												className: "text-xs text-slate-300 pl-7",
-												children: "Sector-8A, IIE SIDCUL Ranipur, Haridwar, Uttarakhand & Baddi Units. One of India’s largest pharmaceutical manufacturing groups with international quality accreditations."
+												children: "Plot No. 2/A & 06, Opp. Sabarmati Gas Station, Khatraj, Kalol, Gandhinagar, Gujarat - 382721. WHO-GMP & ISO 9001:2015 accredited unit featuring high-speed blistering and serialization."
 											})]
 										})]
 									}),
@@ -19853,7 +19855,7 @@ function AboutPage({ company, categories = [], featuredProducts = [] }) {
 								{
 									year: "WHO-GMP Alignment",
 									title: "State-of-the-Art Partnering",
-									desc: "Partnered with premier WHO-GMP manufacturing leaders Walpar Wellness Pvt. Ltd. (Khatraj Unit) and Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare)."
+									desc: "Partnered with premier WHO-GMP manufacturing leaders Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare) and Walpar Wellness Pvt. Ltd. (Khatraj Unit)."
 								},
 								{
 									year: "ISO 9001:2015",
@@ -19956,7 +19958,7 @@ function ContactPage({ company }) {
 						name: "How can I request Certificates of Analysis (COA)?",
 						acceptedAnswer: {
 							"@type": "Answer",
-							text: "Every batch marketed by Ciplon is accompanied by an authenticated Certificate of Analysis (COA) issued by our certified manufacturing partners (Walpar Wellness or Akums Group / Pure & Cure Healthcare). You can submit a request with the batch number via our contact form or by emailing info@ciplonpharma.in."
+							text: "Every batch marketed by Ciplon is accompanied by an authenticated Certificate of Analysis (COA) issued by our certified manufacturing partners (Akums Group / Pure & Cure Healthcare or Walpar Wellness). You can submit a request with the batch number via our contact form or by emailing info@ciplonpharma.in."
 						}
 					},
 					{
@@ -20073,50 +20075,26 @@ function ContactPage({ company }) {
 													children: "M24/A, KH No. 294, 1st Floor, Batla House, Okhla, Jamia Nagar, South Delhi, Delhi - 110025, India"
 												}),
 												/* @__PURE__ */ jsxs("div", {
-													className: "mt-3 pt-3 border-t border-slate-100 flex flex-wrap gap-2 text-xs font-medium text-slate-500",
-													children: [/* @__PURE__ */ jsx("span", {
-														className: "bg-slate-100 px-2 py-0.5 rounded",
-														children: "ISO 9001:2015"
-													}), /* @__PURE__ */ jsx("span", {
-														className: "bg-slate-100 px-2 py-0.5 rounded",
-														children: "FSSAI 10426340000172"
-													})]
-												})
-											] })]
-										})
-									}),
-									/* @__PURE__ */ jsx("div", {
-										className: "p-6 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-[#c59324]/40 transition-colors",
-										children: /* @__PURE__ */ jsxs("div", {
-											className: "flex items-start gap-4",
-											children: [/* @__PURE__ */ jsx("div", {
-												className: "w-12 h-12 rounded-xl bg-slate-100 border border-slate-200 text-[#0c2340] flex items-center justify-center shrink-0 p-1.5",
-												children: /* @__PURE__ */ jsx("img", {
-													src: "/images/walpar_logo.png",
-													alt: "Walpar",
-													className: "h-full w-auto object-contain"
-												})
-											}), /* @__PURE__ */ jsxs("div", { children: [
-												/* @__PURE__ */ jsx("span", {
-													className: "text-xs font-bold uppercase tracking-wider text-slate-500",
-													children: "Manufacturing Partner (Gujarat)"
-												}),
-												/* @__PURE__ */ jsx("h3", {
-													className: "text-base font-bold text-[#0c2340] mt-0.5 mb-1.5",
-													children: "Walpar Wellness Pvt. Ltd."
-												}),
-												/* @__PURE__ */ jsx("p", {
-													className: "text-xs sm:text-sm text-slate-600 leading-relaxed",
-													children: "Plot No. 2/A & 06, Opp. Sabarmati Gas Station, Khatraj, Kalol, Gandhinagar, Gujarat - 382721"
-												}),
-												/* @__PURE__ */ jsxs("div", {
-													className: "mt-3 pt-3 border-t border-slate-100 flex flex-wrap gap-2 text-xs font-medium text-slate-500",
-													children: [/* @__PURE__ */ jsx("span", {
-														className: "bg-amber-50 text-[#c59324] px-2 py-0.5 rounded font-semibold",
-														children: "WHO-GMP Certified"
-													}), /* @__PURE__ */ jsx("span", {
-														className: "bg-slate-100 px-2 py-0.5 rounded",
-														children: "ISO 9001:2015"
+													className: "mt-3 pt-3 border-t border-slate-100 space-y-1.5 text-xs",
+													children: [/* @__PURE__ */ jsxs("div", {
+														className: "flex flex-wrap gap-1.5 font-medium text-slate-600",
+														children: [/* @__PURE__ */ jsxs("span", {
+															className: "bg-slate-100 px-2 py-0.5 rounded font-mono text-[11px]",
+															children: ["GST: ", companyData?.gst_tax_id || "10AANCC6406L1ZH"]
+														}), /* @__PURE__ */ jsx("span", {
+															className: "bg-amber-50 text-[#c59324] px-2 py-0.5 rounded font-semibold text-[11px]",
+															children: "ISO 9001:2015"
+														})]
+													}), /* @__PURE__ */ jsxs("p", {
+														className: "text-[11px] font-mono text-slate-500",
+														children: [
+															/* @__PURE__ */ jsx("strong", {
+																className: "font-sans text-slate-700",
+																children: "DL No:"
+															}),
+															" ",
+															companyData?.drug_license_no || "WLF20B2026BR003829, WLF21B2026BR003792"
+														]
 													})]
 												})
 											] })]
@@ -20159,6 +20137,43 @@ function ContactPage({ company }) {
 											] })]
 										})
 									}),
+									/* @__PURE__ */ jsx("div", {
+										className: "p-6 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-[#c59324]/40 transition-colors",
+										children: /* @__PURE__ */ jsxs("div", {
+											className: "flex items-start gap-4",
+											children: [/* @__PURE__ */ jsx("div", {
+												className: "w-12 h-12 rounded-xl bg-slate-100 border border-slate-200 text-[#0c2340] flex items-center justify-center shrink-0 p-1.5",
+												children: /* @__PURE__ */ jsx("img", {
+													src: "/images/walpar_logo.png",
+													alt: "Walpar",
+													className: "h-full w-auto object-contain"
+												})
+											}), /* @__PURE__ */ jsxs("div", { children: [
+												/* @__PURE__ */ jsx("span", {
+													className: "text-xs font-bold uppercase tracking-wider text-slate-500",
+													children: "Manufacturing Partner (Gujarat)"
+												}),
+												/* @__PURE__ */ jsx("h3", {
+													className: "text-base font-bold text-[#0c2340] mt-0.5 mb-1.5",
+													children: "Walpar Wellness Pvt. Ltd."
+												}),
+												/* @__PURE__ */ jsx("p", {
+													className: "text-xs sm:text-sm text-slate-600 leading-relaxed",
+													children: "Plot No. 2/A & 06, Opp. Sabarmati Gas Station, Khatraj, Kalol, Gandhinagar, Gujarat - 382721"
+												}),
+												/* @__PURE__ */ jsxs("div", {
+													className: "mt-3 pt-3 border-t border-slate-100 flex flex-wrap gap-2 text-xs font-medium text-slate-500",
+													children: [/* @__PURE__ */ jsx("span", {
+														className: "bg-amber-50 text-[#c59324] px-2 py-0.5 rounded font-semibold",
+														children: "WHO-GMP Certified"
+													}), /* @__PURE__ */ jsx("span", {
+														className: "bg-slate-100 px-2 py-0.5 rounded",
+														children: "ISO 9001:2015"
+													})]
+												})
+											] })]
+										})
+									}),
 									/* @__PURE__ */ jsxs("div", {
 										className: "p-6 rounded-2xl bg-[#0c2340] text-white",
 										children: [/* @__PURE__ */ jsx("h4", {
@@ -20177,9 +20192,10 @@ function ContactPage({ company }) {
 												}),
 												/* @__PURE__ */ jsxs("div", {
 													className: "flex items-center gap-3",
-													children: [/* @__PURE__ */ jsx(Phone, { className: "w-4 h-4 text-[#dfad36] shrink-0" }), /* @__PURE__ */ jsx("span", {
-														className: "text-slate-200",
-														children: companyData?.company_phone || "+91 800 458 7290"
+													children: [/* @__PURE__ */ jsx(Phone, { className: "w-4 h-4 text-[#dfad36] shrink-0" }), /* @__PURE__ */ jsx("a", {
+														href: `tel:${(companyData?.company_phone || "+91 88939 57588").replace(/\s+/g, "")}`,
+														className: "text-slate-200 hover:text-white font-semibold",
+														children: companyData?.company_phone || "+91 88939 57588"
 													})]
 												}),
 												/* @__PURE__ */ jsxs("div", {
@@ -20407,7 +20423,7 @@ function ContactPage({ company }) {
 										children: "How can I request Certificates of Analysis (COA)?"
 									}), /* @__PURE__ */ jsx("p", {
 										className: "text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed",
-										children: "Every batch marketed by Ciplon is accompanied by an authenticated Certificate of Analysis (COA) issued by our certified manufacturing partners (Walpar Wellness or Akums Group / Pure & Cure Healthcare). You can submit a request with the batch number via this form or by emailing info@ciplonpharma.in."
+										children: "Every batch marketed by Ciplon is accompanied by an authenticated Certificate of Analysis (COA) issued by our certified manufacturing partners (Akums Group / Pure & Cure Healthcare or Walpar Wellness). You can submit a request with the batch number via this form or by emailing info@ciplonpharma.in."
 									})]
 								}),
 								/* @__PURE__ */ jsxs("div", {
@@ -20710,7 +20726,7 @@ function IntasHeroBanner({ onExploreProducts, onContactUs, onOpenEnquiryModal })
 			headlineMain: "Committed to Healthcare Excellence",
 			headlineSub: "Trusted formulations through our",
 			headlineSubBold: "WHO-GMP partners",
-			description: "Ciplon Pharma markets high-potency, affordable finished formulations manufactured by certified partners Walpar Wellness & Akums Group.",
+			description: "Ciplon Pharma markets high-potency, affordable finished formulations manufactured by certified partners Akums Group & Walpar Wellness.",
 			tag: "Quality Formulations"
 		},
 		{
@@ -20721,7 +20737,7 @@ function IntasHeroBanner({ onExploreProducts, onContactUs, onOpenEnquiryModal })
 			headlineSub: "Partnered with India’s leading",
 			headlineSubBold: "manufacturing giants",
 			description: "Manufactured at WHO-GMP & ISO 9001:2015 certified facilities with automated blistering, serialization, and strict batch release.",
-			tag: "Walpar & Akums"
+			tag: "Akums & Walpar"
 		},
 		{
 			id: 2,
@@ -20767,7 +20783,7 @@ function IntasHeroBanner({ onExploreProducts, onContactUs, onOpenEnquiryModal })
 		{
 			icon: Globe,
 			title: "WHO-GMP Manufacturing Allies",
-			description: "Produced at state-of-the-art facilities of Walpar Wellness and Akums Drugs & Pharmaceuticals Ltd.",
+			description: "Produced at state-of-the-art facilities of Akums Drugs & Pharmaceuticals Ltd. and Walpar Wellness Pvt. Ltd.",
 			actionText: "View Mfg Partners"
 		},
 		{
@@ -20815,7 +20831,7 @@ function IntasHeroBanner({ onExploreProducts, onContactUs, onOpenEnquiryModal })
 	return /* @__PURE__ */ jsxs("section", {
 		className: "relative w-full bg-slate-50 select-none overflow-hidden",
 		children: [/* @__PURE__ */ jsxs("div", {
-			className: "relative w-full h-[460px] sm:h-[520px] md:h-[580px] lg:h-[620px] overflow-hidden bg-slate-900",
+			className: "relative w-full h-[400px] sm:h-[490px] md:h-[550px] lg:h-[590px] overflow-hidden bg-slate-900",
 			children: [
 				slides.map((slide, index) => /* @__PURE__ */ jsxs("div", {
 					className: `absolute inset-0 transition-opacity duration-1000 ease-in-out ${index === activeSlide ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"}`,
@@ -20830,7 +20846,7 @@ function IntasHeroBanner({ onExploreProducts, onContactUs, onOpenEnquiryModal })
 					]
 				}, slide.id)),
 				/* @__PURE__ */ jsx("div", {
-					className: "absolute top-0 right-4 sm:right-8 lg:right-16 z-30 pointer-events-auto filter drop-shadow-md",
+					className: "hidden sm:block absolute top-0 right-4 sm:right-8 lg:right-16 z-30 pointer-events-auto filter drop-shadow-md",
 					children: /* @__PURE__ */ jsxs("div", {
 						className: "w-24 sm:w-28 md:w-32 flex flex-col items-center",
 						children: [/* @__PURE__ */ jsxs("div", {
@@ -20920,16 +20936,16 @@ function IntasHeroBanner({ onExploreProducts, onContactUs, onOpenEnquiryModal })
 				/* @__PURE__ */ jsx("button", {
 					type: "button",
 					onClick: handlePrevSlide,
-					className: "absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/40 hover:bg-[#0c2340] hover:border-[#c59324] text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all cursor-pointer shadow-lg group",
+					className: "hidden sm:flex absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/35 hover:bg-[#0c2340] hover:border-[#c59324] text-white backdrop-blur-md border border-white/20 items-center justify-center transition-all cursor-pointer shadow-lg group",
 					"aria-label": "Previous Slide",
-					children: /* @__PURE__ */ jsx(ChevronLeft, { className: "w-6 h-6 group-hover:-translate-x-0.5 transition-transform" })
+					children: /* @__PURE__ */ jsx(ChevronLeft, { className: "w-5 h-5 group-hover:-translate-x-0.5 transition-transform" })
 				}),
 				/* @__PURE__ */ jsx("button", {
 					type: "button",
 					onClick: handleNextSlide,
-					className: "absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/40 hover:bg-[#0c2340] hover:border-[#c59324] text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all cursor-pointer shadow-lg group",
+					className: "hidden sm:flex absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/35 hover:bg-[#0c2340] hover:border-[#c59324] text-white backdrop-blur-md border border-white/20 items-center justify-center transition-all cursor-pointer shadow-lg group",
 					"aria-label": "Next Slide",
-					children: /* @__PURE__ */ jsx(ChevronRight, { className: "w-6 h-6 group-hover:translate-x-0.5 transition-transform" })
+					children: /* @__PURE__ */ jsx(ChevronRight, { className: "w-5 h-5 group-hover:translate-x-0.5 transition-transform" })
 				}),
 				/* @__PURE__ */ jsx("div", {
 					className: "absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2",
@@ -21111,22 +21127,6 @@ function CompanyIntroSection() {
 									children: [/* @__PURE__ */ jsxs("div", {
 										className: "flex items-center gap-2 mb-1",
 										children: [/* @__PURE__ */ jsx("img", {
-											src: "/images/walpar_logo.png",
-											alt: "Walpar",
-											className: "h-5 w-auto object-contain"
-										}), /* @__PURE__ */ jsx("span", {
-											className: "font-bold text-[#0c2340] text-xs",
-											children: "Walpar Wellness Pvt. Ltd."
-										})]
-									}), /* @__PURE__ */ jsx("div", {
-										className: "text-[11px] text-slate-500",
-										children: "WHO-GMP & ISO 9001:2015 Certified Partner (Khatraj, Gujarat)"
-									})]
-								}), /* @__PURE__ */ jsxs("div", {
-									className: "p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-left",
-									children: [/* @__PURE__ */ jsxs("div", {
-										className: "flex items-center gap-2 mb-1",
-										children: [/* @__PURE__ */ jsx("img", {
 											src: "/images/akums_logo.png",
 											alt: "Akums",
 											className: "h-5 w-auto object-contain"
@@ -21137,6 +21137,22 @@ function CompanyIntroSection() {
 									}), /* @__PURE__ */ jsx("div", {
 										className: "text-[11px] text-slate-500",
 										children: "Pure & Cure Healthcare Pvt. Ltd. (Haridwar & Baddi Units)"
+									})]
+								}), /* @__PURE__ */ jsxs("div", {
+									className: "p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-left",
+									children: [/* @__PURE__ */ jsxs("div", {
+										className: "flex items-center gap-2 mb-1",
+										children: [/* @__PURE__ */ jsx("img", {
+											src: "/images/walpar_logo.png",
+											alt: "Walpar",
+											className: "h-5 w-auto object-contain"
+										}), /* @__PURE__ */ jsx("span", {
+											className: "font-bold text-[#0c2340] text-xs",
+											children: "Walpar Wellness Pvt. Ltd."
+										})]
+									}), /* @__PURE__ */ jsx("div", {
+										className: "text-[11px] text-slate-500",
+										children: "WHO-GMP & ISO 9001:2015 Certified Partner (Khatraj, Gujarat)"
 									})]
 								})]
 							}),
@@ -21149,16 +21165,16 @@ function CompanyIntroSection() {
 									className: "space-y-2 pt-1 text-slate-700 text-xs",
 									children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("p", {
 										className: "font-semibold text-slate-900",
-										children: "1. Walpar Wellness Pvt. Ltd. (WHO-GMP & ISO 9001:2015)"
-									}), /* @__PURE__ */ jsx("p", {
-										className: "text-slate-500 text-[11px]",
-										children: "Plot No. 2/A & 06, Opp. Sabarmati Gas Station, Khatraj, Kalol, Gandhinagar, Gujarat - 382721."
-									})] }), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("p", {
-										className: "font-semibold text-slate-900",
-										children: "2. Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare)"
+										children: "1. Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare)"
 									}), /* @__PURE__ */ jsx("p", {
 										className: "text-slate-500 text-[11px]",
 										children: "Plot No. 26A, 27-30, Sector-8A, I.I.E., SIDCUL, Ranipur, Haridwar, Uttarakhand & Baddi Unit."
+									})] }), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("p", {
+										className: "font-semibold text-slate-900",
+										children: "2. Walpar Wellness Pvt. Ltd. (WHO-GMP & ISO 9001:2015)"
+									}), /* @__PURE__ */ jsx("p", {
+										className: "text-slate-500 text-[11px]",
+										children: "Plot No. 2/A & 06, Opp. Sabarmati Gas Station, Khatraj, Kalol, Gandhinagar, Gujarat - 382721."
 									})] })]
 								})]
 							}),
@@ -21215,7 +21231,7 @@ function ExcellenceStatsSection() {
 			icon: TrendingUp,
 			badge: "Certified Facilities",
 			mainText: "2 Manufacturing Partners",
-			subText: "Walpar Wellness (Gujarat) & Akums Group (Uttarakhand)",
+			subText: "Akums Drugs & Pharmaceuticals (Uttarakhand) & Walpar Wellness (Gujarat)",
 			footnote: "Automated Blistering & Serialization"
 		},
 		{
@@ -21459,9 +21475,9 @@ function ScienceIntoSmilesSection() {
 						className: "text-sm sm:text-base text-slate-700 leading-relaxed font-normal",
 						children: [
 							"At Ciplon Pharma, delivering reliable therapeutic formulations is at the heart of our mission. In partnership with industry leaders ",
-							/* @__PURE__ */ jsx("strong", { children: "Walpar Wellness Pvt. Ltd." }),
-							" and ",
 							/* @__PURE__ */ jsx("strong", { children: "Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare)" }),
+							" and ",
+							/* @__PURE__ */ jsx("strong", { children: "Walpar Wellness Pvt. Ltd." }),
 							", we ensure every batch meets stringent pharmacopoeial purity standards, optimal dissolution profiles, and trusted clinical efficacy."
 						]
 					}),
@@ -21470,7 +21486,7 @@ function ScienceIntoSmilesSection() {
 						children: [
 							{
 								highlight: "WHO-GMP & cGMP",
-								text: "manufactured by certified leaders Walpar Wellness & Akums Group"
+								text: "manufactured by certified leaders Akums Drugs & Pharmaceuticals Ltd. & Walpar Wellness Pvt. Ltd."
 							},
 							{
 								highlight: "Over 1,00,000 sq ft",
@@ -21633,8 +21649,8 @@ function FeaturedProductsSection({ products = [], onOpenEnquiryModal }) {
 					}),
 					/* @__PURE__ */ jsx("div", { className: "w-20 h-1 bg-gradient-to-r from-[#c59324] to-[#dfad36] mx-auto mt-2 rounded-full" }),
 					/* @__PURE__ */ jsx("p", {
-						className: "text-xs sm:text-sm text-slate-500 max-w-xl mx-auto mt-3",
-						children: "High-purity plasma therapeutics and finished formulations manufactured under strict WHO-GMP compliance."
+						className: "text-xs sm:text-sm text-slate-500 max-w-xl mx-auto mt-3 leading-relaxed",
+						children: "WHO-GMP validated finished formulations manufactured with our certified partners Akums Drugs & Pharmaceuticals Ltd. & Walpar Wellness Pvt. Ltd."
 					})
 				]
 			}),
@@ -21648,25 +21664,25 @@ function FeaturedProductsSection({ products = [], onOpenEnquiryModal }) {
 				}, cat))
 			}),
 			/* @__PURE__ */ jsx("div", {
-				className: "grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto items-stretch",
+				className: "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-6 lg:gap-8 max-w-6xl mx-auto items-stretch",
 				children: displayedItems.map((item) => /* @__PURE__ */ jsxs("div", {
 					className: "bg-white rounded-2xl border border-slate-200/90 hover:border-[#c59324] hover:shadow-lg hover:shadow-slate-200/50 transition-all duration-300 flex flex-col justify-between group overflow-hidden",
 					children: [/* @__PURE__ */ jsxs("div", {
-						className: "p-6 pb-2",
+						className: "p-3.5 sm:p-6 pb-2",
 						children: [
 							/* @__PURE__ */ jsxs("div", {
-								className: "flex items-center justify-between gap-2 pb-3.5 border-b border-slate-100 text-xs",
+								className: "flex items-center justify-between gap-2 pb-2 sm:pb-3.5 border-b border-slate-100 text-xs",
 								children: [/* @__PURE__ */ jsx("span", {
-									className: "font-bold text-[#c59324] uppercase tracking-wider text-[11px] truncate",
+									className: "font-bold text-[#c59324] uppercase tracking-wider text-[10px] sm:text-[11px] truncate",
 									children: item.category
 								}), /* @__PURE__ */ jsx("span", {
-									className: "inline-flex items-center px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold text-[10px] uppercase tracking-wider shrink-0",
+									className: "inline-flex items-center px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold text-[9px] sm:text-[10px] uppercase tracking-wider shrink-0",
 									children: item.dosageForm
 								})]
 							}),
 							/* @__PURE__ */ jsx(Link, {
 								href: `/products/${item.slug || item.id}`,
-								className: "w-full h-56 sm:h-60 flex items-center justify-center p-4 my-2 bg-gradient-to-b from-slate-50/50 via-white to-slate-50/30 rounded-xl block relative overflow-hidden",
+								className: "w-full h-32 sm:h-52 md:h-60 flex items-center justify-center p-2 sm:p-4 my-1.5 sm:my-2 bg-gradient-to-b from-slate-50/50 via-white to-slate-50/30 rounded-xl block relative overflow-hidden",
 								children: /* @__PURE__ */ jsx("img", {
 									src: item.image,
 									alt: item.name,
@@ -21674,51 +21690,51 @@ function FeaturedProductsSection({ products = [], onOpenEnquiryModal }) {
 								})
 							}),
 							/* @__PURE__ */ jsxs("div", {
-								className: "space-y-1.5 pt-2",
+								className: "space-y-1 sm:space-y-1.5 pt-1 sm:pt-2",
 								children: [/* @__PURE__ */ jsx(Link, {
 									href: `/products/${item.slug || item.id}`,
-									className: "text-lg sm:text-xl font-bold text-[#0c2340] group-hover:text-[#c59324] transition-colors block leading-tight tracking-tight line-clamp-1",
+									className: "text-base sm:text-xl font-bold text-[#0c2340] group-hover:text-[#c59324] transition-colors block leading-tight tracking-tight line-clamp-1",
 									title: item.name,
 									children: item.name
 								}), /* @__PURE__ */ jsx("p", {
-									className: "text-xs font-medium text-slate-600 leading-snug line-clamp-2 min-h-[2.5rem]",
+									className: "text-[11px] sm:text-xs font-medium text-slate-600 leading-snug line-clamp-1 sm:line-clamp-2 sm:min-h-[2.5rem]",
 									children: item.generic
 								})]
 							}),
 							/* @__PURE__ */ jsxs("div", {
-								className: "flex items-center justify-between text-xs py-2.5 px-3 my-3 bg-slate-50/80 rounded-xl border border-slate-100",
+								className: "flex items-center justify-between text-xs py-1.5 sm:py-2.5 px-2.5 sm:px-3 my-2 sm:my-3 bg-slate-50/80 rounded-xl border border-slate-100",
 								children: [/* @__PURE__ */ jsxs("div", {
 									className: "flex items-center gap-1.5 min-w-0 pr-2",
 									children: [/* @__PURE__ */ jsx("span", {
-										className: "text-slate-400 font-medium text-[11px] shrink-0",
+										className: "text-slate-400 font-medium text-[10px] sm:text-[11px] shrink-0",
 										children: "Strength:"
 									}), /* @__PURE__ */ jsx("span", {
-										className: "font-semibold text-[#0c2340] text-[11px] truncate",
+										className: "font-semibold text-[#0c2340] text-[10px] sm:text-[11px] truncate",
 										title: item.strength,
 										children: item.strength
 									})]
 								}), /* @__PURE__ */ jsxs("div", {
-									className: "flex items-center gap-1 text-emerald-700 font-semibold text-[11px] shrink-0 bg-emerald-50/80 px-2 py-0.5 rounded-md border border-emerald-100",
-									children: [/* @__PURE__ */ jsx(ShieldCheck, { className: "w-3.5 h-3.5 text-emerald-600" }), /* @__PURE__ */ jsx("span", { children: "WHO-GMP" })]
+									className: "flex items-center gap-1 text-emerald-700 font-semibold text-[10px] sm:text-[11px] shrink-0 bg-emerald-50/80 px-1.5 sm:px-2 py-0.5 rounded-md border border-emerald-100",
+									children: [/* @__PURE__ */ jsx(ShieldCheck, { className: "w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-600" }), /* @__PURE__ */ jsx("span", { children: "WHO-GMP" })]
 								})]
 							}),
 							/* @__PURE__ */ jsx("p", {
-								className: "text-xs text-slate-500 leading-relaxed line-clamp-2 min-h-[2rem]",
+								className: "hidden sm:block text-xs text-slate-500 leading-relaxed line-clamp-2 min-h-[2rem]",
 								children: item.description
 							})
 						]
 					}), /* @__PURE__ */ jsxs("div", {
-						className: "p-6 pt-3 mt-2 border-t border-slate-100 flex items-center gap-2.5 bg-slate-50/30",
+						className: "p-3.5 sm:p-6 pt-2.5 sm:pt-3 mt-1 sm:mt-2 border-t border-slate-100 flex items-center gap-2 sm:gap-2.5 bg-slate-50/30",
 						children: [/* @__PURE__ */ jsx(Link, {
 							href: `/products/${item.slug || item.id}`,
-							className: "flex-1 py-2.5 rounded-xl border border-slate-200 hover:border-[#c59324] hover:text-[#c59324] text-slate-700 text-center font-semibold text-xs transition-colors bg-white shadow-xs",
+							className: "flex-1 py-2 sm:py-2.5 rounded-xl border border-slate-200 hover:border-[#c59324] hover:text-[#c59324] text-slate-700 text-center font-semibold text-[11px] sm:text-xs transition-colors bg-white shadow-xs",
 							children: "Monograph"
 						}), /* @__PURE__ */ jsx("button", {
 							type: "button",
 							onClick: () => {
 								if (typeof onOpenEnquiryModal === "function") onOpenEnquiryModal();
 							},
-							className: "flex-1 py-2.5 rounded-xl bg-[#0c2340] hover:bg-[#c59324] text-white text-center font-semibold text-xs transition-colors cursor-pointer shadow-xs",
+							className: "flex-1 py-2 sm:py-2.5 rounded-xl bg-[#0c2340] hover:bg-[#c59324] text-white text-center font-semibold text-[11px] sm:text-xs transition-colors cursor-pointer shadow-xs",
 							children: "Enquire Supply"
 						})]
 					})]
@@ -21776,7 +21792,7 @@ function HomePage({ featuredProducts = [], categories = [], company = null }) {
 				},
 				contactPoint: {
 					"@type": "ContactPoint",
-					telephone: "+91-8004587290",
+					telephone: "+91-8893957588",
 					contactType: "customer support",
 					areaServed: "IN",
 					availableLanguage: ["en", "hi"]
@@ -22171,7 +22187,7 @@ function ProductDetailsPage({ product, relatedProducts: initialRelated = [], cat
 		prescriptionStatus: prescriptionType,
 		manufacturer: {
 			"@type": "Organization",
-			name: "Walpar Wellness Pvt. Ltd. / Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare)"
+			name: "Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare) / Walpar Wellness Pvt. Ltd."
 		},
 		recognizingAuthority: {
 			"@type": "Organization",
@@ -22433,15 +22449,15 @@ function ProductDetailsPage({ product, relatedProducts: initialRelated = [], cat
 										className: "space-y-1 text-slate-600 pl-2 border-l-2 border-[#c59324]/40",
 										children: [/* @__PURE__ */ jsxs("p", {
 											className: "font-medium text-slate-800",
-											children: ["1. Walpar Wellness Pvt. Ltd. ", /* @__PURE__ */ jsx("span", {
+											children: ["1. Akums Drugs & Pharmaceuticals Ltd. ", /* @__PURE__ */ jsx("span", {
 												className: "text-[10px] text-slate-500 font-normal",
-												children: "(WHO-GMP & ISO 9001:2015 — Khatraj, Gujarat)"
+												children: "(Pure & Cure Healthcare — Haridwar & Baddi)"
 											})]
 										}), /* @__PURE__ */ jsxs("p", {
 											className: "font-medium text-slate-800",
-											children: ["2. Akums Drugs & Pharmaceuticals Ltd. ", /* @__PURE__ */ jsx("span", {
+											children: ["2. Walpar Wellness Pvt. Ltd. ", /* @__PURE__ */ jsx("span", {
 												className: "text-[10px] text-slate-500 font-normal",
-												children: "(Pure & Cure Healthcare — Haridwar & Baddi)"
+												children: "(WHO-GMP & ISO 9001:2015 — Khatraj, Gujarat)"
 											})]
 										})]
 									})]
@@ -22641,14 +22657,14 @@ function ProductCard({ product }) {
 		href: `/products/${productId}`,
 		className: "group bg-white rounded-2xl border border-slate-200/90 hover:border-[#c59324] hover:shadow-lg hover:shadow-slate-200/50 transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-pointer",
 		children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("div", {
-			className: "relative w-full h-52 sm:h-56 bg-gradient-to-b from-slate-50/50 via-white to-slate-50/30 border-b border-slate-100 flex items-center justify-center p-4",
+			className: "relative w-full h-32 sm:h-52 md:h-56 bg-gradient-to-b from-slate-50/50 via-white to-slate-50/30 border-b border-slate-100 flex items-center justify-center p-2.5 sm:p-4",
 			children: [
 				/* @__PURE__ */ jsx("span", {
-					className: "absolute top-3 left-3 z-10 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#0c2340] text-white",
+					className: "absolute top-2 left-2 sm:top-3 sm:left-3 z-10 inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-[#0c2340] text-white",
 					children: dosageForm
 				}),
 				strength && /* @__PURE__ */ jsx("span", {
-					className: "absolute top-3 right-3 z-10 inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-[#0c2340] bg-amber-50 border border-amber-200/70",
+					className: "absolute top-2 right-2 sm:top-3 sm:right-3 z-10 inline-flex items-center px-2 py-0.5 sm:px-2.5 rounded-full text-[10px] sm:text-[11px] font-semibold text-[#0c2340] bg-amber-50 border border-amber-200/70",
 					children: strength
 				}),
 				imageUrl && !imgError ? /* @__PURE__ */ jsx("img", {
@@ -22658,44 +22674,44 @@ function ProductCard({ product }) {
 					loading: "lazy",
 					className: "max-h-full max-w-full object-contain filter drop-shadow-sm group-hover:scale-105 transition-transform duration-300"
 				}) : /* @__PURE__ */ jsx("div", {
-					className: "w-full h-full flex flex-col items-center justify-center bg-slate-50/50 p-4",
+					className: "w-full h-full flex flex-col items-center justify-center bg-slate-50/50 p-3 sm:p-4",
 					children: /* @__PURE__ */ jsx("div", {
-						className: "w-14 h-14 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-[#c59324] group-hover:scale-105 transition-transform duration-200",
+						className: "w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-[#c59324] group-hover:scale-105 transition-transform duration-200",
 						children: getDosageIcon(dosageForm)
 					})
 				})
 			]
 		}), /* @__PURE__ */ jsxs("div", {
-			className: "p-4 sm:p-5",
+			className: "p-3 sm:p-5",
 			children: [
 				categoryName && /* @__PURE__ */ jsx("span", {
-					className: "text-[11px] font-bold uppercase tracking-wider text-[#c59324] block mb-1",
+					className: "text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#c59324] block mb-0.5 sm:mb-1 truncate",
 					children: categoryName
 				}),
 				/* @__PURE__ */ jsx("h3", {
-					className: "text-base font-bold text-[#0c2340] group-hover:text-[#c59324] transition-colors line-clamp-1",
+					className: "text-sm sm:text-base font-bold text-[#0c2340] group-hover:text-[#c59324] transition-colors line-clamp-1",
 					children: brandName
 				}),
 				genericName ? /* @__PURE__ */ jsx("p", {
-					className: "text-xs text-slate-600 font-medium line-clamp-2 mt-1.5 leading-relaxed min-h-[2.5rem]",
+					className: "text-[11px] sm:text-xs text-slate-600 font-medium line-clamp-1 sm:line-clamp-2 mt-1 sm:mt-1.5 leading-relaxed sm:min-h-[2.5rem]",
 					children: genericName
 				}) : /* @__PURE__ */ jsx("p", {
-					className: "text-xs text-slate-400 font-medium line-clamp-1 mt-1.5",
+					className: "text-[11px] sm:text-xs text-slate-400 font-medium line-clamp-1 mt-1 sm:mt-1.5",
 					children: "Clinical formulation monograph"
 				})
 			]
 		})] }), /* @__PURE__ */ jsx("div", {
-			className: "px-4 sm:px-5 pb-4 pt-0",
+			className: "px-3 sm:px-5 pb-3 sm:pb-4 pt-0",
 			children: /* @__PURE__ */ jsxs("div", {
-				className: "pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500",
+				className: "pt-2.5 sm:pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500",
 				children: [/* @__PURE__ */ jsxs("span", {
-					className: "font-semibold text-slate-600 truncate flex items-center gap-1.5",
+					className: "font-semibold text-slate-600 truncate flex items-center gap-1 sm:gap-1.5",
 					children: [/* @__PURE__ */ jsx(ShieldCheck, { className: "w-3.5 h-3.5 text-emerald-600 shrink-0" }), /* @__PURE__ */ jsx("span", {
-						className: "text-[11px]",
-						children: "WHO-GMP Validated"
+						className: "text-[10px] sm:text-[11px]",
+						children: "WHO-GMP"
 					})]
 				}), /* @__PURE__ */ jsxs("span", {
-					className: "text-[#c59324] font-bold inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform shrink-0",
+					className: "text-[#c59324] font-bold inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform shrink-0 text-[11px] sm:text-xs",
 					children: [/* @__PURE__ */ jsx("span", { children: "Dossier" }), /* @__PURE__ */ jsx(ArrowRight, { className: "w-3.5 h-3.5" })]
 				})]
 			})
@@ -22875,7 +22891,7 @@ function QualityPage({ company }) {
 		companyData: company || {},
 		children: [/* @__PURE__ */ jsx(SeoHead, {
 			title: "Quality Assurance & Regulatory Compliance — WHO-GMP & ISO 9001:2015",
-			description: "Explore Ciplon Pharma's strict quality assurance framework, WHO-GMP certified manufacturing at Walpar Wellness and Akums Drugs (Pure & Cure Healthcare), HPLC analytical validation, and stability testing standards.",
+			description: "Explore Ciplon Pharma's strict quality assurance framework, WHO-GMP certified manufacturing at Akums Drugs (Pure & Cure Healthcare) and Walpar Wellness, HPLC analytical validation, and stability testing standards.",
 			canonicalUrl: "https://www.ciplonpharma.in/quality"
 		}), /* @__PURE__ */ jsxs("div", {
 			className: "bg-white text-slate-900",
@@ -22927,7 +22943,7 @@ function QualityPage({ company }) {
 								}),
 								/* @__PURE__ */ jsx("p", {
 									className: "mt-5 text-base sm:text-lg text-slate-300 leading-relaxed font-normal",
-									children: "At Ciplon Pharma, quality compliance is integrated into every phase of pharmaceutical formulation marketing. Through our certified manufacturing partners Walpar Wellness Pvt. Ltd. and Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare Pvt. Ltd.), we maintain gold-standard WHO-GMP protocols, cGMP compliance, and ISO 9001:2015 systems."
+									children: "At Ciplon Pharma, quality compliance is integrated into every phase of pharmaceutical formulation marketing. Through our certified manufacturing partners Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare Pvt. Ltd.) and Walpar Wellness Pvt. Ltd., we maintain gold-standard WHO-GMP protocols, cGMP compliance, and ISO 9001:2015 systems."
 								}),
 								/* @__PURE__ */ jsxs("div", {
 									className: "mt-8 flex flex-wrap items-center gap-4",
@@ -22967,7 +22983,7 @@ function QualityPage({ company }) {
 							children: [
 								{
 									title: "WHO-GMP & cGMP Facilities",
-									desc: "Formulations produced at audited facilities of Walpar Wellness Pvt. Ltd. (Khatraj Unit) and Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare) adhering strictly to World Health Organization Good Manufacturing Practices.",
+									desc: "Formulations produced at audited facilities of Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare) and Walpar Wellness Pvt. Ltd. (Khatraj Unit) adhering strictly to World Health Organization Good Manufacturing Practices.",
 									icon: Factory
 								},
 								{
@@ -23027,9 +23043,9 @@ function QualityPage({ company }) {
 									className: "space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed",
 									children: [/* @__PURE__ */ jsx("p", { children: "Every formulation marketed by Ciplon is backed by complete documentation. Before commercial release, batch samples are subjected to stringent chemical assays, dissolution mapping, content uniformity, and microbial bioburden testing." }), /* @__PURE__ */ jsxs("p", { children: [
 										"Our approved manufacturing partners at ",
-										/* @__PURE__ */ jsx("strong", { children: "Walpar Wellness Pvt. Ltd. (Khatraj Unit)" }),
-										" and ",
 										/* @__PURE__ */ jsx("strong", { children: "Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare)" }),
+										" and ",
+										/* @__PURE__ */ jsx("strong", { children: "Walpar Wellness Pvt. Ltd. (Khatraj Unit)" }),
 										" employ modern robotic validation equipment and testing protocols to ensure that every blister pack, bottle, and vial retains its labeled potency throughout its shelf life."
 									] })]
 								}),

@@ -49,7 +49,7 @@ export default function HomePage({ featuredProducts = [], categories = [], compa
     },
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+91-8004587290',
+      telephone: '+91-8893957588',
       contactType: 'customer support',
       areaServed: 'IN',
       availableLanguage: ['en', 'hi'],

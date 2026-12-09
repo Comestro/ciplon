@@ -29,9 +29,9 @@ export default function SeoHead({
 }) {
   const defaultTitle = 'Ciplon Pharma — WHO-GMP & ISO 9001:2015 Certified Finished Formulations';
   const defaultDesc =
-    'Ciplon Pharma Private Limited is an ISO 9001:2015 certified pharmaceutical company marketing WHO-GMP finished formulations manufactured by certified leaders Walpar Wellness Pvt. Ltd. and Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare).';
+    'Ciplon Pharma Private Limited is an ISO 9001:2015 certified pharmaceutical company marketing WHO-GMP finished formulations manufactured by certified leaders Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare) and Walpar Wellness Pvt. Ltd.';
   const defaultKeywords =
-    'Ciplon Pharma, pharmaceutical marketing company, WHO-GMP formulations, Walpar Wellness, Akums Drugs, Pure & Cure Healthcare, PCD pharma franchise India, medicine distribution Delhi';
+    'Ciplon Pharma, pharmaceutical marketing company, WHO-GMP formulations, Akums Drugs, Pure & Cure Healthcare, Walpar Wellness, PCD pharma franchise India, medicine distribution Delhi';
 
   const metaTitle = title
     ? title.includes('Ciplon Pharma')

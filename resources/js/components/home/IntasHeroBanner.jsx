@@ -15,7 +15,7 @@ export default function IntasHeroBanner({ onExploreProducts, onContactUs, onOpen
       headlineMain: 'Committed to Healthcare Excellence',
       headlineSub: 'Trusted formulations through our',
       headlineSubBold: 'WHO-GMP partners',
-      description: 'Ciplon Pharma markets high-potency, affordable finished formulations manufactured by certified partners Walpar Wellness & Akums Group.',
+      description: 'Ciplon Pharma markets high-potency, affordable finished formulations manufactured by certified partners Akums Group & Walpar Wellness.',
       tag: 'Quality Formulations',
     },
     {
@@ -26,7 +26,7 @@ export default function IntasHeroBanner({ onExploreProducts, onContactUs, onOpen
       headlineSub: 'Partnered with India’s leading',
       headlineSubBold: 'manufacturing giants',
       description: 'Manufactured at WHO-GMP & ISO 9001:2015 certified facilities with automated blistering, serialization, and strict batch release.',
-      tag: 'Walpar & Akums',
+      tag: 'Akums & Walpar',
     },
     {
       id: 2,
@@ -79,7 +79,7 @@ export default function IntasHeroBanner({ onExploreProducts, onContactUs, onOpen
     {
       icon: Globe,
       title: "WHO-GMP Manufacturing Allies",
-      description: "Produced at state-of-the-art facilities of Walpar Wellness and Akums Drugs & Pharmaceuticals Ltd.",
+      description: "Produced at state-of-the-art facilities of Akums Drugs & Pharmaceuticals Ltd. and Walpar Wellness Pvt. Ltd.",
       actionText: "View Mfg Partners",
     },
     {
@@ -129,7 +129,7 @@ export default function IntasHeroBanner({ onExploreProducts, onContactUs, onOpen
   return (
     <section className="relative w-full bg-slate-50 select-none overflow-hidden">
       {/* Hero Visual Container */}
-      <div className="relative w-full h-[460px] sm:h-[520px] md:h-[580px] lg:h-[620px] overflow-hidden bg-slate-900">
+      <div className="relative w-full h-[400px] sm:h-[490px] md:h-[550px] lg:h-[590px] overflow-hidden bg-slate-900">
         {/* Background Slide Images with smooth fade */}
         {slides.map((slide, index) => (
           <div
@@ -149,8 +149,8 @@ export default function IntasHeroBanner({ onExploreProducts, onContactUs, onOpen
           </div>
         ))}
 
-        {/* Hanging Healthcare Commitment Shield Badge (Top Right) */}
-        <div className="absolute top-0 right-4 sm:right-8 lg:right-16 z-30 pointer-events-auto filter drop-shadow-md">
+        {/* Hanging Healthcare Commitment Shield Badge (Top Right, hidden on small mobile for cleaner viewport) */}
+        <div className="hidden sm:block absolute top-0 right-4 sm:right-8 lg:right-16 z-30 pointer-events-auto filter drop-shadow-md">
           <div className="w-24 sm:w-28 md:w-32 flex flex-col items-center">
             {/* Top Red Section */}
             <div className="w-full bg-[#e21838] text-white pt-2.5 pb-2.5 px-2 flex flex-col items-center shadow-md">
@@ -237,23 +237,23 @@ export default function IntasHeroBanner({ onExploreProducts, onContactUs, onOpen
           </Container>
         </div>
 
-        {/* Carousel Prev/Next Buttons */}
+        {/* Carousel Prev/Next Buttons (Desktop/Tablet only for clean mobile layout) */}
         <button
           type="button"
           onClick={handlePrevSlide}
-          className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/40 hover:bg-[#0c2340] hover:border-[#c59324] text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all cursor-pointer shadow-lg group"
+          className="hidden sm:flex absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/35 hover:bg-[#0c2340] hover:border-[#c59324] text-white backdrop-blur-md border border-white/20 items-center justify-center transition-all cursor-pointer shadow-lg group"
           aria-label="Previous Slide"
         >
-          <ChevronLeft className="w-6 h-6 group-hover:-translate-x-0.5 transition-transform" />
+          <ChevronLeft className="w-5 h-5 group-hover:-translate-x-0.5 transition-transform" />
         </button>
 
         <button
           type="button"
           onClick={handleNextSlide}
-          className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/40 hover:bg-[#0c2340] hover:border-[#c59324] text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all cursor-pointer shadow-lg group"
+          className="hidden sm:flex absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/35 hover:bg-[#0c2340] hover:border-[#c59324] text-white backdrop-blur-md border border-white/20 items-center justify-center transition-all cursor-pointer shadow-lg group"
           aria-label="Next Slide"
         >
-          <ChevronRight className="w-6 h-6 group-hover:translate-x-0.5 transition-transform" />
+          <ChevronRight className="w-5 h-5 group-hover:translate-x-0.5 transition-transform" />
         </button>
 
         {/* Slide Indicators */}
