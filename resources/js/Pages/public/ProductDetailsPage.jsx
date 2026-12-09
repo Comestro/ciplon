@@ -27,6 +27,7 @@ import Container from '../../components/common/Container';
 import Button from '../../components/common/Button';
 import EnquiryModal from '../../components/home/EnquiryModal';
 import SeoHead from '../../components/common/SeoHead';
+import ManufacturerTrustProof from '../../components/common/ManufacturerTrustProof';
 import { resolveImageUrl } from '../../utils/media';
 
 export default function ProductDetailsPage({ product, relatedProducts: initialRelated = [], categories = [] }) {
@@ -430,6 +431,9 @@ export default function ProductDetailsPage({ product, relatedProducts: initialRe
               )}
             </div>
           </div>
+
+          {/* Verified Manufacturing Trust Proof (Dr. Reddy's, Macleods, INTAS — Pure & Cure / Akums) */}
+          <ManufacturerTrustProof />
 
           {/* Related Formulations Carousel / Grid */}
           {relatedProducts.length > 0 && (

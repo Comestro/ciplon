@@ -51,6 +51,7 @@
   "resources/js/components/common/ConfirmModal.jsx": [],
   "resources/js/components/common/Container.jsx": [],
   "resources/js/components/common/ContentLoader.jsx": [],
+  "resources/js/components/common/ManufacturerTrustProof.jsx": [],
   "resources/js/components/common/NotificationDropdown.jsx": [],
   "resources/js/components/common/SearchBar.jsx": [],
   "resources/js/components/common/SeoHead.jsx": [],
