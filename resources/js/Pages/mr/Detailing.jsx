@@ -76,8 +76,8 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
   // Slides:
   // Slide 0: Time-Based Doctor Greeting
   // Slide 1: Company Logo & Brand Intro
-  // Slide 2: Manufacturing Facility #1 (Walpar Wellness)
-  // Slide 3: Manufacturing Facility #2 (Pure & Cure Healthcare - Subsidiary of Akums)
+  // Slide 2: Manufacturing Facility #1 (Pure & Cure Healthcare - Subsidiary of Akums)
+  // Slide 3: Manufacturing Facility #2 (Walpar Wellness)
   // Slide 4 ... N+3: Product Slides (arranged order)
   // Final Slide: Recap
   const hasGreeting = Boolean(greeting?.enabled && greeting?.message?.trim());
@@ -89,8 +89,8 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
       logo_url: greeting?.logo_url || null,
     },
     { type: 'brand_intro', id: 'slide-brand' },
-    { type: 'manufacturing_competitors', id: 'slide-mfg' },
     { type: 'manufacturing_akums', id: 'slide-mfg-akums' },
+    { type: 'manufacturing_competitors', id: 'slide-mfg' },
     ...includedProducts.map((p) => ({ type: 'product', id: `prod-${p.id}`, data: p })),
     { type: 'recap', id: 'slide-recap' },
   ];
@@ -335,11 +335,11 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
               <span className="w-6 h-6 rounded bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center">
                 2
               </span>
-              <span className="font-semibold text-slate-800">Slide 2: Walpar Wellness (WHO-GMP)</span>
+              <span className="font-semibold text-slate-800">Slide 3: Pure &amp; Cure (Akums Drugs)</span>
             </div>
             <img
-              src="/images/walpar_logo.png"
-              alt="Walpar Logo"
+              src="/images/akums_logo.png"
+              alt="Akums Logo"
               className="h-5 w-auto object-contain"
             />
           </div>
@@ -349,11 +349,11 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
               <span className="w-6 h-6 rounded bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center">
                 3
               </span>
-              <span className="font-semibold text-slate-800">Slide 3: Pure &amp; Cure (Akums Drugs)</span>
+              <span className="font-semibold text-slate-800">Slide 4: Walpar Wellness (WHO-GMP)</span>
             </div>
             <img
-              src="/images/akums_logo.png"
-              alt="Akums Logo"
+              src="/images/walpar_logo.png"
+              alt="Walpar Logo"
               className="h-5 w-auto object-contain"
             />
           </div>

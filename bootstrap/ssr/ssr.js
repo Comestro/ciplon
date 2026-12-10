@@ -8996,12 +8996,12 @@ function Detailing({ products = [], doctors = [], company = {}, greeting = null 
 			id: "slide-brand"
 		},
 		{
-			type: "manufacturing_competitors",
-			id: "slide-mfg"
-		},
-		{
 			type: "manufacturing_akums",
 			id: "slide-mfg-akums"
+		},
+		{
+			type: "manufacturing_competitors",
+			id: "slide-mfg"
 		},
 		...includedProducts.map((p) => ({
 			type: "product",
@@ -9208,11 +9208,11 @@ function Detailing({ products = [], doctors = [], company = {}, greeting = null 
 									children: "2"
 								}), /* @__PURE__ */ jsx("span", {
 									className: "font-semibold text-slate-800",
-									children: "Slide 2: Walpar Wellness (WHO-GMP)"
+									children: "Slide 3: Pure & Cure (Akums Drugs)"
 								})]
 							}), /* @__PURE__ */ jsx("img", {
-								src: "/images/walpar_logo.png",
-								alt: "Walpar Logo",
+								src: "/images/akums_logo.png",
+								alt: "Akums Logo",
 								className: "h-5 w-auto object-contain"
 							})]
 						}),
@@ -9225,11 +9225,11 @@ function Detailing({ products = [], doctors = [], company = {}, greeting = null 
 									children: "3"
 								}), /* @__PURE__ */ jsx("span", {
 									className: "font-semibold text-slate-800",
-									children: "Slide 3: Pure & Cure (Akums Drugs)"
+									children: "Slide 4: Walpar Wellness (WHO-GMP)"
 								})]
 							}), /* @__PURE__ */ jsx("img", {
-								src: "/images/akums_logo.png",
-								alt: "Akums Logo",
+								src: "/images/walpar_logo.png",
+								alt: "Walpar Logo",
 								className: "h-5 w-auto object-contain"
 							})]
 						})
