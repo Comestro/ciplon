@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import MRLayout from '../../layouts/MR/MRLayout';
 import ManufacturerTrustProof from '../../components/common/ManufacturerTrustProof';
+import ThreeSlideBackground from '../../components/mr/ThreeSlideBackground';
 import toast from 'react-hot-toast';
 import { resolveProductImageUrl } from '../../utils/media';
 
@@ -40,6 +41,18 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [timeGreeting, setTimeGreeting] = useState('Good Day');
+
+  useEffect(() => {
+    const hour = new Date().getHours();
+    if (hour < 12) {
+      setTimeGreeting('Good Morning');
+    } else if (hour < 17) {
+      setTimeGreeting('Good Afternoon');
+    } else {
+      setTimeGreeting('Good Evening');
+    }
+  }, [isPlaying]);
 
   // Touch Swipe Gesture Tracking
   const touchStartX = useRef(0);
@@ -61,14 +74,20 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
   const includedProducts = orderedProducts.filter((p) => selectedProductIds.has(p.id));
 
   // Slides:
-  // Slide 0: Company Logo & Brand Intro
-  // Slide 1: Manufacturing Facility #1 (Walpar Wellness)
-  // Slide 2: Manufacturing Facility #2 (Pure & Cure Healthcare - Subsidiary of Akums)
-  // Slide 3 ... N+2: Product Slides (arranged order)
+  // Slide 0: Time-Based Doctor Greeting
+  // Slide 1: Company Logo & Brand Intro
+  // Slide 2: Manufacturing Facility #1 (Walpar Wellness)
+  // Slide 3: Manufacturing Facility #2 (Pure & Cure Healthcare - Subsidiary of Akums)
+  // Slide 4 ... N+3: Product Slides (arranged order)
   // Final Slide: Recap
   const hasGreeting = Boolean(greeting?.enabled && greeting?.message?.trim());
   const slides = [
-    ...(hasGreeting ? [{ type: 'greeting', id: 'slide-greeting', message: greeting.message.trim(), logo_url: greeting.logo_url || '/images/ciplon_logo.png' }] : []),
+    {
+      type: 'greeting',
+      id: 'slide-greeting',
+      message: hasGreeting ? greeting.message.trim() : null,
+      logo_url: greeting?.logo_url || null,
+    },
     { type: 'brand_intro', id: 'slide-brand' },
     { type: 'manufacturing_competitors', id: 'slide-mfg' },
     { type: 'manufacturing_akums', id: 'slide-mfg-akums' },
@@ -485,8 +504,11 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
         >
+          {/* Three.js 3D Animated Molecular Background */}
+          <ThreeSlideBackground slideIndex={currentSlideIndex} />
+
           {/* Top Bar: Clean, Flat, Border Only */}
-          <div className="h-13 px-4 sm:px-6 border-b border-slate-200 flex items-center justify-between shrink-0 bg-white">
+          <div className="relative z-10 h-13 px-4 sm:px-6 border-b border-slate-200 flex items-center justify-between shrink-0 bg-white/85 backdrop-blur-xs">
             <div className="flex items-center gap-3">
               <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-mono font-bold text-xs border border-slate-200">
                 {currentSlideIndex + 1} / {totalSlides}
@@ -526,176 +548,122 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
           </div>
 
           {/* SLIDE CANVAS: Full Screen Width, Spacious, Complete Details */}
-          <div className="flex-1 overflow-y-auto p-4 sm:p-8 lg:p-12 flex items-center justify-center">
+          <div className="relative z-10 flex-1 overflow-y-auto p-4 sm:p-8 lg:p-12 flex items-center justify-center">
             <div className="w-full max-w-6xl">
 
               {/* ------------------------------------------------------------- */}
-              {/* SLIDE 0: CUSTOM GREETING (IF ENABLED BY MR)                   */}
+              {/* SLIDE 1: TIME-BASED DOCTOR GREETING                           */}
               {/* ------------------------------------------------------------- */}
               {slides[currentSlideIndex].type === 'greeting' && (
-                <div className="py-10 sm:py-16 text-center space-y-6 max-w-3xl mx-auto">
-                  <div className="flex items-center justify-center">
-                    <img
-                      src={slides[currentSlideIndex].logo_url || '/images/ciplon_logo.png'}
-                      alt={company?.name || 'Ciplon Pharma'}
-                      className="h-24 sm:h-32 w-auto object-contain"
-                    />
+                <div className="py-12 sm:py-20 text-center space-y-6 max-w-3xl mx-auto">
+                  <div className="w-16 h-16 rounded-2xl bg-amber-50 border border-amber-200/70 text-[#c59324] flex items-center justify-center mx-auto">
+                    <Stethoscope className="w-8 h-8 stroke-[1.8]" />
                   </div>
-                  <p className="text-2xl sm:text-4xl font-bold text-slate-900 leading-snug">
-                    {slides[currentSlideIndex].message}
-                  </p>
-                  <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
-                    {company?.name || 'Ciplon Pharma Private Limited'} • Science Into Smiles
+
+                  <div className="space-y-3">
+                    <span className="inline-block text-xs sm:text-sm font-bold uppercase tracking-widest text-[#c59324]">
+                      {timeGreeting}
+                    </span>
+                    <h1 className="text-4xl sm:text-6xl font-extrabold text-[#0c2340] tracking-tight leading-tight">
+                      Hello {selectedDoctor ? `Dr. ${selectedDoctor.name}` : 'Doctor'}!
+                    </h1>
+                    {selectedDoctor?.specialization && (
+                      <p className="text-sm sm:text-base font-medium text-slate-500">
+                        {selectedDoctor.specialization}
+                        {selectedDoctor.clinic_hospital_name ? ` • ${selectedDoctor.clinic_hospital_name}` : ''}
+                      </p>
+                    )}
+                  </div>
+
+                  <p className="text-sm sm:text-base text-slate-500 max-w-md mx-auto leading-relaxed">
+                    {slides[currentSlideIndex].message || "Thank you for your valuable time. Let's explore Ciplon Pharma's WHO-GMP validated formulations."}
                   </p>
                 </div>
               )}
 
               {/* ------------------------------------------------------------- */}
-              {/* SLIDE 1: COMPANY LOGO & BRAND (Minimal, Elegant, Big Logo)    */}
+              {/* SLIDE 2: COMPANY LOGO & BRAND (Minimal, Elegant, Big Logo)    */}
               {/* ------------------------------------------------------------- */}
               {slides[currentSlideIndex].type === 'brand_intro' && (
-                <div className="py-6 sm:py-12 text-center space-y-8 max-w-4xl mx-auto">
-                  {/* Company Logo (Much Bigger, Crisp, Borderless) */}
+                <div className="py-6 sm:py-10 text-center space-y-6 max-w-4xl mx-auto">
+                  {/* Company Logo (Extra Large, Crisp, Borderless) */}
                   <div className="flex items-center justify-center">
                     <img
                       src={logoUrl}
                       alt={company?.name || 'Ciplon Pharma'}
-                      className="h-36 sm:h-52 w-auto object-contain"
+                      className="h-44 sm:h-64 lg:h-72 w-auto object-contain"
                       onError={(e) => {
                         e.currentTarget.src = '/images/ciplon_logo.png';
                       }}
                     />
                   </div>
 
-                  <div className="space-y-2">
-                    <h1 className="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight">
-                      {company?.name || 'Ciplon Pharma Private Limited'}
-                    </h1>
-                    <p className="text-base sm:text-lg font-medium text-slate-500 tracking-wide">
-                      Science Into Smiles
-                    </p>
-                  </div>
+                  <p className="text-base sm:text-xl font-medium text-slate-600 tracking-wide">
+                    Science Into Smiles
+                  </p>
 
-                  {/* 3 Minimal, Elegant Pill Badges (No Heavy Borders/Shadows) */}
-                  <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                    <div className="px-5 py-2.5 rounded-full bg-slate-50 border border-slate-200/80 text-center">
-                      <span className="text-xs sm:text-sm font-semibold text-slate-800">ISO 9001:2015</span>
-                      <span className="text-[11px] text-slate-500 ml-1.5 font-normal">Certified QMS</span>
+                  {/* Verified Badges & Official Licensing Below Logo */}
+                  <div className="pt-4 border-t border-slate-100 max-w-2xl mx-auto space-y-3">
+                    <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs font-semibold">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                        <span>ISO 9001:2015 Certified</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-[#0c2340] border border-amber-200/70">
+                        <ShieldCheck className="w-3.5 h-3.5 text-[#c59324]" />
+                        <span>WHO-GMP Partnered</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 text-slate-700 border border-slate-200/80">
+                        <Award className="w-3.5 h-3.5 text-[#c59324]" />
+                        <span>FSSAI: {company?.fssai_lic_no || '10426340000172'}</span>
+                      </span>
                     </div>
 
-                    <div className="px-5 py-2.5 rounded-full bg-slate-50 border border-slate-200/80 text-center">
-                      <span className="text-xs sm:text-sm font-semibold text-slate-800">WHO-GMP</span>
-                      <span className="text-[11px] text-slate-500 ml-1.5 font-normal">Cleanrooms</span>
-                    </div>
-
-                    <div className="px-5 py-2.5 rounded-full bg-slate-50 border border-slate-200/80 text-center">
-                      <span className="text-xs sm:text-sm font-semibold text-slate-800">FSSAI</span>
-                      <span className="text-[11px] text-slate-500 ml-1.5 font-normal">Compliant</span>
+                    <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[11px] sm:text-xs text-slate-600">
+                      <span>
+                        <strong className="text-[#0c2340]">DL No:</strong>{' '}
+                        <span className="font-mono">{company?.drug_license_no || 'WLF20B2026BR003829, WLF21B2026BR003792'}</span>
+                      </span>
+                      <span className="hidden sm:inline text-slate-300">•</span>
+                      <span>
+                        <strong className="text-[#0c2340]">GST No:</strong>{' '}
+                        <span className="font-mono font-semibold text-[#c59324]">{company?.gst_tax_id || '10AANCC6406L1ZH'}</span>
+                      </span>
                     </div>
                   </div>
                 </div>
               )}
 
               {/* ------------------------------------------------------------- */}
-              {/* SLIDE 2: MANUFACTURING & TRUSTED BY TOP PHARMA BRANDS         */}
+              {/* SLIDE 2: MANUFACTURING PARTNER #1 - WALPAR WELLNESS           */}
               {/* ------------------------------------------------------------- */}
               {slides[currentSlideIndex].type === 'manufacturing_competitors' && (
-                <div className="py-2 sm:py-6 max-w-6xl mx-auto">
-                  {/* 2-COLUMN HERO LAYOUT: Big Manufacturer Side + Top Brands Side */}
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-                    
-                    {/* Left Column: Big Manufacturer Logo & Address Card (Clean, Minimal, No heavy shadow) */}
-                    <div className="lg:col-span-5 bg-slate-50/70 rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
-                      <div className="space-y-5">
-                        <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                            Manufacturer
-                          </span>
-                          <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
-                            WHO-GMP &amp; ISO 9001:2015
-                          </span>
-                        </div>
-
-                        {/* EXTRA BIG MANUFACTURER LOGO */}
-                        <div className="w-full h-36 sm:h-44 rounded-xl bg-white p-6 flex items-center justify-center">
-                          <img 
-                            src="/images/walpar_logo.png" 
-                            alt="Walpar Nutritions Limited Logo" 
-                            className="max-h-32 sm:max-h-36 max-w-full object-contain"
-                          />
-                        </div>
-
-                        <div className="space-y-1 pt-1">
-                          <h3 className="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
-                            WALPAR WELLNESS PVT. LTD.
-                          </h3>
-                          <p className="text-xs text-slate-500 leading-relaxed">
-                            Plot No. 2/A &amp; 06, Opp. Sabarmati Gas Station, Khatraj, Kalol, Gandhinagar, Gujarat – 382721
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="pt-4 border-t border-slate-200/60 grid grid-cols-2 gap-3 text-left">
-                        <div className="p-3 rounded-xl bg-white">
-                          <span className="text-[10px] uppercase font-semibold text-slate-400 block">Cleanrooms</span>
-                          <span className="text-xs font-bold text-slate-800">Class 10,000</span>
-                        </div>
-                        <div className="p-3 rounded-xl bg-white">
-                          <span className="text-[10px] uppercase font-semibold text-slate-400 block">Air Filtration</span>
-                          <span className="text-xs font-bold text-emerald-700">HEPA Integrated</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Right Column: Companies & Brands Using This Same Manufacturer */}
-                    <div className="lg:col-span-7 bg-slate-50/70 rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
-                      <div className="space-y-1.5">
-                        <div className="flex items-center gap-2">
-                          <ShieldCheck className="w-5 h-5 text-slate-700" />
-                          <h3 className="text-lg sm:text-xl font-bold text-slate-900">
-                            Leading Brands Made At The Same Facility
-                          </h3>
-                        </div>
-                        <p className="text-xs text-slate-500 leading-relaxed">
-                          The same production lines, validated formulation protocols, and high-potency quality assurance trusted by India's top pharma giants:
-                        </p>
-                      </div>
-
-                      {/* Brand Badges Grid (Clean, Flat, Borderless) */}
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                        {[
-                          { name: 'Sun Pharma', sub: 'Specialty Formulations' },
-                          { name: 'Cipla', sub: 'Respiratory & Critical' },
-                          { name: 'Alkem Labs', sub: 'Anti-Infectives' },
-                          { name: 'Torrent Pharma', sub: 'Cardiovascular' },
-                          { name: 'Mankind', sub: 'Primary Care' },
-                          { name: 'Abbott', sub: 'Nutritional & GI' },
-                          { name: 'Intas Pharma', sub: 'Biologics & Specialty' },
-                          { name: 'Lupin', sub: 'Complex Formulations' },
-                          { name: 'Dr. Reddy\'s', sub: 'Therapeutic Lines' },
-                        ].map((b) => (
-                          <div 
-                            key={b.name}
-                            className="p-3.5 rounded-xl bg-white flex flex-col justify-between"
-                          >
-                            <span className="text-sm font-bold text-slate-900 block">
-                              {b.name}
-                            </span>
-                            <span className="text-[10px] text-slate-500 font-medium block mt-0.5">
-                              {b.sub}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="p-3.5 rounded-xl bg-white text-xs text-slate-600 flex items-center gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                        <span>Ensures identical active molecule assay, micronization stability, and bioequivalence profile.</span>
-                      </div>
-                    </div>
-
+                <div className="py-6 sm:py-12 max-w-2xl mx-auto text-center space-y-7">
+                  <div className="flex items-center justify-center">
+                    <img
+                      src="/images/walpar_logo.png"
+                      alt="Walpar Wellness Pvt. Ltd."
+                      className="h-40 sm:h-52 lg:h-56 w-auto object-contain"
+                    />
                   </div>
 
+                  <p className="text-xs sm:text-sm text-slate-500 max-w-lg mx-auto leading-relaxed">
+                    Plot No. 2/A &amp; 06, Opp. Sabarmati Gas Station, Khatraj, Kalol, Gandhinagar, Gujarat – 382721
+                  </p>
+
+                  <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-xs font-bold">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                      <span>WHO-GMP &amp; ISO 9001:2015</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-50 text-slate-700 border border-slate-200/80 text-xs font-semibold">
+                      <span>Class 10,000 Cleanrooms</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-50 text-[#0c2340] border border-amber-200/70 text-xs font-semibold">
+                      <ShieldCheck className="w-3.5 h-3.5 text-[#c59324]" />
+                      <span>HEPA Integrated</span>
+                    </span>
+                  </div>
                 </div>
               )}
 
@@ -703,68 +671,26 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
               {/* SLIDE 3: MANUFACTURING PARTNER #2 - PURE & CURE (AKUMS GROUP) */}
               {/* ------------------------------------------------------------- */}
               {slides[currentSlideIndex].type === 'manufacturing_akums' && (
-                <div className="py-2 sm:py-6 max-w-6xl mx-auto">
-                  {/* 2-COLUMN HERO LAYOUT: Big Akums Logo Side + Top Brands Side */}
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-                    
-                    {/* Left Column: Big Manufacturer Logo & Address Card */}
-                    <div className="lg:col-span-5 bg-slate-50/70 rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
-                      <div className="space-y-5">
-                        <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                            Manufacturer &amp; Parent Group
-                          </span>
-                          <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
-                            India's #1 CDMO
-                          </span>
-                        </div>
-
-                        {/* EXTRA BIG AKUMS LOGO */}
-                        <div className="w-full h-36 sm:h-44 rounded-xl bg-white p-6 flex items-center justify-center">
-                          <img 
-                            src="/images/akums_logo.png" 
-                            alt="Akums Drugs &amp; Pharmaceuticals Ltd. Logo" 
-                            className="max-h-32 sm:max-h-36 max-w-full object-contain"
-                          />
-                        </div>
-
-                        <div className="space-y-1 pt-1">
-                          <h3 className="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
-                            Pure &amp; Cure Healthcare Pvt. Ltd.
-                          </h3>
-                          <span className="text-xs font-semibold text-amber-800 block">
-                            (A subsidiary of Akums Drugs &amp; Pharmaceuticals Ltd.)
-                          </span>
-                          <p className="text-xs text-slate-500 leading-relaxed">
-                            Vill. Manakpur, P.O. Lodhimajra, Baddi-173 205, Distt.-Solan, (H.P.)
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="pt-4 border-t border-slate-200/60 grid grid-cols-2 gap-3 text-left">
-                        <div className="p-3 rounded-xl bg-white">
-                          <span className="text-[10px] uppercase font-semibold text-slate-400 block">Facility Hub</span>
-                          <span className="text-xs font-bold text-slate-800">Baddi (H.P.)</span>
-                        </div>
-                        <div className="p-3 rounded-xl bg-white">
-                          <span className="text-[10px] uppercase font-semibold text-slate-400 block">Market Share</span>
-                          <span className="text-xs font-bold text-amber-700">12%+ India Supply</span>
-                        </div>
-                      </div>
+                <div className="py-2 sm:py-4 w-full space-y-5">
+                  {/* Clean Centered Akums / Pure & Cure Header with Larger Logo */}
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-7 text-center sm:text-left pb-4 border-b border-slate-100">
+                    <img
+                      src="/images/akums_logo.png"
+                      alt="Akums Drugs & Pharmaceuticals Ltd."
+                      className="h-28 sm:h-36 w-auto object-contain shrink-0"
+                    />
+                    <div className="space-y-1">
+                      <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0c2340] tracking-tight">
+                        Pure &amp; Cure Healthcare Pvt. Ltd.
+                      </h2>
+                      <p className="text-xs sm:text-sm text-slate-500">
+                        A subsidiary of <strong className="text-[#c59324]">Akums Drugs &amp; Pharmaceuticals Ltd.</strong> • Haridwar &amp; Baddi Units
+                      </p>
                     </div>
-
-                    {/* Right Column: Real Original Wrapper Zoom Proof (Dr. Reddy's, Macleods, INTAS) */}
-                    <div className="lg:col-span-7 bg-slate-50/70 rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
-                      <ManufacturerTrustProof />
-
-                      <div className="p-3.5 rounded-xl bg-white text-xs text-slate-600 flex items-center gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                        <span>Ensures gold-standard clinical safety, rigorous chemical assays, and highest doctor trust for Ciplon medicines.</span>
-                      </div>
-                    </div>
-
                   </div>
 
+                  {/* Full-Width Large Wrapper Zoom Proof (Dr. Reddy's, Macleods, INTAS) */}
+                  <ManufacturerTrustProof compact />
                 </div>
               )}
 
@@ -810,75 +736,61 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
                           </div>
                         </div>
 
-                        {/* RIGHT COLUMN: BRAND NAME, SALT & CLINICAL DETAILS */}
+                        {/* RIGHT COLUMN: BRAND NAME, + + SALT & CONCISE DETAILS */}
                         <div className="lg:col-span-6 space-y-5">
-                          
-                          {/* 1. Category & BRAND NAME (Prominent, High-Impact) */}
-                          <div className="space-y-1">
-                            <span className="text-xs font-bold text-slate-400 uppercase tracking-widest block">
+                          {/* 1. Category, Brand Name & Dosage Form */}
+                          <div className="space-y-1.5">
+                            <span className="text-xs font-bold text-[#c59324] uppercase tracking-widest block">
                               {prod.category?.name || 'Therapeutic Formulation'}
                             </span>
-                            <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                            <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0c2340] tracking-tight leading-tight">
                               {prod.brand_name}
                             </h1>
                           </div>
 
-                          {/* 2. GENERIC NAME / ACTIVE SALT (Clean Minimal Highlight) */}
-                          <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 space-y-1">
-                            <div className="flex items-center justify-between">
-                              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                                Active Generic Molecule / Salt Composition
-                              </span>
-                              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">
-                                Verified Potency
-                              </span>
-                            </div>
-                            <p className="text-base sm:text-xl font-bold text-slate-900 leading-snug">
-                              {prod.generic_name}
-                            </p>
+                          {/* 2. Salt / Composition in Clean + + Format */}
+                          <div className="py-3.5 border-y border-slate-100">
+                            {prod.compositions && prod.compositions.length > 0 ? (
+                              <p className="text-sm sm:text-lg font-bold text-[#0c2340] leading-relaxed">
+                                {prod.compositions.map((comp, idx) => (
+                                  <span key={comp.id || idx}>
+                                    <span>{comp.ingredient_name}</span>{' '}
+                                    <span className="text-[#c59324] font-extrabold">
+                                      {comp.strength}{comp.unit || 'mg'}
+                                    </span>
+                                    {idx < prod.compositions.length - 1 && (
+                                      <span className="text-slate-400 font-bold mx-2">+</span>
+                                    )}
+                                  </span>
+                                ))}
+                              </p>
+                            ) : (
+                              <p className="text-sm sm:text-lg font-bold text-[#0c2340] leading-relaxed">
+                                {prod.generic_name}
+                              </p>
+                            )}
                           </div>
 
-                          {/* 3. Clinical Indications & Dosage (Side-by-Side Clean Cards) */}
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                            <div className="p-4 rounded-2xl bg-slate-50 space-y-1">
-                              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
-                                Therapeutic Indications
+                          {/* 3. Concise Indications & Dosage (Flat, Less Text) */}
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-xs">
+                            <div>
+                              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                                Indications
                               </span>
-                              <p className="text-xs text-slate-700 font-normal leading-relaxed">
+                              <p className="text-slate-600 leading-relaxed line-clamp-3">
                                 {prod.indications || 'Primary and secondary targeted clinical therapy.'}
                               </p>
                             </div>
 
-                            <div className="p-4 rounded-2xl bg-slate-50 space-y-1">
-                              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
-                                Recommended Regimen
+                            <div>
+                              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                                Dosage
                               </span>
-                              <p className="text-xs text-slate-700 font-normal leading-relaxed">
+                              <p className="text-slate-600 leading-relaxed line-clamp-3">
                                 {prod.directions || 'As prescribed by physician or healthcare specialist.'}
                               </p>
                             </div>
                           </div>
-
-                          {/* 4. Active Compositions Strength Badges */}
-                          {prod.compositions && prod.compositions.length > 0 && (
-                            <div className="pt-1 space-y-2">
-                              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
-                                Active Ingredient Strengths
-                              </span>
-                              <div className="flex flex-wrap gap-2">
-                                {prod.compositions.map((comp) => (
-                                  <span
-                                    key={comp.id}
-                                    className="px-3.5 py-1.5 rounded-xl bg-slate-100 text-xs font-medium text-slate-800"
-                                  >
-                                    <span className="text-slate-500">{comp.ingredient_name}:</span>{' '}
-                                    <span className="font-mono text-slate-900 font-bold">{comp.strength} {comp.unit}</span>
-                                  </span>
-                                ))}
-                              </div>
-                            </div>
-                          )}
-
                         </div>
 
                       </div>
@@ -940,7 +852,7 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
           </div>
 
           {/* Bottom Bar: Flat, Simple Previous / Next Buttons */}
-          <div className="h-14 px-4 sm:px-6 border-t border-slate-200 flex items-center justify-between shrink-0 bg-white">
+          <div className="relative z-10 h-14 px-4 sm:px-6 border-t border-slate-200 flex items-center justify-between shrink-0 bg-white/85 backdrop-blur-xs">
             <button
               type="button"
               onClick={goToPrevSlide}

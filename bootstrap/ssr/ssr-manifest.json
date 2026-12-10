@@ -63,6 +63,7 @@
   "resources/js/components/home/ProductCard.jsx": [],
   "resources/js/components/home/ScienceIntoSmilesSection.jsx": [],
   "resources/js/components/maps/DoctorMovementMap.jsx": [],
+  "resources/js/components/mr/ThreeSlideBackground.jsx": [],
   "resources/js/layouts/AdminLayout.jsx": [],
   "resources/js/layouts/MR/MRHeader.jsx": [],
   "resources/js/layouts/MR/MRLayout.jsx": [],

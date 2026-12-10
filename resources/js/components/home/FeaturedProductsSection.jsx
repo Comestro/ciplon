@@ -48,14 +48,11 @@ export default function FeaturedProductsSection({ products = [], onOpenEnquiryMo
     <section id="products" className="pt-12 pb-10 sm:pt-16 sm:pb-12 bg-white border-b border-slate-100">
       <Container>
         {/* Section Header matching Intas: Bold Title + Accent Line */}
-        <div className="text-center mb-10 sm:mb-12">
+        <div className="text-center mb-8 sm:mb-10">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[#0c2340] uppercase">
             FEATURED PRODUCTS
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-[#c59324] to-[#dfad36] mx-auto mt-2 rounded-full" />
-          <p className="text-xs sm:text-sm text-slate-500 max-w-xl mx-auto mt-3 leading-relaxed">
-            WHO-GMP validated finished formulations manufactured with our certified partners Akums Drugs &amp; Pharmaceuticals Ltd. &amp; Walpar Wellness Pvt. Ltd.
-          </p>
         </div>
 
         {/* Category Filter Pills (Flat & Clean, No Shadows) */}

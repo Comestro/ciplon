@@ -6,7 +6,7 @@ import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import axios from "axios";
 import createServer from "@inertiajs/react/server";
 import { renderToString } from "react-dom/server";
-//#region \0rolldown/runtime.js
+// \0rolldown/runtime.js
 var __defProp = Object.defineProperty;
 var __exportAll = (all, no_symbols) => {
 	let target = {};
@@ -17,8 +17,7 @@ var __exportAll = (all, no_symbols) => {
 	if (!no_symbols) __defProp(target, Symbol.toStringTag, { value: "Module" });
 	return target;
 };
-//#endregion
-//#region resources/js/components/admin/AdminSidebar.jsx
+// resources/js/components/admin/AdminSidebar.jsx
 function AdminSidebar({ isOpen, onClose }) {
 	const { url, props } = usePage();
 	const currentPath = url.split("?")[0];
@@ -331,8 +330,7 @@ function AdminSidebar({ isOpen, onClose }) {
 		]
 	})] });
 }
-//#endregion
-//#region resources/js/components/common/NotificationDropdown.jsx
+// resources/js/components/common/NotificationDropdown.jsx
 function NotificationDropdown() {
 	const { props } = usePage();
 	const serverNotifications = (props.notifications || {
@@ -525,8 +523,7 @@ function NotificationDropdown() {
 		})]
 	});
 }
-//#endregion
-//#region resources/js/components/admin/AdminNavbar.jsx
+// resources/js/components/admin/AdminNavbar.jsx
 function AdminNavbar({ onToggleSidebar }) {
 	const { url, props } = usePage();
 	const currentPath = url.split("?")[0];
@@ -654,8 +651,7 @@ function AdminNavbar({ onToggleSidebar }) {
 		})]
 	});
 }
-//#endregion
-//#region resources/js/components/common/ContentLoader.jsx
+// resources/js/components/common/ContentLoader.jsx
 function ContentLoader() {
 	const [loading, setLoading] = useState(false);
 	useEffect(() => {
@@ -704,8 +700,7 @@ function ContentLoader() {
 		})
 	});
 }
-//#endregion
-//#region resources/js/layouts/AdminLayout.jsx
+// resources/js/layouts/AdminLayout.jsx
 function AdminLayout({ children }) {
 	const [sidebarOpen, setSidebarOpen] = useState(false);
 	const { flash } = usePage().props;
@@ -737,8 +732,7 @@ function AdminLayout({ children }) {
 		})]
 	});
 }
-//#endregion
-//#region resources/js/Pages/admin/Dashboard.jsx
+// resources/js/Pages/admin/Dashboard.jsx
 var Dashboard_exports$1 = /* @__PURE__ */ __exportAll({ default: () => Dashboard$1 });
 function Dashboard$1({ stats = {}, recentProducts = [], recentEnquiries = [] }) {
 	const totalProducts = stats.totalProducts ?? 0;
@@ -1165,8 +1159,7 @@ function Dashboard$1({ stats = {}, recentProducts = [], recentEnquiries = [] }) 
 		]
 	}) });
 }
-//#endregion
-//#region resources/js/Pages/admin/category/CategoryForm.jsx
+// resources/js/Pages/admin/category/CategoryForm.jsx
 var CategoryForm_exports = /* @__PURE__ */ __exportAll({ default: () => CategoryForm });
 var ucfirst$1 = (str) => {
 	if (!str) return "";
@@ -1389,8 +1382,7 @@ function CategoryForm({ category = null, parentCategories = [] }) {
 		})]
 	}) });
 }
-//#endregion
-//#region resources/js/components/common/ConfirmModal.jsx
+// resources/js/components/common/ConfirmModal.jsx
 function ConfirmModal({ isOpen, onClose, onConfirm, title = "Confirm Action", message = "Are you sure you want to proceed? This action cannot be undone.", confirmText = "Confirm", cancelText = "Cancel", loadingText = null, isDanger = true, isLoading = false, icon = null, children = null }) {
 	useEffect(() => {
 		if (!isOpen) return;
@@ -1469,8 +1461,7 @@ function ConfirmModal({ isOpen, onClose, onConfirm, title = "Confirm Action", me
 		})]
 	});
 }
-//#endregion
-//#region resources/js/components/common/SearchBar.jsx
+// resources/js/components/common/SearchBar.jsx
 /**
 * Standard Reusable SearchBar component for all Ciplon MR & Admin pages.
 *
@@ -1515,8 +1506,7 @@ function SearchBar({ value = "", onChange, onClear, placeholder = "Search...", c
 		]
 	});
 }
-//#endregion
-//#region resources/js/Pages/admin/category/CategoryList.jsx
+// resources/js/Pages/admin/category/CategoryList.jsx
 var CategoryList_exports = /* @__PURE__ */ __exportAll({ default: () => CategoryList });
 function CategoryList({ categories: paginatedCategories, filters = {} }) {
 	const categories = Array.isArray(paginatedCategories) ? paginatedCategories : paginatedCategories?.data || [];
@@ -1915,8 +1905,7 @@ function CategoryList({ categories: paginatedCategories, filters = {} }) {
 		]
 	}) });
 }
-//#endregion
-//#region resources/js/Pages/admin/enquiry/EnquiryIndex.jsx
+// resources/js/Pages/admin/enquiry/EnquiryIndex.jsx
 var EnquiryIndex_exports = /* @__PURE__ */ __exportAll({ default: () => EnquiryIndex });
 function EnquiryIndex({ enquiries = {}, stats = {}, filters = {} }) {
 	const [searchTerm, setSearchTerm] = useState(filters.search || "");
@@ -2357,8 +2346,7 @@ function EnquiryIndex({ enquiries = {}, stats = {}, filters = {} }) {
 		isLoading: isDeleting
 	})] });
 }
-//#endregion
-//#region resources/js/Pages/admin/product/ProductDetails.jsx
+// resources/js/Pages/admin/product/ProductDetails.jsx
 var ProductDetails_exports = /* @__PURE__ */ __exportAll({ default: () => ProductDetails });
 var capitalizeFirst$1 = (text) => {
 	if (!text || typeof text !== "string") return text;
@@ -2699,8 +2687,7 @@ function ProductDetails({ product }) {
 		]
 	}) });
 }
-//#endregion
-//#region resources/js/utils/media.js
+// resources/js/utils/media.js
 /**
 * Resolve a product or media image object/string into a displayable URL.
 * Prefers the backend-resolved `url` (e.g. Cloudflare R2 public URL or static `/images/...` path),
@@ -2727,8 +2714,7 @@ function resolveProductImageUrl(product, fallback = null) {
 	if (!product) return fallback;
 	return product.imageUrl || product.image_url || product.image || resolveImageUrl(product.primary_image) || resolveImageUrl(product.primaryImage) || (Array.isArray(product.images) && product.images.length > 0 ? resolveImageUrl(product.images[0]) : null) || fallback;
 }
-//#endregion
-//#region resources/js/Pages/admin/product/ProductForm.jsx
+// resources/js/Pages/admin/product/ProductForm.jsx
 var ProductForm_exports = /* @__PURE__ */ __exportAll({ default: () => ProductForm });
 var FieldError$1 = ({ message }) => {
 	if (!message) return null;
@@ -3758,8 +3744,7 @@ function ProductForm({ product = null, categories: propCategories = [] }) {
 		})]
 	}) });
 }
-//#endregion
-//#region resources/js/Pages/admin/product/ProductList.jsx
+// resources/js/Pages/admin/product/ProductList.jsx
 var ProductList_exports = /* @__PURE__ */ __exportAll({ default: () => ProductList });
 function ProductList({ products: paginatedProducts, categories: initialCategories = [], filters = {} }) {
 	const products = Array.isArray(paginatedProducts) ? paginatedProducts : paginatedProducts?.data || [];
@@ -4310,8 +4295,7 @@ function ProductList({ products: paginatedProducts, categories: initialCategorie
 		]
 	}) });
 }
-//#endregion
-//#region resources/js/Pages/admin/roles/RoleForm.jsx
+// resources/js/Pages/admin/roles/RoleForm.jsx
 var RoleForm_exports = /* @__PURE__ */ __exportAll({ default: () => RoleForm });
 function RoleForm({ isEdit = false, role = null, groupedPermissions = {} }) {
 	const isSuperAdmin = role?.name === "super_admin";
@@ -4482,8 +4466,7 @@ function RoleForm({ isEdit = false, role = null, groupedPermissions = {} }) {
 		})]
 	}) });
 }
-//#endregion
-//#region resources/js/Pages/admin/roles/RoleList.jsx
+// resources/js/Pages/admin/roles/RoleList.jsx
 var RoleList_exports = /* @__PURE__ */ __exportAll({ default: () => RoleList });
 function RoleList({ roles = [] }) {
 	const [deletingRole, setDeletingRole] = useState(null);
@@ -4613,8 +4596,7 @@ function RoleList({ roles = [] }) {
 		isLoading: isDeleting
 	})] });
 }
-//#endregion
-//#region resources/js/Pages/admin/settings/Settings.jsx
+// resources/js/Pages/admin/settings/Settings.jsx
 var Settings_exports = /* @__PURE__ */ __exportAll({ default: () => Settings$1 });
 function Settings$1({ grouped = {}, settings: initialSettings = {} }) {
 	const { errors = {} } = usePage().props;
@@ -5400,8 +5382,7 @@ function Settings$1({ grouped = {}, settings: initialSettings = {} }) {
 		]
 	}) });
 }
-//#endregion
-//#region resources/js/Pages/admin/staff/StaffForm.jsx
+// resources/js/Pages/admin/staff/StaffForm.jsx
 var StaffForm_exports = /* @__PURE__ */ __exportAll({ default: () => StaffForm });
 var capitalizeWords$1 = (str) => {
 	if (!str || typeof str !== "string") return "";
@@ -5566,8 +5547,7 @@ function StaffForm({ isEdit = false, staff = null, roles = [] }) {
 		})
 	}) });
 }
-//#endregion
-//#region resources/js/Pages/admin/staff/StaffList.jsx
+// resources/js/Pages/admin/staff/StaffList.jsx
 var StaffList_exports = /* @__PURE__ */ __exportAll({ default: () => StaffList });
 var capitalizeWords = (str) => {
 	if (!str || typeof str !== "string") return "";
@@ -5812,8 +5792,7 @@ function StaffList({ staff, filters = {}, roles = [] }) {
 		isLoading: isDeleting
 	})] });
 }
-//#endregion
-//#region resources/js/components/maps/DoctorMovementMap.jsx
+// resources/js/components/maps/DoctorMovementMap.jsx
 /**
 * DoctorMovementMap Component
 * Integrates Mapbox GL JS SDK with fallback vector canvas/tiles
@@ -6225,8 +6204,7 @@ function DoctorMovementMap({ mapboxConfig = {}, doctorStops = {}, activeMR = nul
 		})]
 	});
 }
-//#endregion
-//#region resources/js/Pages/admin/tracking/TrackingDashboard.jsx
+// resources/js/Pages/admin/tracking/TrackingDashboard.jsx
 var TrackingDashboard_exports = /* @__PURE__ */ __exportAll({ default: () => TrackingDashboard });
 function TrackingDashboard({ mapbox = {}, kpi = {}, field_representatives = [], active_mr = null, doctor_stops = {}, leaderboard = [] }) {
 	const [selectedMRId, setSelectedMRId] = useState(active_mr?.id || field_representatives[0]?.id || null);
@@ -6713,8 +6691,7 @@ function TrackingDashboard({ mapbox = {}, kpi = {}, field_representatives = [], 
 		]
 	}) });
 }
-//#endregion
-//#region resources/js/components/common/Container.jsx
+// resources/js/components/common/Container.jsx
 function Container({ children, className = "", size = "default" }) {
 	const sizeClasses = {
 		narrow: "max-w-5xl",
@@ -6727,8 +6704,7 @@ function Container({ children, className = "", size = "default" }) {
 		children
 	});
 }
-//#endregion
-//#region resources/js/components/common/Button.jsx
+// resources/js/components/common/Button.jsx
 function Button({ children, variant = "primary", size = "md", href, onClick, type = "button", icon: Icon, iconPosition = "right", className = "", disabled = false, ...props }) {
 	const baseStyles = "inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer";
 	const variants = {
@@ -6773,8 +6749,7 @@ function Button({ children, variant = "primary", size = "md", href, onClick, typ
 		children: content
 	});
 }
-//#endregion
-//#region resources/js/components/Header.jsx
+// resources/js/components/Header.jsx
 function Header({ companyData, onOpenEnquiryModal }) {
 	const [isScrolled, setIsScrolled] = useState(false);
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -7060,8 +7035,7 @@ function Header({ companyData, onOpenEnquiryModal }) {
 		})]
 	});
 }
-//#endregion
-//#region resources/js/components/auth/ForgotPasswordModal.jsx
+// resources/js/components/auth/ForgotPasswordModal.jsx
 function FieldError({ error }) {
 	if (!error) return null;
 	return /* @__PURE__ */ jsxs("p", {
@@ -7519,8 +7493,7 @@ function ForgotPasswordModal({ isOpen, onClose, onSuccess }) {
 		})
 	});
 }
-//#endregion
-//#region resources/js/Pages/auth/LoginPage.jsx
+// resources/js/Pages/auth/LoginPage.jsx
 var LoginPage_exports = /* @__PURE__ */ __exportAll({ default: () => LoginPage });
 function LoginPage() {
 	const { props } = usePage();
@@ -7705,8 +7678,7 @@ function LoginPage() {
 		]
 	});
 }
-//#endregion
-//#region resources/js/layouts/MR/MRSidebar.jsx
+// resources/js/layouts/MR/MRSidebar.jsx
 function MRSidebar({ isOpen, onClose }) {
 	const { url, props } = usePage();
 	const currentPath = url.split("?")[0];
@@ -7960,8 +7932,7 @@ function MRSidebar({ isOpen, onClose }) {
 		]
 	})] });
 }
-//#endregion
-//#region resources/js/services/api.js
+// resources/js/services/api.js
 var api = axios.create({
 	baseURL: "/",
 	headers: {
@@ -7970,8 +7941,7 @@ var api = axios.create({
 	},
 	withCredentials: true
 });
-//#endregion
-//#region resources/js/layouts/MR/MRHeader.jsx
+// resources/js/layouts/MR/MRHeader.jsx
 function MRHeader({ onToggleSidebar, title = "MR Dashboard" }) {
 	const { props } = usePage();
 	const authUser = props.auth?.user || {};
@@ -8146,8 +8116,7 @@ function MRHeader({ onToggleSidebar, title = "MR Dashboard" }) {
 		})]
 	});
 }
-//#endregion
-//#region resources/js/layouts/MR/MRLayout.jsx
+// resources/js/layouts/MR/MRLayout.jsx
 function MRLayout({ children, title = "MR Dashboard" }) {
 	const [sidebarOpen, setSidebarOpen] = useState(false);
 	const { url, props } = usePage();
@@ -8230,8 +8199,7 @@ function MRLayout({ children, title = "MR Dashboard" }) {
 		]
 	});
 }
-//#endregion
-//#region resources/js/Pages/mr/Dashboard.jsx
+// resources/js/Pages/mr/Dashboard.jsx
 var Dashboard_exports = /* @__PURE__ */ __exportAll({ default: () => Dashboard });
 function Dashboard({ initialData = null }) {
 	const { props } = usePage();
@@ -8719,23 +8687,25 @@ function Dashboard({ initialData = null }) {
 		})
 	});
 }
-//#endregion
-//#region resources/js/components/common/ManufacturerTrustProof.jsx
+// resources/js/components/common/ManufacturerTrustProof.jsx
 var PROOF_ITEMS = [
 	{
 		brand: "Dr. Reddy's",
+		brandLogo: "/images/brand_dr_reddys.jpg",
 		product: "Zovanta-DSR",
 		image: "/images/trust_dr_reddys_akums.jpg?v=3",
 		plant: "Pure & Cure Healthcare Pvt. Ltd. (Akums Group), Haridwar"
 	},
 	{
 		brand: "Macleods",
+		brandLogo: "/images/brand_macleods.jpg",
 		product: "Macleods Pharmaceuticals",
 		image: "/images/trust_macleods_akums.jpg?v=3",
 		plant: "Pure & Cure Healthcare Pvt. Ltd. (Akums Group), Haridwar"
 	},
 	{
 		brand: "INTAS",
+		brandLogo: "/images/brand_intas.jpg",
 		product: "Gabapin NT 300",
 		image: "/images/trust_intas_akums.jpg?v=3",
 		plant: "Pure & Cure Healthcare Pvt. Ltd. (Akums Group), Haridwar"
@@ -8749,22 +8719,22 @@ function ManufacturerTrustProof({ compact = false }) {
 			/* @__PURE__ */ jsxs("div", {
 				className: "flex flex-wrap items-center justify-between gap-3 mb-4",
 				children: [/* @__PURE__ */ jsx("h3", {
-					className: "text-sm sm:text-base font-bold tracking-tight text-[#0c2340]",
+					className: "text-sm sm:text-lg font-bold tracking-tight text-[#0c2340]",
 					children: "Same Manufacturer as India's Top Brands"
 				}), /* @__PURE__ */ jsxs("div", {
-					className: "inline-flex items-center gap-2",
+					className: "inline-flex items-center gap-2.5",
 					children: [/* @__PURE__ */ jsx("img", {
 						src: "/images/akums_logo.png",
 						alt: "Akums",
-						className: "h-5 w-auto object-contain"
+						className: "h-8 sm:h-9 w-auto object-contain"
 					}), /* @__PURE__ */ jsx("span", {
-						className: "text-[11px] font-bold text-[#c59324]",
+						className: "text-xs font-bold text-[#c59324]",
 						children: "Akums • Pure & Cure"
 					})]
 				})]
 			}),
 			/* @__PURE__ */ jsx("div", {
-				className: "flex md:grid md:grid-cols-3 gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-1 md:pb-0",
+				className: "flex md:grid md:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-1 md:pb-0",
 				children: PROOF_ITEMS.map((item, idx) => /* @__PURE__ */ jsxs("button", {
 					type: "button",
 					onClick: () => setLightboxItem(item),
@@ -8780,16 +8750,16 @@ function ManufacturerTrustProof({ compact = false }) {
 							className: "absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/95 text-[#0c2340] border border-slate-200 text-[10px] font-semibold shadow-xs",
 							children: [/* @__PURE__ */ jsx(ZoomIn, { className: "w-3 h-3 text-[#c59324]" }), /* @__PURE__ */ jsx("span", { children: "Zoom" })]
 						})]
-					}), /* @__PURE__ */ jsxs("span", {
-						className: "mt-2 text-xs font-bold text-[#0c2340] group-hover:text-[#c59324] transition-colors truncate",
-						children: [
-							item.brand,
-							" ",
-							/* @__PURE__ */ jsxs("span", {
-								className: "text-slate-500 font-normal",
-								children: ["• ", item.product]
-							})
-						]
+					}), /* @__PURE__ */ jsxs("div", {
+						className: "mt-2.5 flex items-center justify-between gap-2",
+						children: [/* @__PURE__ */ jsx("img", {
+							src: item.brandLogo,
+							alt: item.brand,
+							className: "h-6 sm:h-7 w-auto object-contain rounded"
+						}), /* @__PURE__ */ jsx("span", {
+							className: "text-xs font-semibold text-slate-600 group-hover:text-[#c59324] transition-colors truncate",
+							children: item.product
+						})]
 					})]
 				}, idx))
 			}),
@@ -8835,10 +8805,158 @@ function ManufacturerTrustProof({ compact = false }) {
 		]
 	});
 }
-//#endregion
-//#region resources/js/Pages/mr/Detailing.jsx
+// resources/js/components/mr/ThreeSlideBackground.jsx
+/**
+* Flowing 3D Three.js wave ribbons & particles moving smoothly from one side to the other.
+* Dynamically imports `three` inside useEffect so SSR stays completely safe.
+*/
+function ThreeSlideBackground({ slideIndex = 0 }) {
+	const containerRef = useRef(null);
+	const waveSpeedBoostRef = useRef(0);
+	useEffect(() => {
+		waveSpeedBoostRef.current = .8;
+	}, [slideIndex]);
+	useEffect(() => {
+		const container = containerRef.current;
+		if (!container || typeof window === "undefined") return;
+		let animationFrameId = null;
+		let renderer = null;
+		let handleResize = null;
+		let isDisposed = false;
+		import("three").then((THREE) => {
+			if (isDisposed || !container) return;
+			const width = container.clientWidth || window.innerWidth;
+			const height = container.clientHeight || window.innerHeight;
+			const scene = new THREE.Scene();
+			const camera = new THREE.PerspectiveCamera(45, width / height, .1, 1e3);
+			camera.position.set(0, 1.5, 22);
+			renderer = new THREE.WebGLRenderer({
+				antialias: true,
+				alpha: true
+			});
+			renderer.setSize(width, height);
+			renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+			renderer.setClearColor(0, 0);
+			container.innerHTML = "";
+			container.appendChild(renderer.domElement);
+			const waveCount = 10;
+			const pointsPerWave = 110;
+			const spanX = 44;
+			const waves = [];
+			for (let w = 0; w < waveCount; w += 1) {
+				const geometry = new THREE.BufferGeometry();
+				const positions = /* @__PURE__ */ new Float32Array(330);
+				geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+				const isGrey = w % 2 === 0;
+				const material = new THREE.LineBasicMaterial({
+					color: isGrey ? 9741240 : 12948260,
+					transparent: true,
+					opacity: isGrey ? .22 - w * .01 : .14 - w * .008
+				});
+				const line = new THREE.Line(geometry, material);
+				scene.add(line);
+				waves.push({
+					line,
+					geometry,
+					yOffset: (w - waveCount / 2) * 1.15,
+					zOffset: -w * .65,
+					amplitude: 1.3 + w % 3 * .45,
+					frequency: .22 + w % 4 * .035,
+					speed: .35 + w * .04,
+					phase: w * .6
+				});
+			}
+			const particleCount = 150;
+			const particlePositions = /* @__PURE__ */ new Float32Array(450);
+			const particleMeta = [];
+			for (let i = 0; i < particleCount; i += 1) {
+				const x = (Math.random() - .5) * spanX;
+				const lane = (Math.random() - .5) * 10;
+				const z = (Math.random() - .5) * 6;
+				particlePositions[i * 3] = x;
+				particlePositions[i * 3 + 1] = lane;
+				particlePositions[i * 3 + 2] = z;
+				particleMeta.push({
+					x,
+					baseY: lane,
+					z,
+					speed: .55 + Math.random() * .65,
+					amp: .85 + Math.random() * .9,
+					phase: Math.random() * Math.PI * 2
+				});
+			}
+			const particleGeo = new THREE.BufferGeometry();
+			particleGeo.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
+			const particleMat = new THREE.PointsMaterial({
+				color: 9741240,
+				size: .22,
+				transparent: true,
+				opacity: .45
+			});
+			const particles = new THREE.Points(particleGeo, particleMat);
+			scene.add(particles);
+			handleResize = () => {
+				if (!container || !renderer) return;
+				const w = container.clientWidth || window.innerWidth;
+				const h = container.clientHeight || window.innerHeight;
+				camera.aspect = w / h;
+				camera.updateProjectionMatrix();
+				renderer.setSize(w, h);
+			};
+			window.addEventListener("resize", handleResize);
+			const clock = new THREE.Clock();
+			let flowTime = 0;
+			const animate = () => {
+				if (isDisposed) return;
+				animationFrameId = requestAnimationFrame(animate);
+				const dt = Math.min(clock.getDelta(), .05);
+				waveSpeedBoostRef.current *= .94;
+				flowTime += dt * (.65 + waveSpeedBoostRef.current * .4);
+				waves.forEach((wave) => {
+					const posAttr = wave.geometry.getAttribute("position");
+					const arr = posAttr.array;
+					for (let i = 0; i < pointsPerWave; i += 1) {
+						const x = -22 + i / 109 * spanX;
+						const y = wave.yOffset + Math.sin(x * wave.frequency - flowTime * wave.speed + wave.phase) * wave.amplitude + Math.cos(x * .12 - flowTime * .3 + wave.phase) * .5;
+						const z = wave.zOffset + Math.cos(x * .18 - flowTime * .35 + wave.phase) * .9;
+						arr[i * 3] = x;
+						arr[i * 3 + 1] = y;
+						arr[i * 3 + 2] = z;
+					}
+					posAttr.needsUpdate = true;
+				});
+				const pAttr = particleGeo.getAttribute("position");
+				const pArr = pAttr.array;
+				for (let i = 0; i < particleCount; i += 1) {
+					const m = particleMeta[i];
+					m.x += dt * m.speed * (1 + waveSpeedBoostRef.current * .3);
+					if (m.x > spanX / 2) m.x = -22;
+					pArr[i * 3] = m.x;
+					pArr[i * 3 + 1] = m.baseY + Math.sin(m.x * .24 - flowTime * .55 + m.phase) * m.amp;
+					pArr[i * 3 + 2] = m.z;
+				}
+				pAttr.needsUpdate = true;
+				renderer.render(scene, camera);
+			};
+			animate();
+		}).catch(() => {});
+		return () => {
+			isDisposed = true;
+			if (animationFrameId) cancelAnimationFrame(animationFrameId);
+			if (handleResize) window.removeEventListener("resize", handleResize);
+			if (renderer) renderer.dispose();
+			if (container) container.innerHTML = "";
+		};
+	}, []);
+	return /* @__PURE__ */ jsx("div", {
+		ref: containerRef,
+		className: "absolute inset-0 pointer-events-none z-0 overflow-hidden",
+		"aria-hidden": "true"
+	});
+}
+// resources/js/Pages/mr/Detailing.jsx
 var Detailing_exports = /* @__PURE__ */ __exportAll({ default: () => Detailing });
-function Detailing({ products = [], doctors = [], company = {} }) {
+function Detailing({ products = [], doctors = [], company = {}, greeting = null }) {
 	const [selectedDoctorId, setSelectedDoctorId] = useState("");
 	const [orderedProducts, setOrderedProducts] = useState([]);
 	const [selectedProductIds, setSelectedProductIds] = useState(/* @__PURE__ */ new Set());
@@ -8848,6 +8966,13 @@ function Detailing({ products = [], doctors = [], company = {} }) {
 	const [isPlaying, setIsPlaying] = useState(false);
 	const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
 	const [isFullscreen, setIsFullscreen] = useState(false);
+	const [timeGreeting, setTimeGreeting] = useState("Good Day");
+	useEffect(() => {
+		const hour = (/* @__PURE__ */ new Date()).getHours();
+		if (hour < 12) setTimeGreeting("Good Morning");
+		else if (hour < 17) setTimeGreeting("Good Afternoon");
+		else setTimeGreeting("Good Evening");
+	}, [isPlaying]);
 	const touchStartX = useRef(0);
 	const touchStartY = useRef(0);
 	const touchDeltaX = useRef(0);
@@ -8860,6 +8985,12 @@ function Detailing({ products = [], doctors = [], company = {} }) {
 	const selectedDoctor = doctors.find((d) => String(d.id) === String(selectedDoctorId));
 	const includedProducts = orderedProducts.filter((p) => selectedProductIds.has(p.id));
 	const slides = [
+		{
+			type: "greeting",
+			id: "slide-greeting",
+			message: Boolean(greeting?.enabled && greeting?.message?.trim()) ? greeting.message.trim() : null,
+			logo_url: greeting?.logo_url || null
+		},
 		{
 			type: "brand_intro",
 			id: "slide-brand"
@@ -9227,8 +9358,9 @@ function Detailing({ products = [], doctors = [], company = {} }) {
 			onTouchMove: handleTouchMove,
 			onTouchEnd: handleTouchEnd,
 			children: [
+				/* @__PURE__ */ jsx(ThreeSlideBackground, { slideIndex: currentSlideIndex }),
 				/* @__PURE__ */ jsxs("div", {
-					className: "h-13 px-4 sm:px-6 border-b border-slate-200 flex items-center justify-between shrink-0 bg-white",
+					className: "relative z-10 h-13 px-4 sm:px-6 border-b border-slate-200 flex items-center justify-between shrink-0 bg-white/85 backdrop-blur-xs",
 					children: [/* @__PURE__ */ jsxs("div", {
 						className: "flex items-center gap-3",
 						children: [/* @__PURE__ */ jsxs("span", {
@@ -9266,280 +9398,174 @@ function Detailing({ products = [], doctors = [], company = {} }) {
 					})
 				}),
 				/* @__PURE__ */ jsx("div", {
-					className: "flex-1 overflow-y-auto p-4 sm:p-8 lg:p-12 flex items-center justify-center",
+					className: "relative z-10 flex-1 overflow-y-auto p-4 sm:p-8 lg:p-12 flex items-center justify-center",
 					children: /* @__PURE__ */ jsxs("div", {
 						className: "w-full max-w-6xl",
 						children: [
+							slides[currentSlideIndex].type === "greeting" && /* @__PURE__ */ jsxs("div", {
+								className: "py-12 sm:py-20 text-center space-y-6 max-w-3xl mx-auto",
+								children: [
+									/* @__PURE__ */ jsx("div", {
+										className: "w-16 h-16 rounded-2xl bg-amber-50 border border-amber-200/70 text-[#c59324] flex items-center justify-center mx-auto",
+										children: /* @__PURE__ */ jsx(Stethoscope, { className: "w-8 h-8 stroke-[1.8]" })
+									}),
+									/* @__PURE__ */ jsxs("div", {
+										className: "space-y-3",
+										children: [
+											/* @__PURE__ */ jsx("span", {
+												className: "inline-block text-xs sm:text-sm font-bold uppercase tracking-widest text-[#c59324]",
+												children: timeGreeting
+											}),
+											/* @__PURE__ */ jsxs("h1", {
+												className: "text-4xl sm:text-6xl font-extrabold text-[#0c2340] tracking-tight leading-tight",
+												children: [
+													"Hello ",
+													selectedDoctor ? `Dr. ${selectedDoctor.name}` : "Doctor",
+													"!"
+												]
+											}),
+											selectedDoctor?.specialization && /* @__PURE__ */ jsxs("p", {
+												className: "text-sm sm:text-base font-medium text-slate-500",
+												children: [selectedDoctor.specialization, selectedDoctor.clinic_hospital_name ? ` • ${selectedDoctor.clinic_hospital_name}` : ""]
+											})
+										]
+									}),
+									/* @__PURE__ */ jsx("p", {
+										className: "text-sm sm:text-base text-slate-500 max-w-md mx-auto leading-relaxed",
+										children: slides[currentSlideIndex].message || "Thank you for your valuable time. Let's explore Ciplon Pharma's WHO-GMP validated formulations."
+									})
+								]
+							}),
 							slides[currentSlideIndex].type === "brand_intro" && /* @__PURE__ */ jsxs("div", {
-								className: "py-6 sm:py-12 text-center space-y-8 max-w-4xl mx-auto",
+								className: "py-6 sm:py-10 text-center space-y-6 max-w-4xl mx-auto",
 								children: [
 									/* @__PURE__ */ jsx("div", {
 										className: "flex items-center justify-center",
 										children: /* @__PURE__ */ jsx("img", {
 											src: logoUrl,
 											alt: company?.name || "Ciplon Pharma",
-											className: "h-36 sm:h-52 w-auto object-contain",
+											className: "h-44 sm:h-64 lg:h-72 w-auto object-contain",
 											onError: (e) => {
 												e.currentTarget.src = "/images/ciplon_logo.png";
 											}
 										})
 									}),
-									/* @__PURE__ */ jsxs("div", {
-										className: "space-y-2",
-										children: [/* @__PURE__ */ jsx("h1", {
-											className: "text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight",
-											children: company?.name || "Ciplon Pharma Private Limited"
-										}), /* @__PURE__ */ jsx("p", {
-											className: "text-base sm:text-lg font-medium text-slate-500 tracking-wide",
-											children: "Science Into Smiles"
-										})]
+									/* @__PURE__ */ jsx("p", {
+										className: "text-base sm:text-xl font-medium text-slate-600 tracking-wide",
+										children: "Science Into Smiles"
 									}),
 									/* @__PURE__ */ jsxs("div", {
-										className: "flex flex-wrap items-center justify-center gap-3 pt-2",
+										className: "pt-4 border-t border-slate-100 max-w-2xl mx-auto space-y-3",
+										children: [/* @__PURE__ */ jsxs("div", {
+											className: "flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs font-semibold",
+											children: [
+												/* @__PURE__ */ jsxs("span", {
+													className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70",
+													children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-3.5 h-3.5 text-emerald-600" }), /* @__PURE__ */ jsx("span", { children: "ISO 9001:2015 Certified" })]
+												}),
+												/* @__PURE__ */ jsxs("span", {
+													className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-[#0c2340] border border-amber-200/70",
+													children: [/* @__PURE__ */ jsx(ShieldCheck, { className: "w-3.5 h-3.5 text-[#c59324]" }), /* @__PURE__ */ jsx("span", { children: "WHO-GMP Partnered" })]
+												}),
+												/* @__PURE__ */ jsxs("span", {
+													className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 text-slate-700 border border-slate-200/80",
+													children: [/* @__PURE__ */ jsx(Award, { className: "w-3.5 h-3.5 text-[#c59324]" }), /* @__PURE__ */ jsxs("span", { children: ["FSSAI: ", company?.fssai_lic_no || "10426340000172"] })]
+												})
+											]
+										}), /* @__PURE__ */ jsxs("div", {
+											className: "flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[11px] sm:text-xs text-slate-600",
+											children: [
+												/* @__PURE__ */ jsxs("span", { children: [
+													/* @__PURE__ */ jsx("strong", {
+														className: "text-[#0c2340]",
+														children: "DL No:"
+													}),
+													" ",
+													/* @__PURE__ */ jsx("span", {
+														className: "font-mono",
+														children: company?.drug_license_no || "WLF20B2026BR003829, WLF21B2026BR003792"
+													})
+												] }),
+												/* @__PURE__ */ jsx("span", {
+													className: "hidden sm:inline text-slate-300",
+													children: "•"
+												}),
+												/* @__PURE__ */ jsxs("span", { children: [
+													/* @__PURE__ */ jsx("strong", {
+														className: "text-[#0c2340]",
+														children: "GST No:"
+													}),
+													" ",
+													/* @__PURE__ */ jsx("span", {
+														className: "font-mono font-semibold text-[#c59324]",
+														children: company?.gst_tax_id || "10AANCC6406L1ZH"
+													})
+												] })
+											]
+										})]
+									})
+								]
+							}),
+							slides[currentSlideIndex].type === "manufacturing_competitors" && /* @__PURE__ */ jsxs("div", {
+								className: "py-6 sm:py-12 max-w-2xl mx-auto text-center space-y-7",
+								children: [
+									/* @__PURE__ */ jsx("div", {
+										className: "flex items-center justify-center",
+										children: /* @__PURE__ */ jsx("img", {
+											src: "/images/walpar_logo.png",
+											alt: "Walpar Wellness Pvt. Ltd.",
+											className: "h-40 sm:h-52 lg:h-56 w-auto object-contain"
+										})
+									}),
+									/* @__PURE__ */ jsx("p", {
+										className: "text-xs sm:text-sm text-slate-500 max-w-lg mx-auto leading-relaxed",
+										children: "Plot No. 2/A & 06, Opp. Sabarmati Gas Station, Khatraj, Kalol, Gandhinagar, Gujarat – 382721"
+									}),
+									/* @__PURE__ */ jsxs("div", {
+										className: "flex flex-wrap items-center justify-center gap-2.5 pt-2",
 										children: [
-											/* @__PURE__ */ jsxs("div", {
-												className: "px-5 py-2.5 rounded-full bg-slate-50 border border-slate-200/80 text-center",
-												children: [/* @__PURE__ */ jsx("span", {
-													className: "text-xs sm:text-sm font-semibold text-slate-800",
-													children: "ISO 9001:2015"
-												}), /* @__PURE__ */ jsx("span", {
-													className: "text-[11px] text-slate-500 ml-1.5 font-normal",
-													children: "Certified QMS"
-												})]
+											/* @__PURE__ */ jsxs("span", {
+												className: "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-xs font-bold",
+												children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-3.5 h-3.5 text-emerald-600" }), /* @__PURE__ */ jsx("span", { children: "WHO-GMP & ISO 9001:2015" })]
 											}),
-											/* @__PURE__ */ jsxs("div", {
-												className: "px-5 py-2.5 rounded-full bg-slate-50 border border-slate-200/80 text-center",
-												children: [/* @__PURE__ */ jsx("span", {
-													className: "text-xs sm:text-sm font-semibold text-slate-800",
-													children: "WHO-GMP"
-												}), /* @__PURE__ */ jsx("span", {
-													className: "text-[11px] text-slate-500 ml-1.5 font-normal",
-													children: "Cleanrooms"
-												})]
+											/* @__PURE__ */ jsx("span", {
+												className: "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-50 text-slate-700 border border-slate-200/80 text-xs font-semibold",
+												children: /* @__PURE__ */ jsx("span", { children: "Class 10,000 Cleanrooms" })
 											}),
-											/* @__PURE__ */ jsxs("div", {
-												className: "px-5 py-2.5 rounded-full bg-slate-50 border border-slate-200/80 text-center",
-												children: [/* @__PURE__ */ jsx("span", {
-													className: "text-xs sm:text-sm font-semibold text-slate-800",
-													children: "FSSAI"
-												}), /* @__PURE__ */ jsx("span", {
-													className: "text-[11px] text-slate-500 ml-1.5 font-normal",
-													children: "Compliant"
-												})]
+											/* @__PURE__ */ jsxs("span", {
+												className: "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-50 text-[#0c2340] border border-amber-200/70 text-xs font-semibold",
+												children: [/* @__PURE__ */ jsx(ShieldCheck, { className: "w-3.5 h-3.5 text-[#c59324]" }), /* @__PURE__ */ jsx("span", { children: "HEPA Integrated" })]
 											})
 										]
 									})
 								]
 							}),
-							slides[currentSlideIndex].type === "manufacturing_competitors" && /* @__PURE__ */ jsx("div", {
-								className: "py-2 sm:py-6 max-w-6xl mx-auto",
-								children: /* @__PURE__ */ jsxs("div", {
-									className: "grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch",
-									children: [/* @__PURE__ */ jsxs("div", {
-										className: "lg:col-span-5 bg-slate-50/70 rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6",
-										children: [/* @__PURE__ */ jsxs("div", {
-											className: "space-y-5",
-											children: [
-												/* @__PURE__ */ jsxs("div", {
-													className: "flex items-center justify-between",
-													children: [/* @__PURE__ */ jsx("span", {
-														className: "text-[11px] font-bold uppercase tracking-wider text-slate-400",
-														children: "Manufacturer"
-													}), /* @__PURE__ */ jsx("span", {
-														className: "px-3 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800",
-														children: "WHO-GMP & ISO 9001:2015"
-													})]
-												}),
-												/* @__PURE__ */ jsx("div", {
-													className: "w-full h-36 sm:h-44 rounded-xl bg-white p-6 flex items-center justify-center",
-													children: /* @__PURE__ */ jsx("img", {
-														src: "/images/walpar_logo.png",
-														alt: "Walpar Nutritions Limited Logo",
-														className: "max-h-32 sm:max-h-36 max-w-full object-contain"
-													})
-												}),
-												/* @__PURE__ */ jsxs("div", {
-													className: "space-y-1 pt-1",
-													children: [/* @__PURE__ */ jsx("h3", {
-														className: "text-xl sm:text-2xl font-bold text-slate-900 leading-snug",
-														children: "WALPAR WELLNESS PVT. LTD."
-													}), /* @__PURE__ */ jsx("p", {
-														className: "text-xs text-slate-500 leading-relaxed",
-														children: "Plot No. 2/A & 06, Opp. Sabarmati Gas Station, Khatraj, Kalol, Gandhinagar, Gujarat – 382721"
-													})]
-												})
-											]
-										}), /* @__PURE__ */ jsxs("div", {
-											className: "pt-4 border-t border-slate-200/60 grid grid-cols-2 gap-3 text-left",
-											children: [/* @__PURE__ */ jsxs("div", {
-												className: "p-3 rounded-xl bg-white",
-												children: [/* @__PURE__ */ jsx("span", {
-													className: "text-[10px] uppercase font-semibold text-slate-400 block",
-													children: "Cleanrooms"
-												}), /* @__PURE__ */ jsx("span", {
-													className: "text-xs font-bold text-slate-800",
-													children: "Class 10,000"
-												})]
-											}), /* @__PURE__ */ jsxs("div", {
-												className: "p-3 rounded-xl bg-white",
-												children: [/* @__PURE__ */ jsx("span", {
-													className: "text-[10px] uppercase font-semibold text-slate-400 block",
-													children: "Air Filtration"
-												}), /* @__PURE__ */ jsx("span", {
-													className: "text-xs font-bold text-emerald-700",
-													children: "HEPA Integrated"
-												})]
-											})]
-										})]
+							slides[currentSlideIndex].type === "manufacturing_akums" && /* @__PURE__ */ jsxs("div", {
+								className: "py-2 sm:py-4 w-full space-y-5",
+								children: [/* @__PURE__ */ jsxs("div", {
+									className: "flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-7 text-center sm:text-left pb-4 border-b border-slate-100",
+									children: [/* @__PURE__ */ jsx("img", {
+										src: "/images/akums_logo.png",
+										alt: "Akums Drugs & Pharmaceuticals Ltd.",
+										className: "h-28 sm:h-36 w-auto object-contain shrink-0"
 									}), /* @__PURE__ */ jsxs("div", {
-										className: "lg:col-span-7 bg-slate-50/70 rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-5",
-										children: [
-											/* @__PURE__ */ jsxs("div", {
-												className: "space-y-1.5",
-												children: [/* @__PURE__ */ jsxs("div", {
-													className: "flex items-center gap-2",
-													children: [/* @__PURE__ */ jsx(ShieldCheck, { className: "w-5 h-5 text-slate-700" }), /* @__PURE__ */ jsx("h3", {
-														className: "text-lg sm:text-xl font-bold text-slate-900",
-														children: "Leading Brands Made At The Same Facility"
-													})]
-												}), /* @__PURE__ */ jsx("p", {
-													className: "text-xs text-slate-500 leading-relaxed",
-													children: "The same production lines, validated formulation protocols, and high-potency quality assurance trusted by India's top pharma giants:"
-												})]
-											}),
-											/* @__PURE__ */ jsx("div", {
-												className: "grid grid-cols-2 sm:grid-cols-3 gap-2.5",
-												children: [
-													{
-														name: "Sun Pharma",
-														sub: "Specialty Formulations"
-													},
-													{
-														name: "Cipla",
-														sub: "Respiratory & Critical"
-													},
-													{
-														name: "Alkem Labs",
-														sub: "Anti-Infectives"
-													},
-													{
-														name: "Torrent Pharma",
-														sub: "Cardiovascular"
-													},
-													{
-														name: "Mankind",
-														sub: "Primary Care"
-													},
-													{
-														name: "Abbott",
-														sub: "Nutritional & GI"
-													},
-													{
-														name: "Intas Pharma",
-														sub: "Biologics & Specialty"
-													},
-													{
-														name: "Lupin",
-														sub: "Complex Formulations"
-													},
-													{
-														name: "Dr. Reddy's",
-														sub: "Therapeutic Lines"
-													}
-												].map((b) => /* @__PURE__ */ jsxs("div", {
-													className: "p-3.5 rounded-xl bg-white flex flex-col justify-between",
-													children: [/* @__PURE__ */ jsx("span", {
-														className: "text-sm font-bold text-slate-900 block",
-														children: b.name
-													}), /* @__PURE__ */ jsx("span", {
-														className: "text-[10px] text-slate-500 font-medium block mt-0.5",
-														children: b.sub
-													})]
-												}, b.name))
-											}),
-											/* @__PURE__ */ jsxs("div", {
-												className: "p-3.5 rounded-xl bg-white text-xs text-slate-600 flex items-center gap-2.5",
-												children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-4 h-4 text-emerald-600 shrink-0" }), /* @__PURE__ */ jsx("span", { children: "Ensures identical active molecule assay, micronization stability, and bioequivalence profile." })]
-											})
-										]
-									})]
-								})
-							}),
-							slides[currentSlideIndex].type === "manufacturing_akums" && /* @__PURE__ */ jsx("div", {
-								className: "py-2 sm:py-6 max-w-6xl mx-auto",
-								children: /* @__PURE__ */ jsxs("div", {
-									className: "grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch",
-									children: [/* @__PURE__ */ jsxs("div", {
-										className: "lg:col-span-5 bg-slate-50/70 rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6",
-										children: [/* @__PURE__ */ jsxs("div", {
-											className: "space-y-5",
+										className: "space-y-1",
+										children: [/* @__PURE__ */ jsx("h2", {
+											className: "text-2xl sm:text-4xl font-extrabold text-[#0c2340] tracking-tight",
+											children: "Pure & Cure Healthcare Pvt. Ltd."
+										}), /* @__PURE__ */ jsxs("p", {
+											className: "text-xs sm:text-sm text-slate-500",
 											children: [
-												/* @__PURE__ */ jsxs("div", {
-													className: "flex items-center justify-between",
-													children: [/* @__PURE__ */ jsx("span", {
-														className: "text-[11px] font-bold uppercase tracking-wider text-slate-400",
-														children: "Manufacturer & Parent Group"
-													}), /* @__PURE__ */ jsx("span", {
-														className: "px-3 py-1 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800",
-														children: "India's #1 CDMO"
-													})]
+												"A subsidiary of ",
+												/* @__PURE__ */ jsx("strong", {
+													className: "text-[#c59324]",
+													children: "Akums Drugs & Pharmaceuticals Ltd."
 												}),
-												/* @__PURE__ */ jsx("div", {
-													className: "w-full h-36 sm:h-44 rounded-xl bg-white p-6 flex items-center justify-center",
-													children: /* @__PURE__ */ jsx("img", {
-														src: "/images/akums_logo.png",
-														alt: "Akums Drugs & Pharmaceuticals Ltd. Logo",
-														className: "max-h-32 sm:max-h-36 max-w-full object-contain"
-													})
-												}),
-												/* @__PURE__ */ jsxs("div", {
-													className: "space-y-1 pt-1",
-													children: [
-														/* @__PURE__ */ jsx("h3", {
-															className: "text-xl sm:text-2xl font-bold text-slate-900 leading-snug",
-															children: "Pure & Cure Healthcare Pvt. Ltd."
-														}),
-														/* @__PURE__ */ jsx("span", {
-															className: "text-xs font-semibold text-amber-800 block",
-															children: "(A subsidiary of Akums Drugs & Pharmaceuticals Ltd.)"
-														}),
-														/* @__PURE__ */ jsx("p", {
-															className: "text-xs text-slate-500 leading-relaxed",
-															children: "Vill. Manakpur, P.O. Lodhimajra, Baddi-173 205, Distt.-Solan, (H.P.)"
-														})
-													]
-												})
+												" • Haridwar & Baddi Units"
 											]
-										}), /* @__PURE__ */ jsxs("div", {
-											className: "pt-4 border-t border-slate-200/60 grid grid-cols-2 gap-3 text-left",
-											children: [/* @__PURE__ */ jsxs("div", {
-												className: "p-3 rounded-xl bg-white",
-												children: [/* @__PURE__ */ jsx("span", {
-													className: "text-[10px] uppercase font-semibold text-slate-400 block",
-													children: "Facility Hub"
-												}), /* @__PURE__ */ jsx("span", {
-													className: "text-xs font-bold text-slate-800",
-													children: "Baddi (H.P.)"
-												})]
-											}), /* @__PURE__ */ jsxs("div", {
-												className: "p-3 rounded-xl bg-white",
-												children: [/* @__PURE__ */ jsx("span", {
-													className: "text-[10px] uppercase font-semibold text-slate-400 block",
-													children: "Market Share"
-												}), /* @__PURE__ */ jsx("span", {
-													className: "text-xs font-bold text-amber-700",
-													children: "12%+ India Supply"
-												})]
-											})]
-										})]
-									}), /* @__PURE__ */ jsxs("div", {
-										className: "lg:col-span-7 bg-slate-50/70 rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4",
-										children: [/* @__PURE__ */ jsx(ManufacturerTrustProof, {}), /* @__PURE__ */ jsxs("div", {
-											className: "p-3.5 rounded-xl bg-white text-xs text-slate-600 flex items-center gap-2.5",
-											children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-4 h-4 text-emerald-600 shrink-0" }), /* @__PURE__ */ jsx("span", { children: "Ensures gold-standard clinical safety, rigorous chemical assays, and highest doctor trust for Ciplon medicines." })]
 										})]
 									})]
-								})
+								}), /* @__PURE__ */ jsx(ManufacturerTrustProof, { compact: true })]
 							}),
 							slides[currentSlideIndex].type === "product" && (() => {
 								const prod = slides[currentSlideIndex].data;
@@ -9581,79 +9607,51 @@ function Detailing({ products = [], doctors = [], company = {} }) {
 											className: "lg:col-span-6 space-y-5",
 											children: [
 												/* @__PURE__ */ jsxs("div", {
-													className: "space-y-1",
+													className: "space-y-1.5",
 													children: [/* @__PURE__ */ jsx("span", {
-														className: "text-xs font-bold text-slate-400 uppercase tracking-widest block",
+														className: "text-xs font-bold text-[#c59324] uppercase tracking-widest block",
 														children: prod.category?.name || "Therapeutic Formulation"
 													}), /* @__PURE__ */ jsx("h1", {
-														className: "text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight",
+														className: "text-3xl sm:text-5xl font-extrabold text-[#0c2340] tracking-tight leading-tight",
 														children: prod.brand_name
 													})]
 												}),
-												/* @__PURE__ */ jsxs("div", {
-													className: "p-4 sm:p-5 rounded-2xl bg-slate-50 space-y-1",
-													children: [/* @__PURE__ */ jsxs("div", {
-														className: "flex items-center justify-between",
-														children: [/* @__PURE__ */ jsx("span", {
-															className: "text-[10px] font-bold uppercase tracking-widest text-slate-400",
-															children: "Active Generic Molecule / Salt Composition"
-														}), /* @__PURE__ */ jsx("span", {
-															className: "px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800",
-															children: "Verified Potency"
-														})]
-													}), /* @__PURE__ */ jsx("p", {
-														className: "text-base sm:text-xl font-bold text-slate-900 leading-snug",
+												/* @__PURE__ */ jsx("div", {
+													className: "py-3.5 border-y border-slate-100",
+													children: prod.compositions && prod.compositions.length > 0 ? /* @__PURE__ */ jsx("p", {
+														className: "text-sm sm:text-lg font-bold text-[#0c2340] leading-relaxed",
+														children: prod.compositions.map((comp, idx) => /* @__PURE__ */ jsxs("span", { children: [
+															/* @__PURE__ */ jsx("span", { children: comp.ingredient_name }),
+															" ",
+															/* @__PURE__ */ jsxs("span", {
+																className: "text-[#c59324] font-extrabold",
+																children: [comp.strength, comp.unit || "mg"]
+															}),
+															idx < prod.compositions.length - 1 && /* @__PURE__ */ jsx("span", {
+																className: "text-slate-400 font-bold mx-2",
+																children: "+"
+															})
+														] }, comp.id || idx))
+													}) : /* @__PURE__ */ jsx("p", {
+														className: "text-sm sm:text-lg font-bold text-[#0c2340] leading-relaxed",
 														children: prod.generic_name
-													})]
+													})
 												}),
 												/* @__PURE__ */ jsxs("div", {
-													className: "grid grid-cols-1 sm:grid-cols-2 gap-3.5",
-													children: [/* @__PURE__ */ jsxs("div", {
-														className: "p-4 rounded-2xl bg-slate-50 space-y-1",
-														children: [/* @__PURE__ */ jsx("span", {
-															className: "text-[11px] font-bold uppercase tracking-wider text-slate-500 block",
-															children: "Therapeutic Indications"
-														}), /* @__PURE__ */ jsx("p", {
-															className: "text-xs text-slate-700 font-normal leading-relaxed",
-															children: prod.indications || "Primary and secondary targeted clinical therapy."
-														})]
-													}), /* @__PURE__ */ jsxs("div", {
-														className: "p-4 rounded-2xl bg-slate-50 space-y-1",
-														children: [/* @__PURE__ */ jsx("span", {
-															className: "text-[11px] font-bold uppercase tracking-wider text-slate-500 block",
-															children: "Recommended Regimen"
-														}), /* @__PURE__ */ jsx("p", {
-															className: "text-xs text-slate-700 font-normal leading-relaxed",
-															children: prod.directions || "As prescribed by physician or healthcare specialist."
-														})]
-													})]
-												}),
-												prod.compositions && prod.compositions.length > 0 && /* @__PURE__ */ jsxs("div", {
-													className: "pt-1 space-y-2",
-													children: [/* @__PURE__ */ jsx("span", {
-														className: "text-[11px] font-bold uppercase tracking-wider text-slate-500 block",
-														children: "Active Ingredient Strengths"
-													}), /* @__PURE__ */ jsx("div", {
-														className: "flex flex-wrap gap-2",
-														children: prod.compositions.map((comp) => /* @__PURE__ */ jsxs("span", {
-															className: "px-3.5 py-1.5 rounded-xl bg-slate-100 text-xs font-medium text-slate-800",
-															children: [
-																/* @__PURE__ */ jsxs("span", {
-																	className: "text-slate-500",
-																	children: [comp.ingredient_name, ":"]
-																}),
-																" ",
-																/* @__PURE__ */ jsxs("span", {
-																	className: "font-mono text-slate-900 font-bold",
-																	children: [
-																		comp.strength,
-																		" ",
-																		comp.unit
-																	]
-																})
-															]
-														}, comp.id))
-													})]
+													className: "grid grid-cols-1 sm:grid-cols-2 gap-5 text-xs",
+													children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
+														className: "text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1",
+														children: "Indications"
+													}), /* @__PURE__ */ jsx("p", {
+														className: "text-slate-600 leading-relaxed line-clamp-3",
+														children: prod.indications || "Primary and secondary targeted clinical therapy."
+													})] }), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
+														className: "text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1",
+														children: "Dosage"
+													}), /* @__PURE__ */ jsx("p", {
+														className: "text-slate-600 leading-relaxed line-clamp-3",
+														children: prod.directions || "As prescribed by physician or healthcare specialist."
+													})] })]
 												})
 											]
 										})]
@@ -9703,7 +9701,7 @@ function Detailing({ products = [], doctors = [], company = {} }) {
 					})
 				}),
 				/* @__PURE__ */ jsxs("div", {
-					className: "h-14 px-4 sm:px-6 border-t border-slate-200 flex items-center justify-between shrink-0 bg-white",
+					className: "relative z-10 h-14 px-4 sm:px-6 border-t border-slate-200 flex items-center justify-between shrink-0 bg-white/85 backdrop-blur-xs",
 					children: [
 						/* @__PURE__ */ jsxs("button", {
 							type: "button",
@@ -9729,8 +9727,7 @@ function Detailing({ products = [], doctors = [], company = {} }) {
 		})]
 	});
 }
-//#endregion
-//#region resources/js/Pages/mr/DoctorForm.jsx
+// resources/js/Pages/mr/DoctorForm.jsx
 var DoctorForm_exports = /* @__PURE__ */ __exportAll({ default: () => DoctorForm });
 var SPECIALTY_OPTIONS$1 = [
 	"General Medicine",
@@ -10296,8 +10293,7 @@ function DoctorForm({ mode = "create", doctorId = null }) {
 		})
 	});
 }
-//#endregion
-//#region resources/js/Pages/mr/Doctors.jsx
+// resources/js/Pages/mr/Doctors.jsx
 var Doctors_exports = /* @__PURE__ */ __exportAll({ default: () => Doctors });
 var SPECIALTY_OPTIONS = [
 	"General Medicine",
@@ -11107,8 +11103,7 @@ function Doctors({ initialFilters = {} }) {
 		]
 	});
 }
-//#endregion
-//#region resources/js/Pages/mr/Products.jsx
+// resources/js/Pages/mr/Products.jsx
 var Products_exports = /* @__PURE__ */ __exportAll({ default: () => Products });
 function Products({ initialFilters = {} }) {
 	const [products, setProducts] = useState([]);
@@ -11479,8 +11474,7 @@ function Products({ initialFilters = {} }) {
 		})
 	});
 }
-//#endregion
-//#region resources/js/Pages/mr/Schedule.jsx
+// resources/js/Pages/mr/Schedule.jsx
 var Schedule_exports = /* @__PURE__ */ __exportAll({ default: () => Schedule });
 var CALL_OUTCOMES$1 = [
 	"Spoke with Doctor - Positive response",
@@ -12491,8 +12485,7 @@ function Schedule({ schedules = [], metrics = {}, doctors = [], products = [], t
 		})
 	});
 }
-//#endregion
-//#region resources/js/Pages/mr/Visits.jsx
+// resources/js/Pages/mr/Visits.jsx
 var Visits_exports = /* @__PURE__ */ __exportAll({ default: () => Visits });
 var CALL_OUTCOMES = [
 	"Spoke with Doctor - Positive response",
@@ -14127,8 +14120,7 @@ function Visits({ schedules = [], metrics = {}, doctors = [], products = [], tod
 		})
 	});
 }
-//#endregion
-//#region resources/js/Pages/mrconnect/AllReports.jsx
+// resources/js/Pages/mrconnect/AllReports.jsx
 var AllReports_exports = /* @__PURE__ */ __exportAll({ default: () => AllReports });
 function AllReports({ reports = [] }) {
 	const { props } = usePage();
@@ -14197,8 +14189,7 @@ function AllReports({ reports = [] }) {
 		})
 	});
 }
-//#endregion
-//#region resources/js/Pages/mrconnect/FieldExpenses.jsx
+// resources/js/Pages/mrconnect/FieldExpenses.jsx
 var FieldExpenses_exports = /* @__PURE__ */ __exportAll({ default: () => FieldExpenses });
 function FieldExpenses({ expenses = [], summary = {} }) {
 	const { props } = usePage();
@@ -15030,8 +15021,7 @@ function FieldExpenses({ expenses = [], summary = {} }) {
 		]
 	});
 }
-//#endregion
-//#region resources/js/Pages/mrconnect/Leave.jsx
+// resources/js/Pages/mrconnect/Leave.jsx
 var Leave_exports = /* @__PURE__ */ __exportAll({ default: () => Leave });
 function Leave({ leaves = [], stats = {}, balances = {} }) {
 	const { props } = usePage();
@@ -15634,8 +15624,7 @@ function Leave({ leaves = [], stats = {}, balances = {} }) {
 		]
 	});
 }
-//#endregion
-//#region resources/js/components/admin/MRLiveTrackingModal.jsx
+// resources/js/components/admin/MRLiveTrackingModal.jsx
 function MRLiveTrackingModal({ mr = null, isOpen = false, onClose, mapboxConfig = {} }) {
 	const [copied, setCopied] = useState(false);
 	const [mapLoaded, setMapLoaded] = useState(false);
@@ -16027,8 +16016,7 @@ function MRLiveTrackingModal({ mr = null, isOpen = false, onClose, mapboxConfig 
 		})
 	});
 }
-//#endregion
-//#region resources/js/Pages/mrconnect/MRDirectory.jsx
+// resources/js/Pages/mrconnect/MRDirectory.jsx
 var MRDirectory_exports = /* @__PURE__ */ __exportAll({ default: () => MRDirectory });
 function MRDirectory({ mrs = [], mapbox = {} }) {
 	const [searchQuery, setSearchQuery] = useState("");
@@ -16270,8 +16258,7 @@ function MRDirectory({ mrs = [], mapbox = {} }) {
 		})
 	});
 }
-//#endregion
-//#region resources/js/Pages/mrconnect/Notice.jsx
+// resources/js/Pages/mrconnect/Notice.jsx
 var Notice_exports = /* @__PURE__ */ __exportAll({ default: () => Notice });
 var capitalizeFirst = (text) => {
 	if (!text) return "";
@@ -16531,8 +16518,7 @@ function Notice({ notices = [] }) {
 		})
 	});
 }
-//#endregion
-//#region resources/js/Pages/mrconnect/PobOrder.jsx
+// resources/js/Pages/mrconnect/PobOrder.jsx
 var PobOrder_exports = /* @__PURE__ */ __exportAll({ default: () => PobOrder });
 var formatDoctorName = (name) => {
 	if (!name) return "";
@@ -17508,8 +17494,7 @@ function PobOrder({ orders = [], doctors = [], products = [], summary = {}, isAd
 		})
 	] });
 }
-//#endregion
-//#region resources/js/Pages/mrconnect/PrimarySales.jsx
+// resources/js/Pages/mrconnect/PrimarySales.jsx
 var PrimarySales_exports = /* @__PURE__ */ __exportAll({ default: () => PrimarySales });
 function PrimarySales({ sales = [], summary = {} }) {
 	const { props } = usePage();
@@ -17670,8 +17655,7 @@ function PrimarySales({ sales = [], summary = {} }) {
 		})
 	});
 }
-//#endregion
-//#region resources/js/Pages/mrconnect/Scheme.jsx
+// resources/js/Pages/mrconnect/Scheme.jsx
 var Scheme_exports = /* @__PURE__ */ __exportAll({ default: () => Scheme });
 function Scheme({ schemes = [] }) {
 	const { props } = usePage();
@@ -17734,8 +17718,7 @@ function Scheme({ schemes = [] }) {
 		})
 	});
 }
-//#endregion
-//#region resources/js/Pages/mrconnect/SetTarget.jsx
+// resources/js/Pages/mrconnect/SetTarget.jsx
 var SetTarget_exports = /* @__PURE__ */ __exportAll({ default: () => SetTarget });
 function SetTarget({ targets = [], representatives = [], summary = {}, isAdmin = false }) {
 	const { props } = usePage();
@@ -18450,8 +18433,7 @@ function SetTarget({ targets = [], representatives = [], summary = {}, isAdmin =
 		]
 	});
 }
-//#endregion
-//#region resources/js/Pages/mrconnect/Slider.jsx
+// resources/js/Pages/mrconnect/Slider.jsx
 var Slider_exports = /* @__PURE__ */ __exportAll({ default: () => Slider });
 function Slider({ slides = [] }) {
 	const { props } = usePage();
@@ -18508,8 +18490,7 @@ function Slider({ slides = [] }) {
 		})
 	});
 }
-//#endregion
-//#region resources/js/Pages/mrconnect/Sponsor.jsx
+// resources/js/Pages/mrconnect/Sponsor.jsx
 var Sponsor_exports = /* @__PURE__ */ __exportAll({ default: () => Sponsor });
 function Sponsor({ sponsorships = [] }) {
 	const { props } = usePage();
@@ -18615,8 +18596,7 @@ function Sponsor({ sponsorships = [] }) {
 		})
 	});
 }
-//#endregion
-//#region resources/js/Pages/mrconnect/VideoLibrary.jsx
+// resources/js/Pages/mrconnect/VideoLibrary.jsx
 var VideoLibrary_exports = /* @__PURE__ */ __exportAll({ default: () => VideoLibrary });
 function VideoLibrary({ videos = [] }) {
 	const { props } = usePage();
@@ -18694,8 +18674,7 @@ function VideoLibrary({ videos = [] }) {
 		})
 	});
 }
-//#endregion
-//#region resources/js/components/Footer.jsx
+// resources/js/components/Footer.jsx
 var CURRENT_YEAR = (/* @__PURE__ */ new Date()).getFullYear();
 function Footer({ companyData, categories = [], onOpenEnquiryModal }) {
 	const { auth } = usePage().props;
@@ -19056,8 +19035,7 @@ function Footer({ companyData, categories = [], onOpenEnquiryModal }) {
 		]
 	});
 }
-//#endregion
-//#region resources/js/components/home/EnquiryModal.jsx
+// resources/js/components/home/EnquiryModal.jsx
 function EnquiryModal({ isOpen, onClose, initialProduct = null }) {
 	const brandName = initialProduct?.brand_name || initialProduct?.brandName || "";
 	const genericName = initialProduct?.generic_name || initialProduct?.genericName || "";
@@ -19346,8 +19324,7 @@ function EnquiryModal({ isOpen, onClose, initialProduct = null }) {
 		})
 	});
 }
-//#endregion
-//#region resources/js/layouts/PublicLayout.jsx
+// resources/js/layouts/PublicLayout.jsx
 function PublicLayout({ children, companyData: propCompanyData, categories: propCategories }) {
 	const { url, props } = usePage();
 	const companyData = propCompanyData || props.company || {};
@@ -19441,8 +19418,7 @@ function PublicLayout({ children, companyData: propCompanyData, categories: prop
 		]
 	});
 }
-//#endregion
-//#region resources/js/components/common/SeoHead.jsx
+// resources/js/components/common/SeoHead.jsx
 var SITE_URL = "https://www.ciplonpharma.in";
 /**
 * Resolve a relative asset path to an absolute URL for OpenGraph / Twitter crawlers.
@@ -19552,8 +19528,7 @@ function SeoHead({ title, description, keywords, canonicalUrl, ogImage = "/image
 		})
 	] });
 }
-//#endregion
-//#region resources/js/Pages/public/AboutPage.jsx
+// resources/js/Pages/public/AboutPage.jsx
 var AboutPage_exports = /* @__PURE__ */ __exportAll({ default: () => AboutPage });
 function AboutPage({ company, categories = [], featuredProducts = [] }) {
 	return /* @__PURE__ */ jsxs(PublicLayout, {
@@ -19990,8 +19965,7 @@ function AboutPage({ company, categories = [], featuredProducts = [] }) {
 		})]
 	});
 }
-//#endregion
-//#region resources/js/Pages/public/ContactPage.jsx
+// resources/js/Pages/public/ContactPage.jsx
 var ContactPage_exports = /* @__PURE__ */ __exportAll({ default: () => ContactPage });
 function ContactPage({ company }) {
 	const companyData = company || {};
@@ -20525,8 +20499,7 @@ function ContactPage({ company }) {
 		})]
 	});
 }
-//#endregion
-//#region resources/js/Pages/public/DeleteAccountPage.jsx
+// resources/js/Pages/public/DeleteAccountPage.jsx
 var DeleteAccountPage_exports = /* @__PURE__ */ __exportAll({ default: () => DeleteAccountPage });
 function DeleteAccountPage({ company }) {
 	const companyData = company || {};
@@ -20783,8 +20756,7 @@ Thank you.`;
 		})]
 	});
 }
-//#endregion
-//#region resources/js/components/home/IntasHeroBanner.jsx
+// resources/js/components/home/IntasHeroBanner.jsx
 function IntasHeroBanner({ onExploreProducts, onContactUs, onOpenEnquiryModal }) {
 	const [activeSlide, setActiveSlide] = useState(0);
 	const [activeMobileCard, setActiveMobileCard] = useState(0);
@@ -21069,8 +21041,7 @@ function IntasHeroBanner({ onExploreProducts, onContactUs, onOpenEnquiryModal })
 		})]
 	});
 }
-//#endregion
-//#region resources/js/components/home/CompanyIntroSection.jsx
+// resources/js/components/home/CompanyIntroSection.jsx
 function CompanyIntroSection() {
 	const [isModalOpen, setIsModalOpen] = useState(false);
 	return /* @__PURE__ */ jsxs("section", {
@@ -21285,8 +21256,7 @@ function CompanyIntroSection() {
 		})]
 	});
 }
-//#endregion
-//#region resources/js/components/home/ExcellenceStatsSection.jsx
+// resources/js/components/home/ExcellenceStatsSection.jsx
 function ExcellenceStatsSection() {
 	const [activeIdx, setActiveIdx] = useState(0);
 	const scrollContainerRef = useRef(null);
@@ -21468,8 +21438,7 @@ function ExcellenceStatsSection() {
 		})]
 	});
 }
-//#endregion
-//#region resources/js/components/home/ScienceIntoSmilesSection.jsx
+// resources/js/components/home/ScienceIntoSmilesSection.jsx
 function ScienceIntoSmilesSection() {
 	const [isModalOpen, setIsModalOpen] = useState(false);
 	return /* @__PURE__ */ jsxs("section", {
@@ -21675,8 +21644,7 @@ function ScienceIntoSmilesSection() {
 		})]
 	});
 }
-//#endregion
-//#region resources/js/components/home/FeaturedProductsSection.jsx
+// resources/js/components/home/FeaturedProductsSection.jsx
 function FeaturedProductsSection({ products = [], onOpenEnquiryModal }) {
 	const [selectedFilter, setSelectedFilter] = useState("ALL");
 	const formattedItems = useMemo(() => {
@@ -21712,18 +21680,11 @@ function FeaturedProductsSection({ products = [], onOpenEnquiryModal }) {
 		className: "pt-12 pb-10 sm:pt-16 sm:pb-12 bg-white border-b border-slate-100",
 		children: /* @__PURE__ */ jsxs(Container, { children: [
 			/* @__PURE__ */ jsxs("div", {
-				className: "text-center mb-10 sm:mb-12",
-				children: [
-					/* @__PURE__ */ jsx("h2", {
-						className: "text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[#0c2340] uppercase",
-						children: "FEATURED PRODUCTS"
-					}),
-					/* @__PURE__ */ jsx("div", { className: "w-20 h-1 bg-gradient-to-r from-[#c59324] to-[#dfad36] mx-auto mt-2 rounded-full" }),
-					/* @__PURE__ */ jsx("p", {
-						className: "text-xs sm:text-sm text-slate-500 max-w-xl mx-auto mt-3 leading-relaxed",
-						children: "WHO-GMP validated finished formulations manufactured with our certified partners Akums Drugs & Pharmaceuticals Ltd. & Walpar Wellness Pvt. Ltd."
-					})
-				]
+				className: "text-center mb-8 sm:mb-10",
+				children: [/* @__PURE__ */ jsx("h2", {
+					className: "text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[#0c2340] uppercase",
+					children: "FEATURED PRODUCTS"
+				}), /* @__PURE__ */ jsx("div", { className: "w-20 h-1 bg-gradient-to-r from-[#c59324] to-[#dfad36] mx-auto mt-2 rounded-full" })]
 			}),
 			/* @__PURE__ */ jsx("div", {
 				className: "flex items-center justify-center gap-2 overflow-x-auto pb-2 mb-10 no-scrollbar",
@@ -21789,8 +21750,7 @@ function FeaturedProductsSection({ products = [], onOpenEnquiryModal }) {
 		] })
 	});
 }
-//#endregion
-//#region resources/js/Pages/public/HomePage.jsx
+// resources/js/Pages/public/HomePage.jsx
 var HomePage_exports = /* @__PURE__ */ __exportAll({ default: () => HomePage });
 function HomePage({ featuredProducts = [], categories = [], company = null }) {
 	const { props } = usePage();
@@ -21863,8 +21823,7 @@ function HomePage({ featuredProducts = [], categories = [], company = null }) {
 		})]
 	});
 }
-//#endregion
-//#region resources/js/Pages/public/PrivacyPolicyPage.jsx
+// resources/js/Pages/public/PrivacyPolicyPage.jsx
 var PrivacyPolicyPage_exports = /* @__PURE__ */ __exportAll({ default: () => PrivacyPolicyPage });
 function PrivacyPolicyPage({ company }) {
 	const companyData = company || {};
@@ -22171,8 +22130,7 @@ function PrivacyPolicyPage({ company }) {
 		})]
 	});
 }
-//#endregion
-//#region resources/js/Pages/public/ProductDetailsPage.jsx
+// resources/js/Pages/public/ProductDetailsPage.jsx
 var ProductDetailsPage_exports = /* @__PURE__ */ __exportAll({ default: () => ProductDetailsPage });
 function ProductDetailsPage({ product, relatedProducts: initialRelated = [], categories = [] }) {
 	const [selectedImageIndex, setSelectedImageIndex] = useState(0);
@@ -22571,8 +22529,7 @@ function ProductDetailsPage({ product, relatedProducts: initialRelated = [], cat
 		})]
 	});
 }
-//#endregion
-//#region resources/js/components/home/ProductCard.jsx
+// resources/js/components/home/ProductCard.jsx
 function ProductCard({ product }) {
 	const [imgError, setImgError] = useState(false);
 	if (!product) return null;
@@ -22658,8 +22615,7 @@ function ProductCard({ product }) {
 		})]
 	});
 }
-//#endregion
-//#region resources/js/Pages/public/ProductsPage.jsx
+// resources/js/Pages/public/ProductsPage.jsx
 var ProductsPage_exports = /* @__PURE__ */ __exportAll({ default: () => ProductsPage });
 function ProductsPage({ products = [], categories = [], filters = {} }) {
 	const searchQuery = filters.search || "";
@@ -22823,8 +22779,7 @@ function ProductsPage({ products = [], categories = [], filters = {} }) {
 		})]
 	});
 }
-//#endregion
-//#region resources/js/Pages/public/QualityPage.jsx
+// resources/js/Pages/public/QualityPage.jsx
 var QualityPage_exports = /* @__PURE__ */ __exportAll({ default: () => QualityPage });
 function QualityPage({ company }) {
 	return /* @__PURE__ */ jsxs(PublicLayout, {
@@ -23127,8 +23082,7 @@ function QualityPage({ company }) {
 		})]
 	});
 }
-//#endregion
-//#region resources/js/ssr.jsx
+// resources/js/ssr.jsx
 createServer((page) => createInertiaApp({
 	page,
 	render: renderToString,
@@ -23185,5 +23139,4 @@ createServer((page) => createInertiaApp({
 		return title.includes("Ciplon") ? title : `${title} | Ciplon Pharma`;
 	}
 }));
-//#endregion
 export {};

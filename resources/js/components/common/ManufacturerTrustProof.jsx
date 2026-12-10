@@ -4,18 +4,21 @@ import { ZoomIn, X, CheckCircle2 } from 'lucide-react';
 const PROOF_ITEMS = [
   {
     brand: "Dr. Reddy's",
+    brandLogo: '/images/brand_dr_reddys.jpg',
     product: 'Zovanta-DSR',
     image: '/images/trust_dr_reddys_akums.jpg?v=3',
     plant: 'Pure & Cure Healthcare Pvt. Ltd. (Akums Group), Haridwar',
   },
   {
     brand: 'Macleods',
+    brandLogo: '/images/brand_macleods.jpg',
     product: 'Macleods Pharmaceuticals',
     image: '/images/trust_macleods_akums.jpg?v=3',
     plant: 'Pure & Cure Healthcare Pvt. Ltd. (Akums Group), Haridwar',
   },
   {
     brand: 'INTAS',
+    brandLogo: '/images/brand_intas.jpg',
     product: 'Gabapin NT 300',
     image: '/images/trust_intas_akums.jpg?v=3',
     plant: 'Pure & Cure Healthcare Pvt. Ltd. (Akums Group), Haridwar',
@@ -29,18 +32,18 @@ export default function ManufacturerTrustProof({ compact = false }) {
     <section className={compact ? '' : 'border-t border-slate-100 pt-6 mt-6'}>
       {/* Minimal Header — No Outer Box */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <h3 className="text-sm sm:text-base font-bold tracking-tight text-[#0c2340]">
+        <h3 className="text-sm sm:text-lg font-bold tracking-tight text-[#0c2340]">
           Same Manufacturer as India&apos;s Top Brands
         </h3>
 
-        <div className="inline-flex items-center gap-2">
-          <img src="/images/akums_logo.png" alt="Akums" className="h-5 w-auto object-contain" />
-          <span className="text-[11px] font-bold text-[#c59324]">Akums • Pure &amp; Cure</span>
+        <div className="inline-flex items-center gap-2.5">
+          <img src="/images/akums_logo.png" alt="Akums" className="h-8 sm:h-9 w-auto object-contain" />
+          <span className="text-xs font-bold text-[#c59324]">Akums • Pure &amp; Cure</span>
         </div>
       </div>
 
       {/* 3 Clean Magnifier Wrapper Proof Items */}
-      <div className="flex md:grid md:grid-cols-3 gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-1 md:pb-0">
+      <div className="flex md:grid md:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-1 md:pb-0">
         {PROOF_ITEMS.map((item, idx) => (
           <button
             key={idx}
@@ -61,9 +64,16 @@ export default function ManufacturerTrustProof({ compact = false }) {
               </span>
             </div>
 
-            <span className="mt-2 text-xs font-bold text-[#0c2340] group-hover:text-[#c59324] transition-colors truncate">
-              {item.brand} <span className="text-slate-500 font-normal">• {item.product}</span>
-            </span>
+            <div className="mt-2.5 flex items-center justify-between gap-2">
+              <img
+                src={item.brandLogo}
+                alt={item.brand}
+                className="h-6 sm:h-7 w-auto object-contain rounded"
+              />
+              <span className="text-xs font-semibold text-slate-600 group-hover:text-[#c59324] transition-colors truncate">
+                {item.product}
+              </span>
+            </div>
           </button>
         ))}
       </div>
