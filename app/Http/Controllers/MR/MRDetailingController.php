@@ -40,10 +40,21 @@ class MRDetailingController extends Controller
             ->orderBy('name', 'asc')
             ->get(['id', 'name', 'specialization', 'clinic_hospital_name', 'city']);
 
+        $greetingSaved = Setting::get("mr_greeting_{$userId}", [
+            'enabled' => false,
+            'message' => '',
+        ]);
+
         return Inertia::render('mr/Detailing', [
             'products' => $products,
             'doctors' => $doctors,
             'company' => Setting::getPublicMap(),
+            'greeting' => [
+                'enabled' => (bool) ($greetingSaved['enabled'] ?? false),
+                'message' => (string) ($greetingSaved['message'] ?? ''),
+                'logo_url' => url('/images/ciplon_logo.png'),
+            ],
+            'defaultBackImageUrl' => url('/images/ciplon_box_back.jpg'),
         ]);
     }
 }

@@ -54,6 +54,10 @@ Route::middleware(['web', 'auth:sanctum', 'mr'])->prefix('v1/mr')->group(functio
     Route::delete('/visits/{id}', [MRVisitController::class, 'destroy']);
     Route::get('/products', [MRProductController::class, 'index']);
     Route::get('/products/{id}', [MRProductController::class, 'showProduct']);
+    Route::get('/corporate-slides', [MRProductController::class, 'corporateSlides']);
+    Route::get('/greeting', [MRProductController::class, 'getGreeting']);
+    Route::put('/greeting', [MRProductController::class, 'updateGreeting']);
+    Route::post('/greeting', [MRProductController::class, 'updateGreeting']);
     Route::post('/location', [MRTrackingController::class, 'updateLocation']);
     Route::get('/route-tracking', [MRTrackingController::class, 'getDoctorRoute']);
 });

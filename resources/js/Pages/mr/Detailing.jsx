@@ -25,7 +25,7 @@ import ManufacturerTrustProof from '../../components/common/ManufacturerTrustPro
 import toast from 'react-hot-toast';
 import { resolveProductImageUrl } from '../../utils/media';
 
-export default function Detailing({ products = [], doctors = [], company = {} }) {
+export default function Detailing({ products = [], doctors = [], company = {}, greeting = null }) {
   // Setup State
   const [selectedDoctorId, setSelectedDoctorId] = useState('');
   const [orderedProducts, setOrderedProducts] = useState([]);
@@ -66,7 +66,9 @@ export default function Detailing({ products = [], doctors = [], company = {} })
   // Slide 2: Manufacturing Facility #2 (Pure & Cure Healthcare - Subsidiary of Akums)
   // Slide 3 ... N+2: Product Slides (arranged order)
   // Final Slide: Recap
+  const hasGreeting = Boolean(greeting?.enabled && greeting?.message?.trim());
   const slides = [
+    ...(hasGreeting ? [{ type: 'greeting', id: 'slide-greeting', message: greeting.message.trim(), logo_url: greeting.logo_url || '/images/ciplon_logo.png' }] : []),
     { type: 'brand_intro', id: 'slide-brand' },
     { type: 'manufacturing_competitors', id: 'slide-mfg' },
     { type: 'manufacturing_akums', id: 'slide-mfg-akums' },
@@ -526,6 +528,27 @@ export default function Detailing({ products = [], doctors = [], company = {} })
           {/* SLIDE CANVAS: Full Screen Width, Spacious, Complete Details */}
           <div className="flex-1 overflow-y-auto p-4 sm:p-8 lg:p-12 flex items-center justify-center">
             <div className="w-full max-w-6xl">
+
+              {/* ------------------------------------------------------------- */}
+              {/* SLIDE 0: CUSTOM GREETING (IF ENABLED BY MR)                   */}
+              {/* ------------------------------------------------------------- */}
+              {slides[currentSlideIndex].type === 'greeting' && (
+                <div className="py-10 sm:py-16 text-center space-y-6 max-w-3xl mx-auto">
+                  <div className="flex items-center justify-center">
+                    <img
+                      src={slides[currentSlideIndex].logo_url || '/images/ciplon_logo.png'}
+                      alt={company?.name || 'Ciplon Pharma'}
+                      className="h-24 sm:h-32 w-auto object-contain"
+                    />
+                  </div>
+                  <p className="text-2xl sm:text-4xl font-bold text-slate-900 leading-snug">
+                    {slides[currentSlideIndex].message}
+                  </p>
+                  <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
+                    {company?.name || 'Ciplon Pharma Private Limited'} • Science Into Smiles
+                  </p>
+                </div>
+              )}
 
               {/* ------------------------------------------------------------- */}
               {/* SLIDE 1: COMPANY LOGO & BRAND (Minimal, Elegant, Big Logo)    */}
