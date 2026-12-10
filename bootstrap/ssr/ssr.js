@@ -8720,6 +8720,122 @@ function Dashboard({ initialData = null }) {
 	});
 }
 //#endregion
+//#region resources/js/components/common/ManufacturerTrustProof.jsx
+var PROOF_ITEMS = [
+	{
+		brand: "Dr. Reddy's",
+		product: "Zovanta-DSR",
+		image: "/images/trust_dr_reddys_akums.jpg?v=3",
+		plant: "Pure & Cure Healthcare Pvt. Ltd. (Akums Group), Haridwar"
+	},
+	{
+		brand: "Macleods",
+		product: "Macleods Pharmaceuticals",
+		image: "/images/trust_macleods_akums.jpg?v=3",
+		plant: "Pure & Cure Healthcare Pvt. Ltd. (Akums Group), Haridwar"
+	},
+	{
+		brand: "INTAS",
+		product: "Gabapin NT 300",
+		image: "/images/trust_intas_akums.jpg?v=3",
+		plant: "Pure & Cure Healthcare Pvt. Ltd. (Akums Group), Haridwar"
+	}
+];
+function ManufacturerTrustProof() {
+	const [lightboxItem, setLightboxItem] = useState(null);
+	return /* @__PURE__ */ jsxs("section", {
+		className: "border-t border-slate-100 pt-6 mt-6",
+		children: [
+			/* @__PURE__ */ jsxs("div", {
+				className: "flex flex-wrap items-center justify-between gap-3 mb-4",
+				children: [/* @__PURE__ */ jsx("h3", {
+					className: "text-sm sm:text-base font-bold tracking-tight text-[#0c2340]",
+					children: "Same Manufacturer as India's Top Brands"
+				}), /* @__PURE__ */ jsxs("div", {
+					className: "inline-flex items-center gap-2",
+					children: [/* @__PURE__ */ jsx("img", {
+						src: "/images/akums_logo.png",
+						alt: "Akums",
+						className: "h-5 w-auto object-contain"
+					}), /* @__PURE__ */ jsx("span", {
+						className: "text-[11px] font-bold text-[#c59324]",
+						children: "Akums • Pure & Cure"
+					})]
+				})]
+			}),
+			/* @__PURE__ */ jsx("div", {
+				className: "flex md:grid md:grid-cols-3 gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-1 md:pb-0",
+				children: PROOF_ITEMS.map((item, idx) => /* @__PURE__ */ jsxs("button", {
+					type: "button",
+					onClick: () => setLightboxItem(item),
+					className: "group w-[80vw] sm:w-[60vw] md:w-auto shrink-0 snap-center text-left flex flex-col cursor-pointer",
+					children: [/* @__PURE__ */ jsxs("div", {
+						className: "relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80 group-hover:border-[#c59324] transition-colors",
+						children: [/* @__PURE__ */ jsx("img", {
+							src: item.image,
+							alt: `${item.brand} manufactured by Pure & Cure Healthcare (Akums)`,
+							loading: "lazy",
+							className: "w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+						}), /* @__PURE__ */ jsxs("span", {
+							className: "absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/95 text-[#0c2340] border border-slate-200 text-[10px] font-semibold shadow-xs",
+							children: [/* @__PURE__ */ jsx(ZoomIn, { className: "w-3 h-3 text-[#c59324]" }), /* @__PURE__ */ jsx("span", { children: "Zoom" })]
+						})]
+					}), /* @__PURE__ */ jsxs("span", {
+						className: "mt-2 text-xs font-bold text-[#0c2340] group-hover:text-[#c59324] transition-colors truncate",
+						children: [
+							item.brand,
+							" ",
+							/* @__PURE__ */ jsxs("span", {
+								className: "text-slate-500 font-normal",
+								children: ["• ", item.product]
+							})
+						]
+					})]
+				}, idx))
+			}),
+			lightboxItem && /* @__PURE__ */ jsx("div", {
+				className: "fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4",
+				onClick: () => setLightboxItem(null),
+				children: /* @__PURE__ */ jsxs("div", {
+					className: "relative max-w-3xl w-full bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-2xl",
+					onClick: (e) => e.stopPropagation(),
+					children: [
+						/* @__PURE__ */ jsxs("div", {
+							className: "flex items-center justify-between px-4 py-3 border-b border-slate-100",
+							children: [/* @__PURE__ */ jsxs("h4", {
+								className: "text-sm font-bold text-[#0c2340]",
+								children: [
+									lightboxItem.brand,
+									" — ",
+									lightboxItem.product
+								]
+							}), /* @__PURE__ */ jsx("button", {
+								type: "button",
+								onClick: () => setLightboxItem(null),
+								className: "p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer",
+								"aria-label": "Close zoom preview",
+								children: /* @__PURE__ */ jsx(X, { className: "w-4 h-4" })
+							})]
+						}),
+						/* @__PURE__ */ jsx("div", {
+							className: "bg-slate-950 flex items-center justify-center",
+							children: /* @__PURE__ */ jsx("img", {
+								src: lightboxItem.image,
+								alt: lightboxItem.brand,
+								className: "w-full max-h-[75vh] object-contain"
+							})
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "px-4 py-2.5 bg-slate-50 text-xs text-slate-700 flex items-center gap-2 border-t border-slate-100",
+							children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-4 h-4 text-emerald-600 shrink-0" }), /* @__PURE__ */ jsx("span", { children: lightboxItem.plant })]
+						})
+					]
+				})
+			})
+		]
+	});
+}
+//#endregion
 //#region resources/js/Pages/mr/Detailing.jsx
 var Detailing_exports = /* @__PURE__ */ __exportAll({ default: () => Detailing });
 function Detailing({ products = [], doctors = [], company = {} }) {
@@ -9417,76 +9533,11 @@ function Detailing({ products = [], doctors = [], company = {} }) {
 											})]
 										})]
 									}), /* @__PURE__ */ jsxs("div", {
-										className: "lg:col-span-7 bg-slate-50/70 rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-5",
-										children: [
-											/* @__PURE__ */ jsxs("div", {
-												className: "space-y-1.5",
-												children: [/* @__PURE__ */ jsxs("div", {
-													className: "flex items-center gap-2",
-													children: [/* @__PURE__ */ jsx(ShieldCheck, { className: "w-5 h-5 text-slate-700" }), /* @__PURE__ */ jsx("h3", {
-														className: "text-lg sm:text-xl font-bold text-slate-900",
-														children: "Major Pharma Giants Manufactured By Akums"
-													})]
-												}), /* @__PURE__ */ jsx("p", {
-													className: "text-xs text-slate-500 leading-relaxed",
-													children: "Over 1,500 active formulations engineered under identical world-scale cGMP validated production units:"
-												})]
-											}),
-											/* @__PURE__ */ jsx("div", {
-												className: "grid grid-cols-2 sm:grid-cols-3 gap-2.5",
-												children: [
-													{
-														name: "Sun Pharma",
-														sub: "Specialty Formulations"
-													},
-													{
-														name: "Abbott",
-														sub: "Global Nutritional & GI"
-													},
-													{
-														name: "Cipla",
-														sub: "Critical & Pulmonary Care"
-													},
-													{
-														name: "Dr. Reddy's",
-														sub: "Oncology & Therapeutic"
-													},
-													{
-														name: "Lupin",
-														sub: "Cardiovascular Lines"
-													},
-													{
-														name: "Mankind",
-														sub: "Primary Therapeutic Care"
-													},
-													{
-														name: "Glenmark",
-														sub: "Dermatology & Respiratory"
-													},
-													{
-														name: "Torrent Pharma",
-														sub: "Neuro & Cardiac Lines"
-													},
-													{
-														name: "Alkem Labs",
-														sub: "Anti-Infective Regimens"
-													}
-												].map((b) => /* @__PURE__ */ jsxs("div", {
-													className: "p-3.5 rounded-xl bg-white flex flex-col justify-between",
-													children: [/* @__PURE__ */ jsx("span", {
-														className: "text-sm font-bold text-slate-900 block",
-														children: b.name
-													}), /* @__PURE__ */ jsx("span", {
-														className: "text-[10px] text-slate-500 font-medium block mt-0.5",
-														children: b.sub
-													})]
-												}, b.name))
-											}),
-											/* @__PURE__ */ jsxs("div", {
-												className: "p-3.5 rounded-xl bg-white text-xs text-slate-600 flex items-center gap-2.5",
-												children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-4 h-4 text-emerald-600 shrink-0" }), /* @__PURE__ */ jsx("span", { children: "Ensures gold-standard clinical safety, rigorous chemical assays, and highest doctor trust for Ciplon medicines." })]
-											})
-										]
+										className: "lg:col-span-7 bg-slate-50/70 rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4",
+										children: [/* @__PURE__ */ jsx(ManufacturerTrustProof, {}), /* @__PURE__ */ jsxs("div", {
+											className: "p-3.5 rounded-xl bg-white text-xs text-slate-600 flex items-center gap-2.5",
+											children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-4 h-4 text-emerald-600 shrink-0" }), /* @__PURE__ */ jsx("span", { children: "Ensures gold-standard clinical safety, rigorous chemical assays, and highest doctor trust for Ciplon medicines." })]
+										})]
 									})]
 								})
 							}),
@@ -18703,49 +18754,60 @@ function Footer({ companyData, categories = [], onOpenEnquiryModal }) {
 									})]
 								}),
 								/* @__PURE__ */ jsxs("div", {
-									className: "flex flex-wrap items-center gap-2 pt-1",
-									children: [/* @__PURE__ */ jsxs("span", {
-										className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-medium text-amber-300",
-										children: [/* @__PURE__ */ jsx(ShieldCheck, { className: "w-3.5 h-3.5 text-amber-400" }), /* @__PURE__ */ jsx("span", { children: isoCertification })]
-									}), /* @__PURE__ */ jsxs("span", {
-										className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-medium text-emerald-300",
-										children: [/* @__PURE__ */ jsx(Award, { className: "w-3.5 h-3.5 text-emerald-400" }), /* @__PURE__ */ jsx("span", { children: "WHO-GMP Partnered" })]
-									})]
-								}),
-								/* @__PURE__ */ jsxs("div", {
-									className: "p-3 rounded-xl bg-white/5 border border-white/10 text-[11px] space-y-1.5",
-									children: [/* @__PURE__ */ jsxs("div", {
-										className: "flex items-start justify-between gap-2",
-										children: [/* @__PURE__ */ jsx("span", {
-											className: "text-slate-400 font-semibold uppercase tracking-wider shrink-0",
-											children: "DL No:"
-										}), /* @__PURE__ */ jsx("span", {
-											className: "text-white font-mono text-right leading-snug",
-											children: drugLicenseNo
-										})]
-									}), /* @__PURE__ */ jsxs("div", {
-										className: "flex items-center justify-between gap-2 border-t border-white/10 pt-1.5",
-										children: [/* @__PURE__ */ jsx("span", {
-											className: "text-slate-400 font-semibold uppercase tracking-wider shrink-0",
-											children: "GST No:"
-										}), /* @__PURE__ */ jsx("span", {
-											className: "text-amber-300 font-mono font-semibold",
-											children: gstNo
-										})]
-									})]
-								}),
-								/* @__PURE__ */ jsxs("div", {
-									className: "inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-900/80 border border-[#c59324]/30 text-xs",
-									children: [/* @__PURE__ */ jsx("span", {
-										className: "italic font-black text-amber-400",
-										children: "fssai"
-									}), /* @__PURE__ */ jsxs("span", {
-										className: "text-slate-400 text-[11px]",
-										children: ["Lic. No. ", /* @__PURE__ */ jsx("strong", {
-											className: "text-amber-200 font-mono font-semibold",
-											children: fssaiLicNo
-										})]
-									})]
+									className: "pt-2 border-t border-white/10 text-xs space-y-1.5",
+									children: [
+										/* @__PURE__ */ jsxs("p", {
+											className: "text-amber-300 font-medium flex items-center gap-1.5",
+											children: [/* @__PURE__ */ jsx(ShieldCheck, { className: "w-3.5 h-3.5 text-amber-400 shrink-0" }), /* @__PURE__ */ jsxs("span", { children: [isoCertification, " • WHO-GMP Partnered"] })]
+										}),
+										/* @__PURE__ */ jsxs("p", {
+											className: "text-slate-300 text-[11px]",
+											children: [
+												/* @__PURE__ */ jsx("span", {
+													className: "text-slate-400 font-semibold uppercase tracking-wider",
+													children: "DL No:"
+												}),
+												" ",
+												/* @__PURE__ */ jsx("span", {
+													className: "font-mono text-white",
+													children: drugLicenseNo
+												})
+											]
+										}),
+										/* @__PURE__ */ jsxs("p", {
+											className: "text-slate-300 text-[11px]",
+											children: [
+												/* @__PURE__ */ jsx("span", {
+													className: "text-slate-400 font-semibold uppercase tracking-wider",
+													children: "GST No:"
+												}),
+												" ",
+												/* @__PURE__ */ jsx("span", {
+													className: "font-mono text-amber-300 font-semibold",
+													children: gstNo
+												})
+											]
+										}),
+										/* @__PURE__ */ jsxs("p", {
+											className: "text-slate-300 text-[11px]",
+											children: [
+												/* @__PURE__ */ jsx("span", {
+													className: "italic font-black text-amber-400",
+													children: "fssai"
+												}),
+												" ",
+												/* @__PURE__ */ jsx("span", {
+													className: "text-slate-400",
+													children: "Lic. No."
+												}),
+												" ",
+												/* @__PURE__ */ jsx("span", {
+													className: "font-mono text-amber-200 font-semibold",
+													children: fssaiLicNo
+												})
+											]
+										})
+									]
 								})
 							]
 						}),
@@ -18856,14 +18918,14 @@ function Footer({ companyData, categories = [], onOpenEnquiryModal }) {
 									]
 								}),
 								/* @__PURE__ */ jsxs("div", {
-									className: "pt-2 border-t border-white/10 space-y-2",
+									className: "pt-3 border-t border-white/10 space-y-2.5",
 									children: [
 										/* @__PURE__ */ jsx("span", {
 											className: "text-[11px] font-semibold text-slate-400 block uppercase tracking-wider",
 											children: "Manufacturing Partners:"
 										}),
 										/* @__PURE__ */ jsxs("div", {
-											className: "p-2.5 rounded-lg bg-white/5 border border-white/10 space-y-1",
+											className: "space-y-0.5",
 											children: [/* @__PURE__ */ jsxs("div", {
 												className: "flex items-center gap-2",
 												children: [/* @__PURE__ */ jsx("span", {
@@ -18878,20 +18940,20 @@ function Footer({ companyData, categories = [], onOpenEnquiryModal }) {
 													children: "Akums Drugs & Pharmaceuticals Ltd."
 												})]
 											}), /* @__PURE__ */ jsx("p", {
-												className: "text-[10px] text-amber-300/80 pl-1",
+												className: "text-[10px] text-amber-300/80",
 												children: "Pure & Cure Healthcare (Haridwar & Baddi Units)"
 											})]
 										}),
 										/* @__PURE__ */ jsxs("div", {
-											className: "p-2.5 rounded-lg bg-white/5 border border-white/10 space-y-1",
+											className: "space-y-0.5",
 											children: [/* @__PURE__ */ jsxs("div", {
 												className: "flex items-center gap-2",
-												children: [/* @__PURE__ */ jsx("div", { className: "w-2 h-2 rounded-full bg-[#dfad36] shrink-0" }), /* @__PURE__ */ jsx("span", {
+												children: [/* @__PURE__ */ jsx("div", { className: "w-1.5 h-1.5 rounded-full bg-[#dfad36] shrink-0" }), /* @__PURE__ */ jsx("span", {
 													className: "text-xs font-semibold text-white",
 													children: "Walpar Wellness Pvt. Ltd."
 												})]
 											}), /* @__PURE__ */ jsx("p", {
-												className: "text-[10px] text-amber-300/80 pl-1",
+												className: "text-[10px] text-amber-300/80",
 												children: "WHO-GMP & ISO 9001:2015 (Khatraj, Gujarat)"
 											})]
 										})
@@ -19003,6 +19065,7 @@ function EnquiryModal({ isOpen, onClose, initialProduct = null }) {
 	const { data, setData, post, processing, errors, reset, clearErrors } = useForm({
 		name: "",
 		email: "",
+		phone: "",
 		organization: "",
 		country: "",
 		inquiry_type: initialProduct ? "Product Formulation Enquiry" : "Commercial Partnership",
@@ -19043,34 +19106,37 @@ function EnquiryModal({ isOpen, onClose, initialProduct = null }) {
 	};
 	return /* @__PURE__ */ jsx("div", {
 		className: "fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200",
+		onClick: handleResetAndClose,
 		children: /* @__PURE__ */ jsxs("div", {
-			className: "bg-white rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 relative",
+			className: "bg-white rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200 relative",
 			role: "dialog",
 			"aria-modal": "true",
+			onClick: (e) => e.stopPropagation(),
 			children: [/* @__PURE__ */ jsxs("div", {
-				className: "p-6 sm:p-7 bg-gradient-to-r from-[#0c2340] via-[#07172b] to-[#0c2340] text-white rounded-t-3xl relative border-b border-[#c59324]/20",
+				className: "shrink-0 p-5 sm:p-6 bg-gradient-to-r from-[#0c2340] via-[#07172b] to-[#0c2340] text-white relative border-b border-[#c59324]/25",
 				children: [
 					/* @__PURE__ */ jsx("button", {
+						type: "button",
 						onClick: handleResetAndClose,
-						className: "absolute top-6 right-6 p-2 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer",
+						className: "absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer",
 						"aria-label": "Close modal",
 						children: /* @__PURE__ */ jsx(X, { className: "w-5 h-5" })
 					}),
 					/* @__PURE__ */ jsx("span", {
-						className: "text-[11px] font-mono tracking-wider uppercase text-[#dfad36] font-semibold",
+						className: "text-[10px] font-mono tracking-wider uppercase text-[#dfad36] font-semibold",
 						children: "Institutional & Distributor Desk"
 					}),
 					/* @__PURE__ */ jsx("h3", {
-						className: "text-xl sm:text-2xl font-bold text-white mt-1",
+						className: "text-lg sm:text-2xl font-bold text-white mt-0.5 pr-8",
 						children: brandName ? `Inquire: ${brandName}` : "Pharmaceutical Business Enquiry"
 					}),
 					/* @__PURE__ */ jsx("p", {
 						className: "text-xs text-slate-300 mt-1",
-						children: "Connect with our regulatory affairs and commercial distribution team."
+						children: "Connect with our commercial & distribution team."
 					})
 				]
 			}), /* @__PURE__ */ jsx("div", {
-				className: "p-6 sm:p-7",
+				className: "flex-1 overflow-y-auto p-5 sm:p-6",
 				children: isSuccess ? /* @__PURE__ */ jsxs("div", {
 					className: "py-8 text-center space-y-4",
 					children: [
@@ -19115,8 +19181,8 @@ function EnquiryModal({ isOpen, onClose, initialProduct = null }) {
 										setData("name", e.target.value);
 										if (errors.name) clearErrors("name");
 									},
-									placeholder: "e.g. Dr. Robert Chen",
-									className: `w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border transition-colors outline-none ${errors.name ? "border-rose-400 bg-rose-50/40 text-rose-900 focus:ring-2 focus:ring-rose-500" : "border-slate-300 focus:ring-2 focus:ring-teal-600 text-slate-900"}`
+									placeholder: "e.g. Dr. Rajesh Sharma",
+									className: `w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border transition-colors outline-none ${errors.name ? "border-rose-400 bg-rose-50/40 text-rose-900 focus:ring-2 focus:ring-rose-500" : "border-slate-300 focus:border-[#c59324] focus:ring-2 focus:ring-[#c59324]/20 text-slate-900"}`
 								}),
 								errors.name && /* @__PURE__ */ jsxs("p", {
 									className: "text-[11px] text-rose-600 flex items-center gap-1 font-medium mt-1",
@@ -19136,7 +19202,7 @@ function EnquiryModal({ isOpen, onClose, initialProduct = null }) {
 										if (errors.email) clearErrors("email");
 									},
 									placeholder: "name@company.com",
-									className: `w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border transition-colors outline-none ${errors.email ? "border-rose-400 bg-rose-50/40 text-rose-900 focus:ring-2 focus:ring-rose-500" : "border-slate-300 focus:ring-2 focus:ring-teal-600 text-slate-900"}`
+									className: `w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border transition-colors outline-none ${errors.email ? "border-rose-400 bg-rose-50/40 text-rose-900 focus:ring-2 focus:ring-rose-500" : "border-slate-300 focus:border-[#c59324] focus:ring-2 focus:ring-[#c59324]/20 text-slate-900"}`
 								}),
 								errors.email && /* @__PURE__ */ jsxs("p", {
 									className: "text-[11px] text-rose-600 flex items-center gap-1 font-medium mt-1",
@@ -19146,30 +19212,23 @@ function EnquiryModal({ isOpen, onClose, initialProduct = null }) {
 						}),
 						/* @__PURE__ */ jsxs("div", {
 							className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
-							children: [/* @__PURE__ */ jsxs("div", { children: [
+							children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
+								className: "block text-xs font-semibold text-slate-700 mb-1",
+								children: "Phone / WhatsApp"
+							}), /* @__PURE__ */ jsx("input", {
+								type: "tel",
+								name: "phone",
+								value: data.phone,
+								onChange: (e) => {
+									setData("phone", e.target.value);
+									if (errors.phone) clearErrors("phone");
+								},
+								placeholder: "+91 98765 43210",
+								className: "w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border border-slate-300 focus:border-[#c59324] focus:ring-2 focus:ring-[#c59324]/20 text-slate-900 transition-colors outline-none"
+							})] }), /* @__PURE__ */ jsxs("div", { children: [
 								/* @__PURE__ */ jsx("label", {
 									className: "block text-xs font-semibold text-slate-700 mb-1",
-									children: "Organization / Institution"
-								}),
-								/* @__PURE__ */ jsx("input", {
-									type: "text",
-									name: "organization",
-									value: data.organization,
-									onChange: (e) => {
-										setData("organization", e.target.value);
-										if (errors.organization || errors.company) clearErrors("organization", "company");
-									},
-									placeholder: "Hospital, Distributor or Agency",
-									className: `w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border transition-colors outline-none ${errors.organization || errors.company ? "border-rose-400 bg-rose-50/40 text-rose-900 focus:ring-2 focus:ring-rose-500" : "border-slate-300 focus:ring-2 focus:ring-teal-600 text-slate-900"}`
-								}),
-								(errors.organization || errors.company) && /* @__PURE__ */ jsxs("p", {
-									className: "text-[11px] text-rose-600 flex items-center gap-1 font-medium mt-1",
-									children: [/* @__PURE__ */ jsx(AlertCircle, { className: "w-3.5 h-3.5 shrink-0" }), errors.organization || errors.company]
-								})
-							] }), /* @__PURE__ */ jsxs("div", { children: [
-								/* @__PURE__ */ jsx("label", {
-									className: "block text-xs font-semibold text-slate-700 mb-1",
-									children: "Country / Market"
+									children: "City / State"
 								}),
 								/* @__PURE__ */ jsx("input", {
 									type: "text",
@@ -19179,8 +19238,8 @@ function EnquiryModal({ isOpen, onClose, initialProduct = null }) {
 										setData("country", e.target.value);
 										if (errors.country) clearErrors("country");
 									},
-									placeholder: "e.g. Germany, UAE, Canada",
-									className: `w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border transition-colors outline-none ${errors.country ? "border-rose-400 bg-rose-50/40 text-rose-900 focus:ring-2 focus:ring-rose-500" : "border-slate-300 focus:ring-2 focus:ring-teal-600 text-slate-900"}`
+									placeholder: "e.g. Patna, Bihar / New Delhi",
+									className: `w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border transition-colors outline-none ${errors.country ? "border-rose-400 bg-rose-50/40 text-rose-900 focus:ring-2 focus:ring-rose-500" : "border-slate-300 focus:border-[#c59324] focus:ring-2 focus:ring-[#c59324]/20 text-slate-900"}`
 								}),
 								errors.country && /* @__PURE__ */ jsxs("p", {
 									className: "text-[11px] text-rose-600 flex items-center gap-1 font-medium mt-1",
@@ -19188,37 +19247,49 @@ function EnquiryModal({ isOpen, onClose, initialProduct = null }) {
 								})
 							] })]
 						}),
-						/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-							className: "block text-xs font-semibold text-slate-700 mb-1",
-							children: "Enquiry Category"
-						}), /* @__PURE__ */ jsxs("select", {
-							name: "inquiry_type",
-							value: data.inquiry_type,
-							onChange: (e) => setData("inquiry_type", e.target.value),
-							className: "w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-600 text-slate-900 text-xs sm:text-sm bg-white",
-							children: [
-								/* @__PURE__ */ jsx("option", {
-									value: "Commercial Partnership",
-									children: "Distribution & Licensing Partnership"
-								}),
-								/* @__PURE__ */ jsx("option", {
-									value: "Product Formulation Enquiry",
-									children: "Finished Formulation Specifications"
-								}),
-								/* @__PURE__ */ jsx("option", {
-									value: "Contract Manufacturing",
-									children: "Contract Formulation & Packaging"
-								}),
-								/* @__PURE__ */ jsx("option", {
-									value: "Hospital & Tender Supply",
-									children: "Institutional / Hospital Tender Supply"
-								}),
-								/* @__PURE__ */ jsx("option", {
-									value: "General Corporate",
-									children: "General Corporate Communications"
-								})
-							]
-						})] }),
+						/* @__PURE__ */ jsxs("div", {
+							className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
+							children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
+								className: "block text-xs font-semibold text-slate-700 mb-1",
+								children: "Organization / Hospital / Distributor"
+							}), /* @__PURE__ */ jsx("input", {
+								type: "text",
+								name: "organization",
+								value: data.organization,
+								onChange: (e) => {
+									setData("organization", e.target.value);
+									if (errors.organization || errors.company) clearErrors("organization", "company");
+								},
+								placeholder: "Hospital, Pharmacy or Distributor",
+								className: `w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border transition-colors outline-none ${errors.organization || errors.company ? "border-rose-400 bg-rose-50/40 text-rose-900 focus:ring-2 focus:ring-rose-500" : "border-slate-300 focus:border-[#c59324] focus:ring-2 focus:ring-[#c59324]/20 text-slate-900"}`
+							})] }), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
+								className: "block text-xs font-semibold text-slate-700 mb-1",
+								children: "Enquiry Category"
+							}), /* @__PURE__ */ jsxs("select", {
+								name: "inquiry_type",
+								value: data.inquiry_type,
+								onChange: (e) => setData("inquiry_type", e.target.value),
+								className: "w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#c59324] focus:ring-2 focus:ring-[#c59324]/20 text-slate-900 text-xs sm:text-sm bg-white",
+								children: [
+									/* @__PURE__ */ jsx("option", {
+										value: "Commercial Partnership",
+										children: "PCD Franchise / Distributorship"
+									}),
+									/* @__PURE__ */ jsx("option", {
+										value: "Product Formulation Enquiry",
+										children: "Product Dossier & Quote"
+									}),
+									/* @__PURE__ */ jsx("option", {
+										value: "Hospital & Tender Supply",
+										children: "Hospital / Institutional Supply"
+									}),
+									/* @__PURE__ */ jsx("option", {
+										value: "General Corporate",
+										children: "General Corporate Enquiry"
+									})
+								]
+							})] })]
+						}),
 						data.product_name && /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
 							className: "block text-xs font-semibold text-slate-700 mb-1",
 							children: "Referenced Formulation"
@@ -19241,8 +19312,8 @@ function EnquiryModal({ isOpen, onClose, initialProduct = null }) {
 									setData("message", e.target.value);
 									if (errors.message) clearErrors("message");
 								},
-								placeholder: "Specify target volume, registration dossier requirement, or destination market...",
-								className: `w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border transition-colors outline-none resize-none ${errors.message ? "border-rose-400 bg-rose-50/40 text-rose-900 focus:ring-2 focus:ring-rose-500" : "border-slate-300 focus:ring-2 focus:ring-teal-600 text-slate-900"}`
+								placeholder: "Specify product requirement, expected quantity, or territory...",
+								className: `w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border transition-colors outline-none resize-none ${errors.message ? "border-rose-400 bg-rose-50/40 text-rose-900 focus:ring-2 focus:ring-rose-500" : "border-slate-300 focus:border-[#c59324] focus:ring-2 focus:ring-[#c59324]/20 text-slate-900"}`
 							}),
 							errors.message && /* @__PURE__ */ jsxs("p", {
 								className: "text-[11px] text-rose-600 flex items-center gap-1 font-medium mt-1",
@@ -21810,6 +21881,10 @@ function HomePage({ featuredProducts = [], categories = [], company = null }) {
 					products,
 					onOpenEnquiryModal: () => setIsEnquiryModalOpen(true)
 				}),
+				/* @__PURE__ */ jsx("section", {
+					className: "py-10 sm:py-14 bg-white border-b border-slate-100",
+					children: /* @__PURE__ */ jsx(Container, { children: /* @__PURE__ */ jsx(ManufacturerTrustProof, {}) })
+				}),
 				/* @__PURE__ */ jsx(CompanyIntroSection, {}),
 				/* @__PURE__ */ jsx(ExcellenceStatsSection, {}),
 				/* @__PURE__ */ jsx(ScienceIntoSmilesSection, {}),
@@ -22130,127 +22205,6 @@ function PrivacyPolicyPage({ company }) {
 	});
 }
 //#endregion
-//#region resources/js/components/common/ManufacturerTrustProof.jsx
-var PROOF_ITEMS = [
-	{
-		brand: "Dr. Reddy's",
-		product: "Zovanta-DSR",
-		image: "/images/trust_dr_reddys_akums.jpg?v=2",
-		plant: "Pure & Cure Healthcare Pvt. Ltd. (Akums Group), Haridwar"
-	},
-	{
-		brand: "Macleods",
-		product: "Macleods Pharmaceuticals",
-		image: "/images/trust_macleods_akums.jpg?v=2",
-		plant: "Pure & Cure Healthcare Pvt. Ltd. (Akums Group), Haridwar"
-	},
-	{
-		brand: "INTAS",
-		product: "Gabapin NT 300",
-		image: "/images/trust_intas_akums.jpg?v=2",
-		plant: "Pure & Cure Healthcare Pvt. Ltd. (Akums Group), Haridwar"
-	}
-];
-function ManufacturerTrustProof() {
-	const [lightboxItem, setLightboxItem] = useState(null);
-	return /* @__PURE__ */ jsxs("section", {
-		className: "border-t border-slate-100 pt-8 mt-8",
-		children: [/* @__PURE__ */ jsxs("div", {
-			className: "rounded-3xl bg-gradient-to-br from-[#0c2340] via-[#091c34] to-[#061324] p-4 sm:p-6 text-white border border-[#c59324]/30 shadow-xl",
-			children: [/* @__PURE__ */ jsxs("div", {
-				className: "flex flex-wrap items-center justify-between gap-3 mb-4 sm:mb-5",
-				children: [/* @__PURE__ */ jsx("h3", {
-					className: "text-base sm:text-xl font-bold tracking-tight text-white",
-					children: "Same Manufacturer as India's Top Brands"
-				}), /* @__PURE__ */ jsxs("div", {
-					className: "inline-flex items-center gap-2 bg-white/10 border border-white/15 rounded-xl px-2.5 py-1.5",
-					children: [/* @__PURE__ */ jsx("div", {
-						className: "bg-white rounded-md p-1 shrink-0",
-						children: /* @__PURE__ */ jsx("img", {
-							src: "/images/akums_logo.png",
-							alt: "Akums",
-							className: "h-5 w-auto object-contain"
-						})
-					}), /* @__PURE__ */ jsx("span", {
-						className: "text-[11px] font-bold text-[#dfad36]",
-						children: "Akums • Pure & Cure"
-					})]
-				})]
-			}), /* @__PURE__ */ jsx("div", {
-				className: "flex md:grid md:grid-cols-3 gap-3.5 sm:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-1 md:pb-0",
-				children: PROOF_ITEMS.map((item, idx) => /* @__PURE__ */ jsxs("button", {
-					type: "button",
-					onClick: () => setLightboxItem(item),
-					className: "group w-[80vw] sm:w-[60vw] md:w-auto shrink-0 snap-center text-left rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 hover:border-[#dfad36]/60 overflow-hidden transition-all duration-300 flex flex-col cursor-pointer",
-					children: [/* @__PURE__ */ jsxs("div", {
-						className: "relative aspect-[4/3] w-full overflow-hidden bg-slate-900",
-						children: [/* @__PURE__ */ jsx("img", {
-							src: item.image,
-							alt: `${item.brand} manufactured by Pure & Cure Healthcare (Akums)`,
-							loading: "lazy",
-							className: "w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-						}), /* @__PURE__ */ jsxs("span", {
-							className: "absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/70 text-white text-[10px] font-semibold backdrop-blur-xs",
-							children: [/* @__PURE__ */ jsx(ZoomIn, { className: "w-3 h-3 text-[#dfad36]" }), /* @__PURE__ */ jsx("span", { children: "Zoom" })]
-						})]
-					}), /* @__PURE__ */ jsx("div", {
-						className: "px-3.5 py-2.5 flex items-center justify-between gap-2",
-						children: /* @__PURE__ */ jsxs("span", {
-							className: "text-xs sm:text-sm font-bold text-white group-hover:text-[#dfad36] transition-colors truncate",
-							children: [
-								item.brand,
-								" ",
-								/* @__PURE__ */ jsxs("span", {
-									className: "text-slate-400 font-normal",
-									children: ["• ", item.product]
-								})
-							]
-						})
-					})]
-				}, idx))
-			})]
-		}), lightboxItem && /* @__PURE__ */ jsx("div", {
-			className: "fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4",
-			onClick: () => setLightboxItem(null),
-			children: /* @__PURE__ */ jsxs("div", {
-				className: "relative max-w-3xl w-full bg-[#0c2340] rounded-2xl overflow-hidden border border-[#dfad36]/40 shadow-2xl",
-				onClick: (e) => e.stopPropagation(),
-				children: [
-					/* @__PURE__ */ jsxs("div", {
-						className: "flex items-center justify-between px-4 py-3 border-b border-white/10",
-						children: [/* @__PURE__ */ jsxs("h4", {
-							className: "text-sm font-bold text-white",
-							children: [
-								lightboxItem.brand,
-								" — ",
-								lightboxItem.product
-							]
-						}), /* @__PURE__ */ jsx("button", {
-							type: "button",
-							onClick: () => setLightboxItem(null),
-							className: "p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white cursor-pointer",
-							"aria-label": "Close zoom preview",
-							children: /* @__PURE__ */ jsx(X, { className: "w-4 h-4" })
-						})]
-					}),
-					/* @__PURE__ */ jsx("div", {
-						className: "bg-black flex items-center justify-center",
-						children: /* @__PURE__ */ jsx("img", {
-							src: lightboxItem.image,
-							alt: lightboxItem.brand,
-							className: "w-full max-h-[75vh] object-contain"
-						})
-					}),
-					/* @__PURE__ */ jsxs("div", {
-						className: "px-4 py-2.5 bg-[#071527] text-xs text-slate-300 flex items-center gap-2",
-						children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-4 h-4 text-emerald-400 shrink-0" }), /* @__PURE__ */ jsx("span", { children: lightboxItem.plant })]
-					})
-				]
-			})
-		})]
-	});
-}
-//#endregion
 //#region resources/js/Pages/public/ProductDetailsPage.jsx
 var ProductDetailsPage_exports = /* @__PURE__ */ __exportAll({ default: () => ProductDetailsPage });
 function ProductDetailsPage({ product, relatedProducts: initialRelated = [], categories = [] }) {
@@ -22260,7 +22214,7 @@ function ProductDetailsPage({ product, relatedProducts: initialRelated = [], cat
 	const [isImageHovered, setIsImageHovered] = useState(false);
 	const brandName = product?.brandName || product?.brand_name || "Pharmaceutical Formulation";
 	const genericName = product?.genericName || product?.generic_name || "";
-	const productCode = product?.productCode || product?.product_code || "";
+	product?.productCode || product?.product_code;
 	const dosageForm = product?.dosageForm || product?.dosage_form || "Finished Formulation";
 	const strength = product?.strength || "Clinical Strength";
 	product?.packSize || product?.pack_size;
@@ -22397,47 +22351,27 @@ function ProductDetailsPage({ product, relatedProducts: initialRelated = [], cat
 					className: "grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start mb-6",
 					children: [/* @__PURE__ */ jsxs("div", {
 						className: "lg:col-span-5 space-y-2.5",
-						children: [/* @__PURE__ */ jsxs("div", {
-							className: "bg-slate-50/70 rounded-2xl relative aspect-[4/3] overflow-hidden group border border-slate-200/80 p-3 flex items-center justify-center",
+						children: [/* @__PURE__ */ jsx("div", {
+							className: "bg-white rounded-2xl relative aspect-[4/3] overflow-hidden group border border-slate-100 p-4 flex items-center justify-center",
 							onMouseEnter: () => setIsImageHovered(true),
 							onMouseLeave: () => setIsImageHovered(false),
-							children: [
-								/* @__PURE__ */ jsxs("div", {
-									className: "absolute top-2.5 left-2.5 z-10 flex flex-wrap items-center gap-1 max-w-[70%]",
-									children: [dosageForm && /* @__PURE__ */ jsx("span", {
-										className: "px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-[#0c2340] text-white shadow-xs",
-										children: dosageForm
-									}), prescriptionType && /* @__PURE__ */ jsx("span", {
-										className: "px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider bg-white/95 text-slate-700 border border-slate-200 shadow-xs",
-										children: prescriptionType
-									})]
-								}),
-								/* @__PURE__ */ jsx("button", {
-									type: "button",
-									onClick: handleShare,
-									className: "absolute top-2.5 right-2.5 z-10 p-2 rounded-full bg-white/90 hover:bg-white text-slate-500 hover:text-[#c59324] transition-colors cursor-pointer border border-slate-200 shadow-xs",
-									title: "Share Formulation",
-									"aria-label": "Share Formulation",
-									children: copiedLink ? /* @__PURE__ */ jsx(Check, { className: "w-4 h-4 text-[#c59324]" }) : /* @__PURE__ */ jsx(Share2, { className: "w-4 h-4" })
-								}),
-								images.length > 0 ? /* @__PURE__ */ jsx("img", {
-									src: images[selectedImageIndex],
-									alt: brandName,
-									className: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-105",
-									onError: (e) => {
-										e.currentTarget.style.display = "none";
-									}
-								}) : /* @__PURE__ */ jsxs("div", {
-									className: "w-full h-full flex flex-col items-center justify-center text-center p-6 space-y-2",
-									children: [/* @__PURE__ */ jsx("div", {
-										className: "w-14 h-14 rounded-2xl bg-amber-50 text-[#c59324] border border-amber-200/60 flex items-center justify-center",
-										children: /* @__PURE__ */ jsx(Pill, { className: "w-7 h-7 stroke-[1.8]" })
-									}), /* @__PURE__ */ jsx("span", {
-										className: "text-xs font-semibold text-slate-500",
-										children: "Finished Formulation"
-									})]
-								})
-							]
+							children: images.length > 0 ? /* @__PURE__ */ jsx("img", {
+								src: images[selectedImageIndex],
+								alt: brandName,
+								className: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-105",
+								onError: (e) => {
+									e.currentTarget.style.display = "none";
+								}
+							}) : /* @__PURE__ */ jsxs("div", {
+								className: "w-full h-full flex flex-col items-center justify-center text-center p-6 space-y-2",
+								children: [/* @__PURE__ */ jsx("div", {
+									className: "w-14 h-14 rounded-2xl bg-amber-50 text-[#c59324] border border-amber-200/60 flex items-center justify-center",
+									children: /* @__PURE__ */ jsx(Pill, { className: "w-7 h-7 stroke-[1.8]" })
+								}), /* @__PURE__ */ jsx("span", {
+									className: "text-xs font-semibold text-slate-500",
+									children: "Finished Formulation"
+								})]
+							})
 						}), images.length > 1 && /* @__PURE__ */ jsx("div", {
 							className: "flex items-center gap-2 overflow-x-auto py-1 no-scrollbar",
 							children: images.map((imgUrl, idx) => /* @__PURE__ */ jsx("button", {
@@ -22455,62 +22389,48 @@ function ProductDetailsPage({ product, relatedProducts: initialRelated = [], cat
 						className: "lg:col-span-7 space-y-5",
 						children: [
 							/* @__PURE__ */ jsxs("div", { children: [
-								/* @__PURE__ */ jsxs("div", {
-									className: "flex items-center gap-2 flex-wrap mb-1.5",
-									children: [categoryName && /* @__PURE__ */ jsx("span", {
-										className: "text-[11px] font-bold uppercase tracking-wider text-[#c59324] bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200/60",
-										children: categoryName
-									}), productCode && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("span", {
-										className: "text-slate-300",
-										children: "•"
-									}), /* @__PURE__ */ jsxs("span", {
-										className: "text-[11px] font-mono text-slate-500",
-										children: ["Code: ", productCode]
-									})] })]
+								categoryName && /* @__PURE__ */ jsx("span", {
+									className: "text-[11px] font-bold uppercase tracking-widest text-[#c59324] block mb-1",
+									children: categoryName
 								}),
 								/* @__PURE__ */ jsx("h1", {
 									className: "text-2xl sm:text-3xl font-bold text-[#0c2340] tracking-tight leading-tight",
 									children: brandName
 								}),
-								genericName && /* @__PURE__ */ jsx("p", {
+								compositions.length > 0 ? /* @__PURE__ */ jsx("p", {
+									className: "text-xs sm:text-sm font-semibold text-slate-700 mt-1.5 leading-relaxed",
+									children: compositions.map((comp, idx) => /* @__PURE__ */ jsxs("span", { children: [
+										/* @__PURE__ */ jsx("span", { children: comp.ingredient_name || comp.ingredientName }),
+										" ",
+										/* @__PURE__ */ jsxs("span", {
+											className: "text-[#c59324] font-bold",
+											children: [comp.strength, comp.unit || "mg"]
+										}),
+										idx < compositions.length - 1 && /* @__PURE__ */ jsx("span", {
+											className: "text-slate-400 font-bold mx-1.5",
+											children: "+"
+										})
+									] }, idx))
+								}) : genericName && /* @__PURE__ */ jsx("p", {
 									className: "text-sm font-semibold text-slate-600 mt-1",
 									children: genericName
 								})
 							] }),
 							/* @__PURE__ */ jsxs("div", {
-								className: "grid grid-cols-2 sm:grid-cols-3 gap-3 py-3 border-y border-slate-100",
-								children: [
-									/* @__PURE__ */ jsxs("div", {
-										className: "bg-slate-50 rounded-xl p-2.5 border border-slate-100",
-										children: [/* @__PURE__ */ jsx("span", {
-											className: "text-[10px] uppercase font-bold text-slate-400 block tracking-wider",
-											children: "Dosage Form"
-										}), /* @__PURE__ */ jsx("span", {
-											className: "text-xs font-bold text-[#0c2340]",
-											children: dosageForm
-										})]
-									}),
-									/* @__PURE__ */ jsxs("div", {
-										className: "bg-slate-50 rounded-xl p-2.5 border border-slate-100",
-										children: [/* @__PURE__ */ jsx("span", {
-											className: "text-[10px] uppercase font-bold text-slate-400 block tracking-wider",
-											children: "Strength"
-										}), /* @__PURE__ */ jsx("span", {
-											className: "text-xs font-bold text-[#0c2340]",
-											children: strength
-										})]
-									}),
-									/* @__PURE__ */ jsxs("div", {
-										className: "bg-slate-50 rounded-xl p-2.5 col-span-2 sm:col-span-1 border border-slate-100",
-										children: [/* @__PURE__ */ jsx("span", {
-											className: "text-[10px] uppercase font-bold text-slate-400 block tracking-wider",
-											children: "Prescription"
-										}), /* @__PURE__ */ jsx("span", {
-											className: "text-xs font-bold text-[#0c2340]",
-											children: prescriptionType
-										})]
-									})
-								]
+								className: "grid grid-cols-2 gap-4 py-3 border-y border-slate-100",
+								children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
+									className: "text-[10px] uppercase font-bold text-slate-400 block tracking-wider",
+									children: "Dosage Form"
+								}), /* @__PURE__ */ jsx("span", {
+									className: "text-xs sm:text-sm font-bold text-[#0c2340]",
+									children: dosageForm
+								})] }), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
+									className: "text-[10px] uppercase font-bold text-slate-400 block tracking-wider",
+									children: "Prescription"
+								}), /* @__PURE__ */ jsx("span", {
+									className: "text-xs sm:text-sm font-bold text-[#0c2340]",
+									children: prescriptionType
+								})] })]
 							}),
 							/* @__PURE__ */ jsxs("div", {
 								className: "flex items-center gap-3 pt-1",
@@ -22518,8 +22438,8 @@ function ProductDetailsPage({ product, relatedProducts: initialRelated = [], cat
 									variant: "primary",
 									size: "md",
 									onClick: () => setIsEnquiryOpen(true),
-									className: "bg-[#0c2340] hover:bg-[#c59324] text-white font-bold text-xs sm:text-sm py-2.5 px-6 rounded-xl shadow-md transition-colors cursor-pointer",
-									children: "Request Technical Dossier / Quote"
+									className: "bg-[#0c2340] hover:bg-[#c59324] text-white font-bold text-xs sm:text-sm py-2.5 px-6 rounded-xl shadow-sm transition-colors cursor-pointer",
+									children: "Enquiry Form"
 								}), /* @__PURE__ */ jsxs("button", {
 									type: "button",
 									onClick: handleShare,
@@ -22527,121 +22447,68 @@ function ProductDetailsPage({ product, relatedProducts: initialRelated = [], cat
 									children: [copiedLink ? /* @__PURE__ */ jsx(Check, { className: "w-3.5 h-3.5 text-[#c59324]" }) : /* @__PURE__ */ jsx(Share2, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ jsx("span", { children: copiedLink ? "Link Copied" : "Share" })]
 								})]
 							}),
-							compositions.length > 0 && /* @__PURE__ */ jsxs("div", {
-								className: "pt-2",
-								children: [/* @__PURE__ */ jsx("h3", {
-									className: "text-xs font-bold uppercase tracking-wider text-[#0c2340] mb-2",
-									children: "Active Pharmaceutical Ingredients (API)"
-								}), /* @__PURE__ */ jsx("div", {
-									className: "border border-slate-100 rounded-xl overflow-hidden divide-y divide-slate-100 bg-white",
-									children: compositions.map((comp, idx) => /* @__PURE__ */ jsxs("div", {
-										className: "flex items-center justify-between px-3.5 py-2 text-xs",
-										children: [/* @__PURE__ */ jsx("span", {
-											className: "font-semibold text-slate-800",
-											children: comp.ingredient_name || comp.ingredientName
-										}), /* @__PURE__ */ jsxs("span", {
-											className: "font-mono text-[#c59324] font-bold",
-											children: [
-												comp.strength,
-												" ",
-												comp.unit || "mg"
-											]
-										})]
-									}, idx))
-								})]
-							}),
 							/* @__PURE__ */ jsxs("div", {
-								className: "p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 text-xs space-y-2.5",
-								children: [/* @__PURE__ */ jsxs("div", {
-									className: "flex items-start justify-between gap-2",
+								className: "pt-3 border-t border-slate-100 text-xs space-y-1",
+								children: [/* @__PURE__ */ jsxs("p", {
+									className: "text-slate-600",
 									children: [/* @__PURE__ */ jsx("span", {
-										className: "font-bold text-[#0c2340] text-[11px] uppercase tracking-wider shrink-0 mt-0.5",
+										className: "font-bold text-[#0c2340]",
 										children: "Marketed By:"
-									}), /* @__PURE__ */ jsx("span", {
-										className: "font-semibold text-slate-800 text-right",
-										children: "Ciplon Pharma Private Limited (ISO 9001:2015)"
-									})]
-								}), /* @__PURE__ */ jsxs("div", {
-									className: "border-t border-slate-200/70 pt-2 space-y-1.5",
+									}), " Ciplon Pharma Private Limited (ISO 9001:2015)"]
+								}), /* @__PURE__ */ jsxs("p", {
+									className: "text-slate-600",
 									children: [/* @__PURE__ */ jsx("span", {
-										className: "font-bold text-[#c59324] text-[11px] uppercase tracking-wider block",
-										children: "Authorized Manufacturing Partners:"
-									}), /* @__PURE__ */ jsxs("div", {
-										className: "space-y-1 text-slate-600 pl-2 border-l-2 border-[#c59324]/40",
-										children: [/* @__PURE__ */ jsxs("p", {
-											className: "font-medium text-slate-800",
-											children: ["1. Akums Drugs & Pharmaceuticals Ltd. ", /* @__PURE__ */ jsx("span", {
-												className: "text-[10px] text-slate-500 font-normal",
-												children: "(Pure & Cure Healthcare — Haridwar & Baddi)"
-											})]
-										}), /* @__PURE__ */ jsxs("p", {
-											className: "font-medium text-slate-800",
-											children: ["2. Walpar Wellness Pvt. Ltd. ", /* @__PURE__ */ jsx("span", {
-												className: "text-[10px] text-slate-500 font-normal",
-												children: "(WHO-GMP & ISO 9001:2015 — Khatraj, Gujarat)"
-											})]
-										})]
-									})]
-								})]
-							})
-						]
-					})]
-				}),
-				/* @__PURE__ */ jsxs("div", {
-					className: "border-t border-slate-100 pt-6 mt-6 space-y-6",
-					children: [description && /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("h3", {
-						className: "text-sm font-bold text-slate-900 mb-2",
-						children: "Description & Clinical Overview"
-					}), /* @__PURE__ */ jsx("p", {
-						className: "text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line",
-						children: description
-					})] }), /* @__PURE__ */ jsxs("div", {
-						className: "grid grid-cols-1 md:grid-cols-2 gap-4",
-						children: [
-							indications && /* @__PURE__ */ jsxs("div", {
-								className: "bg-slate-50/70 rounded-2xl p-4 border border-slate-100",
-								children: [/* @__PURE__ */ jsxs("h4", {
-									className: "text-xs font-bold uppercase tracking-wider text-[#0c2340] mb-1.5 flex items-center gap-1.5",
-									children: [/* @__PURE__ */ jsx(Activity, { className: "w-3.5 h-3.5 text-[#c59324]" }), /* @__PURE__ */ jsx("span", { children: "Indications" })]
-								}), /* @__PURE__ */ jsx("p", {
-									className: "text-xs text-slate-600 leading-relaxed",
-									children: indications
-								})]
-							}),
-							directions && /* @__PURE__ */ jsxs("div", {
-								className: "bg-slate-50/70 rounded-2xl p-4 border border-slate-100",
-								children: [/* @__PURE__ */ jsxs("h4", {
-									className: "text-xs font-bold uppercase tracking-wider text-[#0c2340] mb-1.5 flex items-center gap-1.5",
-									children: [/* @__PURE__ */ jsx(Clock, { className: "w-3.5 h-3.5 text-[#c59324]" }), /* @__PURE__ */ jsx("span", { children: "Dosage & Administration" })]
-								}), /* @__PURE__ */ jsx("p", {
-									className: "text-xs text-slate-600 leading-relaxed",
-									children: directions
-								})]
-							}),
-							precautions && /* @__PURE__ */ jsxs("div", {
-								className: "bg-slate-50/70 rounded-2xl p-4 border border-slate-100",
-								children: [/* @__PURE__ */ jsxs("h4", {
-									className: "text-xs font-bold uppercase tracking-wider text-[#0c2340] mb-1.5 flex items-center gap-1.5",
-									children: [/* @__PURE__ */ jsx(AlertCircle, { className: "w-3.5 h-3.5 text-[#c59324]" }), /* @__PURE__ */ jsx("span", { children: "Precautions & Warnings" })]
-								}), /* @__PURE__ */ jsx("p", {
-									className: "text-xs text-slate-600 leading-relaxed",
-									children: precautions
-								})]
-							}),
-							storage && /* @__PURE__ */ jsxs("div", {
-								className: "bg-slate-50/70 rounded-2xl p-4 border border-slate-100",
-								children: [/* @__PURE__ */ jsxs("h4", {
-									className: "text-xs font-bold uppercase tracking-wider text-[#0c2340] mb-1.5 flex items-center gap-1.5",
-									children: [/* @__PURE__ */ jsx(Thermometer, { className: "w-3.5 h-3.5 text-[#c59324]" }), /* @__PURE__ */ jsx("span", { children: "Storage Requirements" })]
-								}), /* @__PURE__ */ jsx("p", {
-									className: "text-xs text-slate-600 leading-relaxed",
-									children: storage
+										className: "font-bold text-[#c59324]",
+										children: "Mfg Partners:"
+									}), " Akums Drugs (Pure & Cure) • Walpar Wellness"]
 								})]
 							})
 						]
 					})]
 				}),
 				/* @__PURE__ */ jsx(ManufacturerTrustProof, {}),
+				/* @__PURE__ */ jsxs("div", {
+					className: "border-t border-slate-100 pt-6 mt-6 space-y-6",
+					children: [description && /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("h3", {
+						className: "text-sm font-bold text-[#0c2340] mb-1.5",
+						children: "Description & Clinical Overview"
+					}), /* @__PURE__ */ jsx("p", {
+						className: "text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line",
+						children: description
+					})] }), /* @__PURE__ */ jsxs("div", {
+						className: "grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5 pt-4 border-t border-slate-100",
+						children: [
+							indications && /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("h4", {
+								className: "text-xs font-bold uppercase tracking-wider text-[#0c2340] mb-1 flex items-center gap-1.5",
+								children: [/* @__PURE__ */ jsx(Activity, { className: "w-3.5 h-3.5 text-[#c59324]" }), /* @__PURE__ */ jsx("span", { children: "Indications" })]
+							}), /* @__PURE__ */ jsx("p", {
+								className: "text-xs text-slate-600 leading-relaxed",
+								children: indications
+							})] }),
+							directions && /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("h4", {
+								className: "text-xs font-bold uppercase tracking-wider text-[#0c2340] mb-1 flex items-center gap-1.5",
+								children: [/* @__PURE__ */ jsx(Clock, { className: "w-3.5 h-3.5 text-[#c59324]" }), /* @__PURE__ */ jsx("span", { children: "Dosage & Administration" })]
+							}), /* @__PURE__ */ jsx("p", {
+								className: "text-xs text-slate-600 leading-relaxed",
+								children: directions
+							})] }),
+							precautions && /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("h4", {
+								className: "text-xs font-bold uppercase tracking-wider text-[#0c2340] mb-1 flex items-center gap-1.5",
+								children: [/* @__PURE__ */ jsx(AlertCircle, { className: "w-3.5 h-3.5 text-[#c59324]" }), /* @__PURE__ */ jsx("span", { children: "Precautions & Warnings" })]
+							}), /* @__PURE__ */ jsx("p", {
+								className: "text-xs text-slate-600 leading-relaxed",
+								children: precautions
+							})] }),
+							storage && /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("h4", {
+								className: "text-xs font-bold uppercase tracking-wider text-[#0c2340] mb-1 flex items-center gap-1.5",
+								children: [/* @__PURE__ */ jsx(Thermometer, { className: "w-3.5 h-3.5 text-[#c59324]" }), /* @__PURE__ */ jsx("span", { children: "Storage Requirements" })]
+							}), /* @__PURE__ */ jsx("p", {
+								className: "text-xs text-slate-600 leading-relaxed",
+								children: storage
+							})] })
+						]
+					})]
+				}),
 				relatedProducts.length > 0 && /* @__PURE__ */ jsxs("div", {
 					className: "border-t border-slate-100 pt-8 mt-8",
 					children: [/* @__PURE__ */ jsxs("div", {

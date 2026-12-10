@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { router, usePage } from '@inertiajs/react';
 import PublicLayout from '../../layouts/PublicLayout';
 import SeoHead from '../../components/common/SeoHead';
+import Container from '../../components/common/Container';
+import ManufacturerTrustProof from '../../components/common/ManufacturerTrustProof';
 import IntasHeroBanner from '../../components/home/IntasHeroBanner';
 import CompanyIntroSection from '../../components/home/CompanyIntroSection';
 import ExcellenceStatsSection from '../../components/home/ExcellenceStatsSection';
@@ -77,6 +79,13 @@ export default function HomePage({ featuredProducts = [], categories = [], compa
           products={products}
           onOpenEnquiryModal={() => setIsEnquiryModalOpen(true)}
         />
+
+        {/* 2b. Verified Manufacturing Trust Proof (Same Manufacturer as Dr. Reddy's, Macleods, INTAS) */}
+        <section className="py-10 sm:py-14 bg-white border-b border-slate-100">
+          <Container>
+            <ManufacturerTrustProof />
+          </Container>
+        </section>
 
         {/* 3. Company Introduction ("CIPLON PHARMACEUTICALS LTD.") */}
         <CompanyIntroSection />

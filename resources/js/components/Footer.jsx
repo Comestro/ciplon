@@ -60,36 +60,25 @@ export default function Footer({ companyData, categories = [], onOpenEnquiryModa
                 </p>
               </div>
 
-              {/* Badges / Credentials */}
-              <div className="flex flex-wrap items-center gap-2 pt-1">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-medium text-amber-300">
-                  <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
-                  <span>{isoCertification}</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-medium text-emerald-300">
-                  <Award className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>WHO-GMP Partnered</span>
-                </span>
-              </div>
-
-              {/* Official Licensing & GST Details */}
-              <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-[11px] space-y-1.5">
-                <div className="flex items-start justify-between gap-2">
-                  <span className="text-slate-400 font-semibold uppercase tracking-wider shrink-0">DL No:</span>
-                  <span className="text-white font-mono text-right leading-snug">{drugLicenseNo}</span>
-                </div>
-                <div className="flex items-center justify-between gap-2 border-t border-white/10 pt-1.5">
-                  <span className="text-slate-400 font-semibold uppercase tracking-wider shrink-0">GST No:</span>
-                  <span className="text-amber-300 font-mono font-semibold">{gstNo}</span>
-                </div>
-              </div>
-
-              {/* FSSAI Badge */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-900/80 border border-[#c59324]/30 text-xs">
-                <span className="italic font-black text-amber-400">fssai</span>
-                <span className="text-slate-400 text-[11px]">
-                  Lic. No. <strong className="text-amber-200 font-mono font-semibold">{fssaiLicNo}</strong>
-                </span>
+              {/* Clean Flat Credentials & Licensing (Same Footer Background, No Cards) */}
+              <div className="pt-2 border-t border-white/10 text-xs space-y-1.5">
+                <p className="text-amber-300 font-medium flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  <span>{isoCertification} • WHO-GMP Partnered</span>
+                </p>
+                <p className="text-slate-300 text-[11px]">
+                  <span className="text-slate-400 font-semibold uppercase tracking-wider">DL No:</span>{' '}
+                  <span className="font-mono text-white">{drugLicenseNo}</span>
+                </p>
+                <p className="text-slate-300 text-[11px]">
+                  <span className="text-slate-400 font-semibold uppercase tracking-wider">GST No:</span>{' '}
+                  <span className="font-mono text-amber-300 font-semibold">{gstNo}</span>
+                </p>
+                <p className="text-slate-300 text-[11px]">
+                  <span className="italic font-black text-amber-400">fssai</span>{' '}
+                  <span className="text-slate-400">Lic. No.</span>{' '}
+                  <span className="font-mono text-amber-200 font-semibold">{fssaiLicNo}</span>
+                </p>
               </div>
             </div>
 
@@ -182,29 +171,29 @@ export default function Footer({ companyData, categories = [], onOpenEnquiryModa
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-white/10 space-y-2">
+              <div className="pt-3 border-t border-white/10 space-y-2.5">
                 <span className="text-[11px] font-semibold text-slate-400 block uppercase tracking-wider">
                   Manufacturing Partners:
                 </span>
 
                 {/* Partner 1: Akums Drugs */}
-                <div className="p-2.5 rounded-lg bg-white/5 border border-white/10 space-y-1">
+                <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
                     <span className="bg-white rounded px-1 py-0.5 flex items-center justify-center shrink-0">
                       <img src="/images/akums_logo.png" alt="Akums" className="h-3.5 w-auto object-contain" />
                     </span>
                     <span className="text-xs font-semibold text-white">Akums Drugs &amp; Pharmaceuticals Ltd.</span>
                   </div>
-                  <p className="text-[10px] text-amber-300/80 pl-1">Pure &amp; Cure Healthcare (Haridwar &amp; Baddi Units)</p>
+                  <p className="text-[10px] text-amber-300/80">Pure &amp; Cure Healthcare (Haridwar &amp; Baddi Units)</p>
                 </div>
 
                 {/* Partner 2: Walpar Wellness */}
-                <div className="p-2.5 rounded-lg bg-white/5 border border-white/10 space-y-1">
+                <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
-                    <div className="w-2 h-2 rounded-full bg-[#dfad36] shrink-0" />
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#dfad36] shrink-0" />
                     <span className="text-xs font-semibold text-white">Walpar Wellness Pvt. Ltd.</span>
                   </div>
-                  <p className="text-[10px] text-amber-300/80 pl-1">WHO-GMP &amp; ISO 9001:2015 (Khatraj, Gujarat)</p>
+                  <p className="text-[10px] text-amber-300/80">WHO-GMP &amp; ISO 9001:2015 (Khatraj, Gujarat)</p>
                 </div>
               </div>
             </div>

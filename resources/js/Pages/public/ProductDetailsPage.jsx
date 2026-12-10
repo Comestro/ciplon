@@ -208,36 +208,10 @@ export default function ProductDetailsPage({ product, relatedProducts: initialRe
             <div className="lg:col-span-5 space-y-2.5">
               {/* Main Image Stage Container */}
               <div
-                className="bg-slate-50/70 rounded-2xl relative aspect-[4/3] overflow-hidden group border border-slate-200/80 p-3 flex items-center justify-center"
+                className="bg-white rounded-2xl relative aspect-[4/3] overflow-hidden group border border-slate-100 p-4 flex items-center justify-center"
                 onMouseEnter={() => setIsImageHovered(true)}
                 onMouseLeave={() => setIsImageHovered(false)}
               >
-                
-                {/* Floating Badges */}
-                <div className="absolute top-2.5 left-2.5 z-10 flex flex-wrap items-center gap-1 max-w-[70%]">
-                  {dosageForm && (
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-[#0c2340] text-white shadow-xs">
-                      {dosageForm}
-                    </span>
-                  )}
-                  {prescriptionType && (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider bg-white/95 text-slate-700 border border-slate-200 shadow-xs">
-                      {prescriptionType}
-                    </span>
-                  )}
-                </div>
-
-                {/* Floating Share Button on Top-Right of Image Card */}
-                <button
-                  type="button"
-                  onClick={handleShare}
-                  className="absolute top-2.5 right-2.5 z-10 p-2 rounded-full bg-white/90 hover:bg-white text-slate-500 hover:text-[#c59324] transition-colors cursor-pointer border border-slate-200 shadow-xs"
-                  title="Share Formulation"
-                  aria-label="Share Formulation"
-                >
-                  {copiedLink ? <Check className="w-4 h-4 text-[#c59324]" /> : <Share2 className="w-4 h-4" />}
-                </button>
-
                 {/* Primary Image Display */}
                 {images.length > 0 ? (
                   <img
@@ -282,46 +256,49 @@ export default function ProductDetailsPage({ product, relatedProducts: initialRe
             {/* Right Column: Identity & Formulation Specs */}
             <div className="lg:col-span-7 space-y-5">
               <div>
-                <div className="flex items-center gap-2 flex-wrap mb-1.5">
-                  {categoryName && (
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#c59324] bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200/60">
-                      {categoryName}
-                    </span>
-                  )}
-                  {productCode && (
-                    <>
-                      <span className="text-slate-300">•</span>
-                      <span className="text-[11px] font-mono text-slate-500">
-                        Code: {productCode}
-                      </span>
-                    </>
-                  )}
-                </div>
+                {categoryName && (
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#c59324] block mb-1">
+                    {categoryName}
+                  </span>
+                )}
 
                 <h1 className="text-2xl sm:text-3xl font-bold text-[#0c2340] tracking-tight leading-tight">
                   {brandName}
                 </h1>
 
-                {genericName && (
-                  <p className="text-sm font-semibold text-slate-600 mt-1">
-                    {genericName}
+                {/* Single Clean Composition / Salt Line (No Duplicate) */}
+                {compositions.length > 0 ? (
+                  <p className="text-xs sm:text-sm font-semibold text-slate-700 mt-1.5 leading-relaxed">
+                    {compositions.map((comp, idx) => (
+                      <span key={idx}>
+                        <span>{comp.ingredient_name || comp.ingredientName}</span>{' '}
+                        <span className="text-[#c59324] font-bold">
+                          {comp.strength}{comp.unit || 'mg'}
+                        </span>
+                        {idx < compositions.length - 1 && (
+                          <span className="text-slate-400 font-bold mx-1.5">+</span>
+                        )}
+                      </span>
+                    ))}
                   </p>
+                ) : (
+                  genericName && (
+                    <p className="text-sm font-semibold text-slate-600 mt-1">
+                      {genericName}
+                    </p>
+                  )
                 )}
               </div>
 
-              {/* Quick Specs Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 py-3 border-y border-slate-100">
-                <div className="bg-slate-50 rounded-xl p-2.5 border border-slate-100">
+              {/* Quick Specs — Clean Flat Divider Layout (No Duplicate Strength) */}
+              <div className="grid grid-cols-2 gap-4 py-3 border-y border-slate-100">
+                <div>
                   <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">Dosage Form</span>
-                  <span className="text-xs font-bold text-[#0c2340]">{dosageForm}</span>
+                  <span className="text-xs sm:text-sm font-bold text-[#0c2340]">{dosageForm}</span>
                 </div>
-                <div className="bg-slate-50 rounded-xl p-2.5 border border-slate-100">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">Strength</span>
-                  <span className="text-xs font-bold text-[#0c2340]">{strength}</span>
-                </div>
-                <div className="bg-slate-50 rounded-xl p-2.5 col-span-2 sm:col-span-1 border border-slate-100">
+                <div>
                   <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">Prescription</span>
-                  <span className="text-xs font-bold text-[#0c2340]">{prescriptionType}</span>
+                  <span className="text-xs sm:text-sm font-bold text-[#0c2340]">{prescriptionType}</span>
                 </div>
               </div>
 
@@ -331,9 +308,9 @@ export default function ProductDetailsPage({ product, relatedProducts: initialRe
                   variant="primary"
                   size="md"
                   onClick={() => setIsEnquiryOpen(true)}
-                  className="bg-[#0c2340] hover:bg-[#c59324] text-white font-bold text-xs sm:text-sm py-2.5 px-6 rounded-xl shadow-md transition-colors cursor-pointer"
+                  className="bg-[#0c2340] hover:bg-[#c59324] text-white font-bold text-xs sm:text-sm py-2.5 px-6 rounded-xl shadow-sm transition-colors cursor-pointer"
                 >
-                  Request Technical Dossier / Quote
+                  Enquiry Form
                 </Button>
                 <button
                   type="button"
@@ -345,54 +322,34 @@ export default function ProductDetailsPage({ product, relatedProducts: initialRe
                 </button>
               </div>
 
-              {/* Active Compositions */}
-              {compositions.length > 0 && (
-                <div className="pt-2">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#0c2340] mb-2">
-                    Active Pharmaceutical Ingredients (API)
-                  </h3>
-                  <div className="border border-slate-100 rounded-xl overflow-hidden divide-y divide-slate-100 bg-white">
-                    {compositions.map((comp, idx) => (
-                      <div key={idx} className="flex items-center justify-between px-3.5 py-2 text-xs">
-                        <span className="font-semibold text-slate-800">{comp.ingredient_name || comp.ingredientName}</span>
-                        <span className="font-mono text-[#c59324] font-bold">{comp.strength} {comp.unit || 'mg'}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Manufacturing & Marketing Distinction (Listed One by One Elegantly) */}
-              <div className="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 text-xs space-y-2.5">
-                <div className="flex items-start justify-between gap-2">
-                  <span className="font-bold text-[#0c2340] text-[11px] uppercase tracking-wider shrink-0 mt-0.5">Marketed By:</span>
-                  <span className="font-semibold text-slate-800 text-right">Ciplon Pharma Private Limited (ISO 9001:2015)</span>
-                </div>
-                
-                <div className="border-t border-slate-200/70 pt-2 space-y-1.5">
-                  <span className="font-bold text-[#c59324] text-[11px] uppercase tracking-wider block">Authorized Manufacturing Partners:</span>
-                  <div className="space-y-1 text-slate-600 pl-2 border-l-2 border-[#c59324]/40">
-                    <p className="font-medium text-slate-800">1. Akums Drugs & Pharmaceuticals Ltd. <span className="text-[10px] text-slate-500 font-normal">(Pure & Cure Healthcare — Haridwar & Baddi)</span></p>
-                    <p className="font-medium text-slate-800">2. Walpar Wellness Pvt. Ltd. <span className="text-[10px] text-slate-500 font-normal">(WHO-GMP & ISO 9001:2015 — Khatraj, Gujarat)</span></p>
-                  </div>
-                </div>
+              {/* Flat Marketed By & Manufacturing Partners */}
+              <div className="pt-3 border-t border-slate-100 text-xs space-y-1">
+                <p className="text-slate-600">
+                  <span className="font-bold text-[#0c2340]">Marketed By:</span> Ciplon Pharma Private Limited (ISO 9001:2015)
+                </p>
+                <p className="text-slate-600">
+                  <span className="font-bold text-[#c59324]">Mfg Partners:</span> Akums Drugs (Pure &amp; Cure) • Walpar Wellness
+                </p>
               </div>
             </div>
           </div>
 
-          {/* Details & Indications Section */}
+          {/* Verified Manufacturing Trust Proof (Moved Up directly below product hero) */}
+          <ManufacturerTrustProof />
+
+          {/* Details & Indications Section — Flat Clean Typography */}
           <div className="border-t border-slate-100 pt-6 mt-6 space-y-6">
             {description && (
               <div>
-                <h3 className="text-sm font-bold text-slate-900 mb-2">Description & Clinical Overview</h3>
+                <h3 className="text-sm font-bold text-[#0c2340] mb-1.5">Description &amp; Clinical Overview</h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line">{description}</p>
               </div>
             )}
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5 pt-4 border-t border-slate-100">
               {indications && (
-                <div className="bg-slate-50/70 rounded-2xl p-4 border border-slate-100">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#0c2340] mb-1.5 flex items-center gap-1.5">
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#0c2340] mb-1 flex items-center gap-1.5">
                     <Activity className="w-3.5 h-3.5 text-[#c59324]" />
                     <span>Indications</span>
                   </h4>
@@ -401,28 +358,28 @@ export default function ProductDetailsPage({ product, relatedProducts: initialRe
               )}
 
               {directions && (
-                <div className="bg-slate-50/70 rounded-2xl p-4 border border-slate-100">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#0c2340] mb-1.5 flex items-center gap-1.5">
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#0c2340] mb-1 flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5 text-[#c59324]" />
-                    <span>Dosage & Administration</span>
+                    <span>Dosage &amp; Administration</span>
                   </h4>
                   <p className="text-xs text-slate-600 leading-relaxed">{directions}</p>
                 </div>
               )}
 
               {precautions && (
-                <div className="bg-slate-50/70 rounded-2xl p-4 border border-slate-100">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#0c2340] mb-1.5 flex items-center gap-1.5">
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#0c2340] mb-1 flex items-center gap-1.5">
                     <AlertCircle className="w-3.5 h-3.5 text-[#c59324]" />
-                    <span>Precautions & Warnings</span>
+                    <span>Precautions &amp; Warnings</span>
                   </h4>
                   <p className="text-xs text-slate-600 leading-relaxed">{precautions}</p>
                 </div>
               )}
 
               {storage && (
-                <div className="bg-slate-50/70 rounded-2xl p-4 border border-slate-100">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#0c2340] mb-1.5 flex items-center gap-1.5">
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#0c2340] mb-1 flex items-center gap-1.5">
                     <Thermometer className="w-3.5 h-3.5 text-[#c59324]" />
                     <span>Storage Requirements</span>
                   </h4>
@@ -431,9 +388,6 @@ export default function ProductDetailsPage({ product, relatedProducts: initialRe
               )}
             </div>
           </div>
-
-          {/* Verified Manufacturing Trust Proof (Dr. Reddy's, Macleods, INTAS — Pure & Cure / Akums) */}
-          <ManufacturerTrustProof />
 
           {/* Related Formulations Carousel / Grid */}
           {relatedProducts.length > 0 && (

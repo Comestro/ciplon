@@ -21,6 +21,7 @@ import {
   Calendar
 } from 'lucide-react';
 import MRLayout from '../../layouts/MR/MRLayout';
+import ManufacturerTrustProof from '../../components/common/ManufacturerTrustProof';
 import toast from 'react-hot-toast';
 import { resolveProductImageUrl } from '../../utils/media';
 
@@ -729,46 +730,9 @@ export default function Detailing({ products = [], doctors = [], company = {} })
                       </div>
                     </div>
 
-                    {/* Right Column: Companies & Brands Using Akums Group Facilities */}
-                    <div className="lg:col-span-7 bg-slate-50/70 rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
-                      <div className="space-y-1.5">
-                        <div className="flex items-center gap-2">
-                          <ShieldCheck className="w-5 h-5 text-slate-700" />
-                          <h3 className="text-lg sm:text-xl font-bold text-slate-900">
-                            Major Pharma Giants Manufactured By Akums
-                          </h3>
-                        </div>
-                        <p className="text-xs text-slate-500 leading-relaxed">
-                          Over 1,500 active formulations engineered under identical world-scale cGMP validated production units:
-                        </p>
-                      </div>
-
-                      {/* Brand Badges Grid (Clean, Flat, Borderless) */}
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                        {[
-                          { name: 'Sun Pharma', sub: 'Specialty Formulations' },
-                          { name: 'Abbott', sub: 'Global Nutritional & GI' },
-                          { name: 'Cipla', sub: 'Critical & Pulmonary Care' },
-                          { name: 'Dr. Reddy\'s', sub: 'Oncology & Therapeutic' },
-                          { name: 'Lupin', sub: 'Cardiovascular Lines' },
-                          { name: 'Mankind', sub: 'Primary Therapeutic Care' },
-                          { name: 'Glenmark', sub: 'Dermatology & Respiratory' },
-                          { name: 'Torrent Pharma', sub: 'Neuro & Cardiac Lines' },
-                          { name: 'Alkem Labs', sub: 'Anti-Infective Regimens' },
-                        ].map((b) => (
-                          <div 
-                            key={b.name}
-                            className="p-3.5 rounded-xl bg-white flex flex-col justify-between"
-                          >
-                            <span className="text-sm font-bold text-slate-900 block">
-                              {b.name}
-                            </span>
-                            <span className="text-[10px] text-slate-500 font-medium block mt-0.5">
-                              {b.sub}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
+                    {/* Right Column: Real Original Wrapper Zoom Proof (Dr. Reddy's, Macleods, INTAS) */}
+                    <div className="lg:col-span-7 bg-slate-50/70 rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                      <ManufacturerTrustProof />
 
                       <div className="p-3.5 rounded-xl bg-white text-xs text-slate-600 flex items-center gap-2.5">
                         <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />

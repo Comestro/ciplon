@@ -16,6 +16,7 @@ export default function EnquiryModal({ isOpen, onClose, initialProduct = null })
   const { data, setData, post, processing, errors, reset, clearErrors } = useForm({
     name: '',
     email: '',
+    phone: '',
     organization: '',
     country: '',
     inquiry_type: initialProduct ? 'Product Formulation Enquiry' : 'Commercial Partnership',
@@ -62,35 +63,40 @@ export default function EnquiryModal({ isOpen, onClose, initialProduct = null })
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200">
-      <div 
-        className="bg-white rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 relative"
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200"
+      onClick={handleResetAndClose}
+    >
+      <div
+        className="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200 relative"
         role="dialog"
         aria-modal="true"
+        onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div className="p-6 sm:p-7 bg-gradient-to-r from-[#0c2340] via-[#07172b] to-[#0c2340] text-white rounded-t-3xl relative border-b border-[#c59324]/20">
+        {/* Header (Fixed, never clipped by scrollbar) */}
+        <div className="shrink-0 p-5 sm:p-6 bg-gradient-to-r from-[#0c2340] via-[#07172b] to-[#0c2340] text-white relative border-b border-[#c59324]/25">
           <button
+            type="button"
             onClick={handleResetAndClose}
-            className="absolute top-6 right-6 p-2 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
           </button>
 
-          <span className="text-[11px] font-mono tracking-wider uppercase text-[#dfad36] font-semibold">
-            Institutional & Distributor Desk
+          <span className="text-[10px] font-mono tracking-wider uppercase text-[#dfad36] font-semibold">
+            Institutional &amp; Distributor Desk
           </span>
-          <h3 className="text-xl sm:text-2xl font-bold text-white mt-1">
+          <h3 className="text-lg sm:text-2xl font-bold text-white mt-0.5 pr-8">
             {brandName ? `Inquire: ${brandName}` : 'Pharmaceutical Business Enquiry'}
           </h3>
           <p className="text-xs text-slate-300 mt-1">
-            Connect with our regulatory affairs and commercial distribution team.
+            Connect with our commercial &amp; distribution team.
           </p>
         </div>
 
-        {/* Content */}
-        <div className="p-6 sm:p-7">
+        {/* Scrollable Content Body */}
+        <div className="flex-1 overflow-y-auto p-5 sm:p-6">
           {isSuccess ? (
             <div className="py-8 text-center space-y-4">
               <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
@@ -121,11 +127,11 @@ export default function EnquiryModal({ isOpen, onClose, initialProduct = null })
                       setData('name', e.target.value);
                       if (errors.name) clearErrors('name');
                     }}
-                    placeholder="e.g. Dr. Robert Chen"
+                    placeholder="e.g. Dr. Rajesh Sharma"
                     className={`w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border transition-colors outline-none ${
                       errors.name
                         ? 'border-rose-400 bg-rose-50/40 text-rose-900 focus:ring-2 focus:ring-rose-500'
-                        : 'border-slate-300 focus:ring-2 focus:ring-teal-600 text-slate-900'
+                        : 'border-slate-300 focus:border-[#c59324] focus:ring-2 focus:ring-[#c59324]/20 text-slate-900'
                     }`}
                   />
                   {errors.name && (
@@ -151,7 +157,7 @@ export default function EnquiryModal({ isOpen, onClose, initialProduct = null })
                     className={`w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border transition-colors outline-none ${
                       errors.email
                         ? 'border-rose-400 bg-rose-50/40 text-rose-900 focus:ring-2 focus:ring-rose-500'
-                        : 'border-slate-300 focus:ring-2 focus:ring-teal-600 text-slate-900'
+                        : 'border-slate-300 focus:border-[#c59324] focus:ring-2 focus:ring-[#c59324]/20 text-slate-900'
                     }`}
                   />
                   {errors.email && (
@@ -166,33 +172,23 @@ export default function EnquiryModal({ isOpen, onClose, initialProduct = null })
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    Organization / Institution
+                    Phone / WhatsApp
                   </label>
                   <input
-                    type="text"
-                    name="organization"
-                    value={data.organization}
+                    type="tel"
+                    name="phone"
+                    value={data.phone}
                     onChange={e => {
-                      setData('organization', e.target.value);
-                      if (errors.organization || errors.company) clearErrors('organization', 'company');
+                      setData('phone', e.target.value);
+                      if (errors.phone) clearErrors('phone');
                     }}
-                    placeholder="Hospital, Distributor or Agency"
-                    className={`w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border transition-colors outline-none ${
-                      errors.organization || errors.company
-                        ? 'border-rose-400 bg-rose-50/40 text-rose-900 focus:ring-2 focus:ring-rose-500'
-                        : 'border-slate-300 focus:ring-2 focus:ring-teal-600 text-slate-900'
-                    }`}
+                    placeholder="+91 98765 43210"
+                    className="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border border-slate-300 focus:border-[#c59324] focus:ring-2 focus:ring-[#c59324]/20 text-slate-900 transition-colors outline-none"
                   />
-                  {(errors.organization || errors.company) && (
-                    <p className="text-[11px] text-rose-600 flex items-center gap-1 font-medium mt-1">
-                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                      {errors.organization || errors.company}
-                    </p>
-                  )}
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    Country / Market
+                    City / State
                   </label>
                   <input
                     type="text"
@@ -202,11 +198,11 @@ export default function EnquiryModal({ isOpen, onClose, initialProduct = null })
                       setData('country', e.target.value);
                       if (errors.country) clearErrors('country');
                     }}
-                    placeholder="e.g. Germany, UAE, Canada"
+                    placeholder="e.g. Patna, Bihar / New Delhi"
                     className={`w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border transition-colors outline-none ${
                       errors.country
                         ? 'border-rose-400 bg-rose-50/40 text-rose-900 focus:ring-2 focus:ring-rose-500'
-                        : 'border-slate-300 focus:ring-2 focus:ring-teal-600 text-slate-900'
+                        : 'border-slate-300 focus:border-[#c59324] focus:ring-2 focus:ring-[#c59324]/20 text-slate-900'
                     }`}
                   />
                   {errors.country && (
@@ -218,22 +214,43 @@ export default function EnquiryModal({ isOpen, onClose, initialProduct = null })
                 </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Enquiry Category
-                </label>
-                <select
-                  name="inquiry_type"
-                  value={data.inquiry_type}
-                  onChange={e => setData('inquiry_type', e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-600 text-slate-900 text-xs sm:text-sm bg-white"
-                >
-                  <option value="Commercial Partnership">Distribution & Licensing Partnership</option>
-                  <option value="Product Formulation Enquiry">Finished Formulation Specifications</option>
-                  <option value="Contract Manufacturing">Contract Formulation & Packaging</option>
-                  <option value="Hospital & Tender Supply">Institutional / Hospital Tender Supply</option>
-                  <option value="General Corporate">General Corporate Communications</option>
-                </select>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    Organization / Hospital / Distributor
+                  </label>
+                  <input
+                    type="text"
+                    name="organization"
+                    value={data.organization}
+                    onChange={e => {
+                      setData('organization', e.target.value);
+                      if (errors.organization || errors.company) clearErrors('organization', 'company');
+                    }}
+                    placeholder="Hospital, Pharmacy or Distributor"
+                    className={`w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border transition-colors outline-none ${
+                      errors.organization || errors.company
+                        ? 'border-rose-400 bg-rose-50/40 text-rose-900 focus:ring-2 focus:ring-rose-500'
+                        : 'border-slate-300 focus:border-[#c59324] focus:ring-2 focus:ring-[#c59324]/20 text-slate-900'
+                    }`}
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    Enquiry Category
+                  </label>
+                  <select
+                    name="inquiry_type"
+                    value={data.inquiry_type}
+                    onChange={e => setData('inquiry_type', e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#c59324] focus:ring-2 focus:ring-[#c59324]/20 text-slate-900 text-xs sm:text-sm bg-white"
+                  >
+                    <option value="Commercial Partnership">PCD Franchise / Distributorship</option>
+                    <option value="Product Formulation Enquiry">Product Dossier &amp; Quote</option>
+                    <option value="Hospital & Tender Supply">Hospital / Institutional Supply</option>
+                    <option value="General Corporate">General Corporate Enquiry</option>
+                  </select>
+                </div>
               </div>
 
               {data.product_name && (
@@ -262,11 +279,11 @@ export default function EnquiryModal({ isOpen, onClose, initialProduct = null })
                     setData('message', e.target.value);
                     if (errors.message) clearErrors('message');
                   }}
-                  placeholder="Specify target volume, registration dossier requirement, or destination market..."
+                  placeholder="Specify product requirement, expected quantity, or territory..."
                   className={`w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border transition-colors outline-none resize-none ${
                     errors.message
                       ? 'border-rose-400 bg-rose-50/40 text-rose-900 focus:ring-2 focus:ring-rose-500'
-                      : 'border-slate-300 focus:ring-2 focus:ring-teal-600 text-slate-900'
+                      : 'border-slate-300 focus:border-[#c59324] focus:ring-2 focus:ring-[#c59324]/20 text-slate-900'
                   }`}
                 />
                 {errors.message && (
