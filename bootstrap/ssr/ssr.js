@@ -8741,10 +8741,10 @@ var PROOF_ITEMS = [
 		plant: "Pure & Cure Healthcare Pvt. Ltd. (Akums Group), Haridwar"
 	}
 ];
-function ManufacturerTrustProof() {
+function ManufacturerTrustProof({ compact = false }) {
 	const [lightboxItem, setLightboxItem] = useState(null);
 	return /* @__PURE__ */ jsxs("section", {
-		className: "border-t border-slate-100 pt-6 mt-6",
+		className: compact ? "" : "border-t border-slate-100 pt-6 mt-6",
 		children: [
 			/* @__PURE__ */ jsxs("div", {
 				className: "flex flex-wrap items-center justify-between gap-3 mb-4",
@@ -21709,7 +21709,7 @@ function FeaturedProductsSection({ products = [], onOpenEnquiryModal }) {
 	}, [formattedItems, selectedFilter]);
 	return /* @__PURE__ */ jsx("section", {
 		id: "products",
-		className: "py-16 sm:py-24 bg-white border-b border-slate-100",
+		className: "pt-12 pb-10 sm:pt-16 sm:pb-12 bg-white border-b border-slate-100",
 		children: /* @__PURE__ */ jsxs(Container, { children: [
 			/* @__PURE__ */ jsxs("div", {
 				className: "text-center mb-10 sm:mb-12",
@@ -21735,84 +21735,51 @@ function FeaturedProductsSection({ products = [], onOpenEnquiryModal }) {
 				}, cat))
 			}),
 			/* @__PURE__ */ jsx("div", {
-				className: "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-6 lg:gap-8 max-w-6xl mx-auto items-stretch",
-				children: displayedItems.map((item) => /* @__PURE__ */ jsxs("div", {
-					className: "bg-white rounded-2xl border border-slate-200/90 hover:border-[#c59324] hover:shadow-lg hover:shadow-slate-200/50 transition-all duration-300 flex flex-col justify-between group overflow-hidden",
-					children: [/* @__PURE__ */ jsxs("div", {
-						className: "p-3.5 sm:p-6 pb-2",
-						children: [
-							/* @__PURE__ */ jsxs("div", {
-								className: "flex items-center justify-between gap-2 pb-2 sm:pb-3.5 border-b border-slate-100 text-xs",
-								children: [/* @__PURE__ */ jsx("span", {
-									className: "font-bold text-[#c59324] uppercase tracking-wider text-[10px] sm:text-[11px] truncate",
-									children: item.category
-								}), /* @__PURE__ */ jsx("span", {
-									className: "inline-flex items-center px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold text-[9px] sm:text-[10px] uppercase tracking-wider shrink-0",
-									children: item.dosageForm
-								})]
-							}),
-							/* @__PURE__ */ jsx(Link, {
-								href: `/products/${item.slug || item.id}`,
-								className: "w-full h-32 sm:h-52 md:h-60 flex items-center justify-center p-2 sm:p-4 my-1.5 sm:my-2 bg-gradient-to-b from-slate-50/50 via-white to-slate-50/30 rounded-xl block relative overflow-hidden",
-								children: /* @__PURE__ */ jsx("img", {
-									src: item.image,
-									alt: item.name,
-									className: "max-h-full max-w-full object-contain filter drop-shadow-sm transition-transform duration-300 group-hover:scale-105"
-								})
-							}),
-							/* @__PURE__ */ jsxs("div", {
-								className: "space-y-1 sm:space-y-1.5 pt-1 sm:pt-2",
-								children: [/* @__PURE__ */ jsx(Link, {
-									href: `/products/${item.slug || item.id}`,
-									className: "text-base sm:text-xl font-bold text-[#0c2340] group-hover:text-[#c59324] transition-colors block leading-tight tracking-tight line-clamp-1",
-									title: item.name,
-									children: item.name
-								}), /* @__PURE__ */ jsx("p", {
-									className: "text-[11px] sm:text-xs font-medium text-slate-600 leading-snug line-clamp-1 sm:line-clamp-2 sm:min-h-[2.5rem]",
-									children: item.generic
-								})]
-							}),
-							/* @__PURE__ */ jsxs("div", {
-								className: "flex items-center justify-between text-xs py-1.5 sm:py-2.5 px-2.5 sm:px-3 my-2 sm:my-3 bg-slate-50/80 rounded-xl border border-slate-100",
-								children: [/* @__PURE__ */ jsxs("div", {
-									className: "flex items-center gap-1.5 min-w-0 pr-2",
-									children: [/* @__PURE__ */ jsx("span", {
-										className: "text-slate-400 font-medium text-[10px] sm:text-[11px] shrink-0",
-										children: "Strength:"
-									}), /* @__PURE__ */ jsx("span", {
-										className: "font-semibold text-[#0c2340] text-[10px] sm:text-[11px] truncate",
-										title: item.strength,
-										children: item.strength
-									})]
-								}), /* @__PURE__ */ jsxs("div", {
-									className: "flex items-center gap-1 text-emerald-700 font-semibold text-[10px] sm:text-[11px] shrink-0 bg-emerald-50/80 px-1.5 sm:px-2 py-0.5 rounded-md border border-emerald-100",
-									children: [/* @__PURE__ */ jsx(ShieldCheck, { className: "w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-600" }), /* @__PURE__ */ jsx("span", { children: "WHO-GMP" })]
-								})]
-							}),
-							/* @__PURE__ */ jsx("p", {
-								className: "hidden sm:block text-xs text-slate-500 leading-relaxed line-clamp-2 min-h-[2rem]",
-								children: item.description
+				className: "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 max-w-6xl mx-auto items-stretch",
+				children: displayedItems.map((item) => /* @__PURE__ */ jsxs(Link, {
+					href: `/products/${item.slug || item.id}`,
+					className: "bg-white rounded-2xl border border-slate-200/90 hover:border-[#c59324] hover:shadow-md transition-all duration-300 flex flex-col justify-between group overflow-hidden p-3 sm:p-4 cursor-pointer",
+					children: [/* @__PURE__ */ jsxs("div", { children: [
+						/* @__PURE__ */ jsx("div", {
+							className: "flex items-center justify-between gap-1.5 pb-2 border-b border-slate-100",
+							children: /* @__PURE__ */ jsx("span", {
+								className: "font-bold text-[#c59324] uppercase tracking-wider text-[9px] sm:text-[10px] truncate",
+								children: item.category
 							})
-						]
-					}), /* @__PURE__ */ jsxs("div", {
-						className: "p-3.5 sm:p-6 pt-2.5 sm:pt-3 mt-1 sm:mt-2 border-t border-slate-100 flex items-center gap-2 sm:gap-2.5 bg-slate-50/30",
-						children: [/* @__PURE__ */ jsx(Link, {
-							href: `/products/${item.slug || item.id}`,
-							className: "flex-1 py-2 sm:py-2.5 rounded-xl border border-slate-200 hover:border-[#c59324] hover:text-[#c59324] text-slate-700 text-center font-semibold text-[11px] sm:text-xs transition-colors bg-white shadow-xs",
-							children: "Monograph"
-						}), /* @__PURE__ */ jsx("button", {
-							type: "button",
-							onClick: () => {
-								if (typeof onOpenEnquiryModal === "function") onOpenEnquiryModal();
-							},
-							className: "flex-1 py-2 sm:py-2.5 rounded-xl bg-[#0c2340] hover:bg-[#c59324] text-white text-center font-semibold text-[11px] sm:text-xs transition-colors cursor-pointer shadow-xs",
-							children: "Enquire Supply"
+						}),
+						/* @__PURE__ */ jsx("div", {
+							className: "w-full h-28 sm:h-40 flex items-center justify-center p-2 my-1.5 bg-gradient-to-b from-slate-50/50 via-white to-slate-50/30 rounded-xl relative overflow-hidden",
+							children: /* @__PURE__ */ jsx("img", {
+								src: item.image,
+								alt: item.name,
+								className: "max-h-full max-w-full object-contain filter drop-shadow-sm transition-transform duration-300 group-hover:scale-105"
+							})
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "space-y-1 pt-1",
+							children: [/* @__PURE__ */ jsx("h3", {
+								className: "text-sm sm:text-base font-bold text-[#0c2340] group-hover:text-[#c59324] transition-colors leading-tight tracking-tight line-clamp-1",
+								title: item.name,
+								children: item.name
+							}), /* @__PURE__ */ jsx("p", {
+								className: "text-[11px] font-medium text-slate-500 leading-snug line-clamp-1",
+								children: item.generic
+							})]
+						})
+					] }), /* @__PURE__ */ jsxs("div", {
+						className: "pt-2 mt-2 border-t border-slate-100 flex items-center justify-between text-[10px] font-semibold text-slate-500",
+						children: [/* @__PURE__ */ jsx("span", {
+							className: "truncate",
+							children: item.dosageForm
+						}), /* @__PURE__ */ jsxs("span", {
+							className: "text-[#c59324] inline-flex items-center gap-0.5 shrink-0 group-hover:translate-x-0.5 transition-transform",
+							children: [/* @__PURE__ */ jsx("span", { children: "View" }), /* @__PURE__ */ jsx(ArrowRight, { className: "w-3 h-3" })]
 						})]
 					})]
 				}, item.id))
 			}),
 			/* @__PURE__ */ jsx("div", {
-				className: "mt-12 sm:mt-14 text-center",
+				className: "mt-8 sm:mt-10 text-center",
 				children: /* @__PURE__ */ jsxs(Link, {
 					href: "/products",
 					className: "inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#0c2340] hover:bg-[#c59324] text-white font-semibold text-xs sm:text-sm tracking-wider uppercase transition-colors cursor-pointer",
@@ -21882,8 +21849,8 @@ function HomePage({ featuredProducts = [], categories = [], company = null }) {
 					onOpenEnquiryModal: () => setIsEnquiryModalOpen(true)
 				}),
 				/* @__PURE__ */ jsx("section", {
-					className: "py-10 sm:py-14 bg-white border-b border-slate-100",
-					children: /* @__PURE__ */ jsx(Container, { children: /* @__PURE__ */ jsx(ManufacturerTrustProof, {}) })
+					className: "py-8 sm:py-10 bg-white border-b border-slate-100",
+					children: /* @__PURE__ */ jsx(Container, { children: /* @__PURE__ */ jsx(ManufacturerTrustProof, { compact: true }) })
 				}),
 				/* @__PURE__ */ jsx(CompanyIntroSection, {}),
 				/* @__PURE__ */ jsx(ExcellenceStatsSection, {}),
@@ -22613,7 +22580,7 @@ function ProductCard({ product }) {
 	const brandName = product.brandName || product.brand_name || "Pharmaceutical Formulation";
 	const genericName = product.genericName || product.generic_name || "";
 	const dosageForm = product.dosageForm || product.dosage_form || "Solid Oral";
-	const strength = product.strength || "";
+	product.strength;
 	const categoryName = product.category?.name || (typeof product.category === "string" ? product.category : "") || product.therapeuticArea || "";
 	const imageUrl = resolveProductImageUrl(product);
 	const getDosageIcon = (form = "") => {
@@ -22644,66 +22611,50 @@ function ProductCard({ product }) {
 	};
 	return /* @__PURE__ */ jsxs(Link, {
 		href: `/products/${productId}`,
-		className: "group bg-white rounded-2xl border border-slate-200/90 hover:border-[#c59324] hover:shadow-lg hover:shadow-slate-200/50 transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-pointer",
-		children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("div", {
-			className: "relative w-full h-32 sm:h-52 md:h-56 bg-gradient-to-b from-slate-50/50 via-white to-slate-50/30 border-b border-slate-100 flex items-center justify-center p-2.5 sm:p-4",
-			children: [
-				/* @__PURE__ */ jsx("span", {
-					className: "absolute top-2 left-2 sm:top-3 sm:left-3 z-10 inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-[#0c2340] text-white",
-					children: dosageForm
-				}),
-				strength && /* @__PURE__ */ jsx("span", {
-					className: "absolute top-2 right-2 sm:top-3 sm:right-3 z-10 inline-flex items-center px-2 py-0.5 sm:px-2.5 rounded-full text-[10px] sm:text-[11px] font-semibold text-[#0c2340] bg-amber-50 border border-amber-200/70",
-					children: strength
-				}),
-				imageUrl && !imgError ? /* @__PURE__ */ jsx("img", {
+		className: "group bg-white rounded-2xl border border-slate-200/90 hover:border-[#c59324] hover:shadow-md transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-pointer p-3 sm:p-4",
+		children: [/* @__PURE__ */ jsxs("div", { children: [
+			categoryName && /* @__PURE__ */ jsx("div", {
+				className: "pb-2 border-b border-slate-100",
+				children: /* @__PURE__ */ jsx("span", {
+					className: "text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#c59324] block truncate",
+					children: categoryName
+				})
+			}),
+			/* @__PURE__ */ jsx("div", {
+				className: "relative w-full h-28 sm:h-40 bg-gradient-to-b from-slate-50/50 via-white to-slate-50/30 rounded-xl flex items-center justify-center p-2 my-1.5 overflow-hidden",
+				children: imageUrl && !imgError ? /* @__PURE__ */ jsx("img", {
 					src: imageUrl,
 					alt: brandName,
 					onError: () => setImgError(true),
 					loading: "lazy",
 					className: "max-h-full max-w-full object-contain filter drop-shadow-sm group-hover:scale-105 transition-transform duration-300"
 				}) : /* @__PURE__ */ jsx("div", {
-					className: "w-full h-full flex flex-col items-center justify-center bg-slate-50/50 p-3 sm:p-4",
-					children: /* @__PURE__ */ jsx("div", {
-						className: "w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-[#c59324] group-hover:scale-105 transition-transform duration-200",
-						children: getDosageIcon(dosageForm)
-					})
+					className: "w-11 h-11 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-[#c59324] group-hover:scale-105 transition-transform duration-200",
+					children: getDosageIcon(dosageForm)
 				})
-			]
-		}), /* @__PURE__ */ jsxs("div", {
-			className: "p-3 sm:p-5",
-			children: [
-				categoryName && /* @__PURE__ */ jsx("span", {
-					className: "text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#c59324] block mb-0.5 sm:mb-1 truncate",
-					children: categoryName
-				}),
-				/* @__PURE__ */ jsx("h3", {
+			}),
+			/* @__PURE__ */ jsxs("div", {
+				className: "space-y-1 pt-1",
+				children: [/* @__PURE__ */ jsx("h3", {
 					className: "text-sm sm:text-base font-bold text-[#0c2340] group-hover:text-[#c59324] transition-colors line-clamp-1",
 					children: brandName
-				}),
-				genericName ? /* @__PURE__ */ jsx("p", {
-					className: "text-[11px] sm:text-xs text-slate-600 font-medium line-clamp-1 sm:line-clamp-2 mt-1 sm:mt-1.5 leading-relaxed sm:min-h-[2.5rem]",
+				}), genericName ? /* @__PURE__ */ jsx("p", {
+					className: "text-[11px] text-slate-500 font-medium line-clamp-1 leading-snug",
 					children: genericName
 				}) : /* @__PURE__ */ jsx("p", {
-					className: "text-[11px] sm:text-xs text-slate-400 font-medium line-clamp-1 mt-1 sm:mt-1.5",
-					children: "Clinical formulation monograph"
-				})
-			]
-		})] }), /* @__PURE__ */ jsx("div", {
-			className: "px-3 sm:px-5 pb-3 sm:pb-4 pt-0",
-			children: /* @__PURE__ */ jsxs("div", {
-				className: "pt-2.5 sm:pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500",
-				children: [/* @__PURE__ */ jsxs("span", {
-					className: "font-semibold text-slate-600 truncate flex items-center gap-1 sm:gap-1.5",
-					children: [/* @__PURE__ */ jsx(ShieldCheck, { className: "w-3.5 h-3.5 text-emerald-600 shrink-0" }), /* @__PURE__ */ jsx("span", {
-						className: "text-[10px] sm:text-[11px]",
-						children: "WHO-GMP"
-					})]
-				}), /* @__PURE__ */ jsxs("span", {
-					className: "text-[#c59324] font-bold inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform shrink-0 text-[11px] sm:text-xs",
-					children: [/* @__PURE__ */ jsx("span", { children: "Dossier" }), /* @__PURE__ */ jsx(ArrowRight, { className: "w-3.5 h-3.5" })]
+					className: "text-[11px] text-slate-400 font-medium line-clamp-1",
+					children: "Clinical formulation"
 				})]
 			})
+		] }), /* @__PURE__ */ jsxs("div", {
+			className: "pt-2 mt-2 border-t border-slate-100 flex items-center justify-between text-[10px] font-semibold text-slate-500",
+			children: [/* @__PURE__ */ jsx("span", {
+				className: "truncate",
+				children: dosageForm
+			}), /* @__PURE__ */ jsxs("span", {
+				className: "text-[#c59324] inline-flex items-center gap-0.5 group-hover:translate-x-0.5 transition-transform shrink-0",
+				children: [/* @__PURE__ */ jsx("span", { children: "View" }), /* @__PURE__ */ jsx(ArrowRight, { className: "w-3 h-3" })]
+			})]
 		})]
 	});
 }
@@ -22864,7 +22815,7 @@ function ProductsPage({ products = [], categories = [], filters = {} }) {
 							})
 						]
 					}) : /* @__PURE__ */ jsx("div", {
-						className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8",
+						className: "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5",
 						children: filteredProducts.map((product) => /* @__PURE__ */ jsx(ProductCard, { product }, product.id || product.product_code || product.brand_name))
 					})]
 				})

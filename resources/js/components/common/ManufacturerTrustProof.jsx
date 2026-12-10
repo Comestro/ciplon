@@ -22,11 +22,11 @@ const PROOF_ITEMS = [
   },
 ];
 
-export default function ManufacturerTrustProof() {
+export default function ManufacturerTrustProof({ compact = false }) {
   const [lightboxItem, setLightboxItem] = useState(null);
 
   return (
-    <section className="border-t border-slate-100 pt-6 mt-6">
+    <section className={compact ? '' : 'border-t border-slate-100 pt-6 mt-6'}>
       {/* Minimal Header — No Outer Box */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <h3 className="text-sm sm:text-base font-bold tracking-tight text-[#0c2340]">

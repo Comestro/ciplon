@@ -81,9 +81,9 @@ export default function HomePage({ featuredProducts = [], categories = [], compa
         />
 
         {/* 2b. Verified Manufacturing Trust Proof (Same Manufacturer as Dr. Reddy's, Macleods, INTAS) */}
-        <section className="py-10 sm:py-14 bg-white border-b border-slate-100">
+        <section className="py-8 sm:py-10 bg-white border-b border-slate-100">
           <Container>
-            <ManufacturerTrustProof />
+            <ManufacturerTrustProof compact />
           </Container>
         </section>
 

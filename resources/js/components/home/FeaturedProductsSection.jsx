@@ -45,7 +45,7 @@ export default function FeaturedProductsSection({ products = [], onOpenEnquiryMo
   }, [formattedItems, selectedFilter]);
 
   return (
-    <section id="products" className="py-16 sm:py-24 bg-white border-b border-slate-100">
+    <section id="products" className="pt-12 pb-10 sm:pt-16 sm:pb-12 bg-white border-b border-slate-100">
       <Container>
         {/* Section Header matching Intas: Bold Title + Accent Line */}
         <div className="text-center mb-10 sm:mb-12">
@@ -76,98 +76,60 @@ export default function FeaturedProductsSection({ products = [], onOpenEnquiryMo
           ))}
         </div>
 
-        {/* Product Cards Grid: Compact on Mobile, Elevated Pharma Presentation on Desktop */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-6 lg:gap-8 max-w-6xl mx-auto items-stretch">
+        {/* Product Cards Grid: Compact & Clean, Clickable to View Page (No Buttons) */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 max-w-6xl mx-auto items-stretch">
           {displayedItems.map((item) => (
-            <div
+            <Link
               key={item.id}
-              className="bg-white rounded-2xl border border-slate-200/90 hover:border-[#c59324] hover:shadow-lg hover:shadow-slate-200/50 transition-all duration-300 flex flex-col justify-between group overflow-hidden"
+              href={`/products/${item.slug || item.id}`}
+              className="bg-white rounded-2xl border border-slate-200/90 hover:border-[#c59324] hover:shadow-md transition-all duration-300 flex flex-col justify-between group overflow-hidden p-3 sm:p-4 cursor-pointer"
             >
-              <div className="p-3.5 sm:p-6 pb-2">
-                {/* Top Subtle Tags */}
-                <div className="flex items-center justify-between gap-2 pb-2 sm:pb-3.5 border-b border-slate-100 text-xs">
-                  <span className="font-bold text-[#c59324] uppercase tracking-wider text-[10px] sm:text-[11px] truncate">
+              <div>
+                {/* Top Subtle Category */}
+                <div className="flex items-center justify-between gap-1.5 pb-2 border-b border-slate-100">
+                  <span className="font-bold text-[#c59324] uppercase tracking-wider text-[9px] sm:text-[10px] truncate">
                     {item.category}
-                  </span>
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold text-[9px] sm:text-[10px] uppercase tracking-wider shrink-0">
-                    {item.dosageForm}
                   </span>
                 </div>
 
-                {/* Seamless White Product Visual with gentle podium gradient */}
-                <Link
-                  href={`/products/${item.slug || item.id}`}
-                  className="w-full h-32 sm:h-52 md:h-60 flex items-center justify-center p-2 sm:p-4 my-1.5 sm:my-2 bg-gradient-to-b from-slate-50/50 via-white to-slate-50/30 rounded-xl block relative overflow-hidden"
-                >
+                {/* Compact Product Visual */}
+                <div className="w-full h-28 sm:h-40 flex items-center justify-center p-2 my-1.5 bg-gradient-to-b from-slate-50/50 via-white to-slate-50/30 rounded-xl relative overflow-hidden">
                   <img
                     src={item.image}
                     alt={item.name}
                     className="max-h-full max-w-full object-contain filter drop-shadow-sm transition-transform duration-300 group-hover:scale-105"
                   />
-                </Link>
+                </div>
 
-                {/* Product Name & Molecule */}
-                <div className="space-y-1 sm:space-y-1.5 pt-1 sm:pt-2">
-                  <Link
-                    href={`/products/${item.slug || item.id}`}
-                    className="text-base sm:text-xl font-bold text-[#0c2340] group-hover:text-[#c59324] transition-colors block leading-tight tracking-tight line-clamp-1"
+                {/* Product Name & Salt */}
+                <div className="space-y-1 pt-1">
+                  <h3
+                    className="text-sm sm:text-base font-bold text-[#0c2340] group-hover:text-[#c59324] transition-colors leading-tight tracking-tight line-clamp-1"
                     title={item.name}
                   >
                     {item.name}
-                  </Link>
+                  </h3>
 
-                  <p className="text-[11px] sm:text-xs font-medium text-slate-600 leading-snug line-clamp-1 sm:line-clamp-2 sm:min-h-[2.5rem]">
+                  <p className="text-[11px] font-medium text-slate-500 leading-snug line-clamp-1">
                     {item.generic}
                   </p>
                 </div>
-
-                {/* Minimal Specifications Bar */}
-                <div className="flex items-center justify-between text-xs py-1.5 sm:py-2.5 px-2.5 sm:px-3 my-2 sm:my-3 bg-slate-50/80 rounded-xl border border-slate-100">
-                  <div className="flex items-center gap-1.5 min-w-0 pr-2">
-                    <span className="text-slate-400 font-medium text-[10px] sm:text-[11px] shrink-0">Strength:</span>
-                    <span className="font-semibold text-[#0c2340] text-[10px] sm:text-[11px] truncate" title={item.strength}>
-                      {item.strength}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-1 text-emerald-700 font-semibold text-[10px] sm:text-[11px] shrink-0 bg-emerald-50/80 px-1.5 sm:px-2 py-0.5 rounded-md border border-emerald-100">
-                    <ShieldCheck className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-600" />
-                    <span>WHO-GMP</span>
-                  </div>
-                </div>
-
-                {/* Description (Desktop/Tablet only for compact mobile card) */}
-                <p className="hidden sm:block text-xs text-slate-500 leading-relaxed line-clamp-2 min-h-[2rem]">
-                  {item.description}
-                </p>
               </div>
 
-              {/* Action Buttons: Clean & Compact on Mobile */}
-              <div className="p-3.5 sm:p-6 pt-2.5 sm:pt-3 mt-1 sm:mt-2 border-t border-slate-100 flex items-center gap-2 sm:gap-2.5 bg-slate-50/30">
-                <Link
-                  href={`/products/${item.slug || item.id}`}
-                  className="flex-1 py-2 sm:py-2.5 rounded-xl border border-slate-200 hover:border-[#c59324] hover:text-[#c59324] text-slate-700 text-center font-semibold text-[11px] sm:text-xs transition-colors bg-white shadow-xs"
-                >
-                  Monograph
-                </Link>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (typeof onOpenEnquiryModal === 'function') {
-                      onOpenEnquiryModal();
-                    }
-                  }}
-                  className="flex-1 py-2 sm:py-2.5 rounded-xl bg-[#0c2340] hover:bg-[#c59324] text-white text-center font-semibold text-[11px] sm:text-xs transition-colors cursor-pointer shadow-xs"
-                >
-                  Enquire Supply
-                </button>
+              {/* Minimal Footer Spec */}
+              <div className="pt-2 mt-2 border-t border-slate-100 flex items-center justify-between text-[10px] font-semibold text-slate-500">
+                <span className="truncate">{item.dosageForm}</span>
+                <span className="text-[#c59324] inline-flex items-center gap-0.5 shrink-0 group-hover:translate-x-0.5 transition-transform">
+                  <span>View</span>
+                  <ArrowRight className="w-3 h-3" />
+                </span>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
 
         {/* Global CTA Bar: Flat, Simple & Elegant (No Shadows) */}
-        <div className="mt-12 sm:mt-14 text-center">
+        <div className="mt-8 sm:mt-10 text-center">
           <Link
             href="/products"
             className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#0c2340] hover:bg-[#c59324] text-white font-semibold text-xs sm:text-sm tracking-wider uppercase transition-colors cursor-pointer"
