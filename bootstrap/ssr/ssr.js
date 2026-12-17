@@ -1,6 +1,6 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Head, Link, createInertiaApp, router, useForm, usePage } from "@inertiajs/react";
 import { Activity, AlertCircle, AlertTriangle, Archive, ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Award, Battery, BatteryCharging, Bell, Briefcase, Building2, Calendar, CalendarCheck, CalendarClock, CalendarRange, Check, CheckCheck, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Clock, Compass, Copy, Crosshair, Database, Download, Droplet, Edit2, Edit3, ExternalLink, Eye, EyeOff, Factory, FileCheck2, FileText, Film, Filter, FlaskConical, Folder, FolderEdit, FolderPlus, FolderTree, Gift, Globe, Globe2, GripVertical, Handshake, HeartPulse, Home, Image, ImageIcon, Key, KeyRound, Layers, LayoutDashboard, LayoutGrid, Link as Link$1, List, Loader2, Lock, LogIn, LogOut, Mail, MapPin, Maximize, Megaphone, Menu, MessageSquare, Microscope, Minimize, Navigation, Package, Percent, Phone, PhoneCall, Pill, Play, Plus, PlusCircle, Presentation, Radio, Receipt, RefreshCw, RotateCcw, RotateCw, Save, Search, Send, Settings, Share2, Shield, ShieldAlert, ShieldCheck, ShoppingBag, Sliders, Smartphone, Sparkles, Star, Stethoscope, Store, Target, Thermometer, ToggleLeft, Trash2, TrendingUp, Truck, Upload, UploadCloud, User, UserCheck, UserPlus, Users, X, XCircle, ZoomIn } from "lucide-react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import axios from "axios";
@@ -741,7 +741,6 @@ function Dashboard$1({ stats = {}, recentProducts = [], recentEnquiries = [] }) 
 	const totalCategories = stats.totalCategories ?? 0;
 	const totalEnquiries = stats.totalEnquiries ?? 0;
 	const pendingEnquiries = stats.pendingEnquiries ?? 0;
-	const [activeFilter, setActiveFilter] = useState("all");
 	return /* @__PURE__ */ jsx(AdminLayout, { children: /* @__PURE__ */ jsxs("div", {
 		className: "space-y-8 pb-12 font-sans",
 		children: [
@@ -751,7 +750,7 @@ function Dashboard$1({ stats = {}, recentProducts = [], recentEnquiries = [] }) 
 					className: "flex items-center justify-between gap-4",
 					children: [/* @__PURE__ */ jsx("h2", {
 						className: "text-xl sm:text-2xl font-semibold tracking-tight text-slate-800",
-						children: "Recents"
+						children: "Quick Actions"
 					}), /* @__PURE__ */ jsxs(Link, {
 						href: "/admin/products/add",
 						className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-medium text-xs transition-colors cursor-pointer",
@@ -816,164 +815,6 @@ function Dashboard$1({ stats = {}, recentProducts = [], recentEnquiries = [] }) 
 						})
 					]
 				})]
-			}),
-			/* @__PURE__ */ jsxs("div", {
-				className: "flex items-center gap-1.5 p-1 rounded-xl bg-slate-200/50 w-fit",
-				children: [
-					/* @__PURE__ */ jsx("button", {
-						type: "button",
-						onClick: () => setActiveFilter("all"),
-						className: `px-3 py-1 rounded-lg text-xs transition-colors cursor-pointer ${activeFilter === "all" ? "bg-white text-slate-900 font-semibold" : "text-slate-600 hover:text-slate-900 font-normal"}`,
-						children: "All Catalogs"
-					}),
-					/* @__PURE__ */ jsxs("button", {
-						type: "button",
-						onClick: () => setActiveFilter("active"),
-						className: `px-3 py-1 rounded-lg text-xs transition-colors cursor-pointer ${activeFilter === "active" ? "bg-white text-slate-900 font-semibold" : "text-slate-600 hover:text-slate-900 font-normal"}`,
-						children: [
-							"Active Formulations (",
-							activeProducts,
-							")"
-						]
-					}),
-					/* @__PURE__ */ jsxs("button", {
-						type: "button",
-						onClick: () => setActiveFilter("leads"),
-						className: `px-3 py-1 rounded-lg text-xs transition-colors cursor-pointer ${activeFilter === "leads" ? "bg-white text-slate-900 font-semibold" : "text-slate-600 hover:text-slate-900 font-normal"}`,
-						children: [
-							"Trade Leads (",
-							totalEnquiries,
-							")"
-						]
-					})
-				]
-			}),
-			/* @__PURE__ */ jsx("div", {
-				className: "space-y-4",
-				children: /* @__PURE__ */ jsx("div", {
-					className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5",
-					children: [
-						{
-							id: "brand-slide",
-							title: "Ciplon Corporate Profile",
-							category: "Brand Heritage",
-							categoryColor: "text-violet-600",
-							tag: "ISO 9001:2015 & WHO-GMP",
-							updated: "Updated today",
-							bgGradient: "from-violet-600 via-purple-600 to-indigo-700",
-							image: "/images/ciplon_logo.png",
-							isLogo: true,
-							slidesCount: "Fixed #1"
-						},
-						{
-							id: "amoxiclav",
-							title: "AmoxiClav 625 Duo",
-							category: "Antibiotics",
-							categoryColor: "text-sky-600",
-							tag: "10x10 Alu-Alu Strip",
-							updated: "Updated 20m ago",
-							bgGradient: "from-sky-500 via-blue-600 to-indigo-600",
-							image: "/images/box_factocel_ix.jpg",
-							slidesCount: "12 Slides"
-						},
-						{
-							id: "ciplocid",
-							title: "Ciplocid-DSR Capsules",
-							category: "Gastro Care",
-							categoryColor: "text-purple-600",
-							tag: "Rabeprazole + Domperidone",
-							updated: "Updated 1h ago",
-							bgGradient: "from-purple-600 via-fuchsia-600 to-pink-600",
-							image: "/images/box_globucel_sc.jpg",
-							slidesCount: "8 Slides"
-						},
-						{
-							id: "cardiovast",
-							title: "Cardiovast 20",
-							category: "Cardiology Care",
-							categoryColor: "text-blue-600",
-							tag: "Atorvastatin Calcium IP",
-							updated: "Updated 2h ago",
-							bgGradient: "from-blue-600 via-indigo-600 to-cyan-600",
-							image: "/images/box_fibrogen_i.jpg",
-							slidesCount: "10 Slides"
-						},
-						{
-							id: "aerobreathe",
-							title: "AeroBreathe 200 Inhaler",
-							category: "Pulmonology",
-							categoryColor: "text-violet-600",
-							tag: "Budesonide + Formoterol",
-							updated: "Updated 4h ago",
-							bgGradient: "from-indigo-600 via-violet-600 to-purple-800",
-							image: "/images/box_globucel_sc.jpg",
-							slidesCount: "14 Slides"
-						},
-						{
-							id: "ciplonpara",
-							title: "CiplonPara 650",
-							category: "Analgesics",
-							categoryColor: "text-purple-600",
-							tag: "Paracetamol Tablets IP",
-							updated: "Updated today",
-							bgGradient: "from-fuchsia-600 via-purple-700 to-indigo-800",
-							image: "/images/box_factocel_ix.jpg",
-							slidesCount: "6 Slides"
-						}
-					].map((deck) => /* @__PURE__ */ jsxs(Link, {
-						href: "/admin/products",
-						className: "group flex flex-col space-y-2 cursor-pointer select-none",
-						children: [/* @__PURE__ */ jsxs("div", {
-							className: `relative aspect-[16/10] w-full rounded-2xl bg-gradient-to-br ${deck.bgGradient} p-4 sm:p-5 overflow-hidden flex flex-col justify-between border border-white/10`,
-							children: [
-								/* @__PURE__ */ jsxs("div", {
-									className: "flex items-center justify-between z-10",
-									children: [/* @__PURE__ */ jsx("span", {
-										className: "text-[10px] font-medium tracking-wider uppercase text-white/80",
-										children: "Ciplon"
-									}), /* @__PURE__ */ jsx("span", {
-										className: "px-2 py-0.5 rounded-full text-[9px] font-medium bg-white/20 text-white backdrop-blur-xs",
-										children: deck.slidesCount
-									})]
-								}),
-								/* @__PURE__ */ jsx("div", {
-									className: "absolute right-3 -bottom-2 w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center opacity-90 group-hover:scale-105 transition-transform duration-200",
-									children: /* @__PURE__ */ jsx("img", {
-										src: deck.image,
-										alt: deck.title,
-										className: `max-h-full max-w-full ${deck.isLogo ? "object-contain brightness-0 invert" : "object-contain"}`,
-										onError: (e) => {
-											e.currentTarget.src = "/images/box_globucel_sc.jpg";
-										}
-									})
-								}),
-								/* @__PURE__ */ jsx("div", {
-									className: "z-10 max-w-[65%]",
-									children: /* @__PURE__ */ jsx("h3", {
-										className: "text-base sm:text-lg font-semibold text-white leading-snug tracking-tight",
-										children: deck.title
-									})
-								}),
-								/* @__PURE__ */ jsx("div", {
-									className: "absolute inset-0 bg-black/15 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center",
-									children: /* @__PURE__ */ jsx("div", {
-										className: "w-10 h-10 rounded-full bg-white text-slate-900 border border-slate-200 flex items-center justify-center transform scale-90 group-hover:scale-100 transition-transform",
-										children: /* @__PURE__ */ jsx(Play, { className: "w-4 h-4 fill-slate-900 ml-0.5" })
-									})
-								})
-							]
-						}), /* @__PURE__ */ jsxs("div", {
-							className: "px-0.5 flex items-center justify-between gap-2",
-							children: [/* @__PURE__ */ jsx("h4", {
-								className: "text-xs font-medium text-slate-800 group-hover:text-violet-700 transition-colors truncate",
-								children: deck.title
-							}), /* @__PURE__ */ jsx("span", {
-								className: `text-[11px] font-medium shrink-0 ${deck.categoryColor}`,
-								children: deck.category
-							})]
-						})]
-					}, deck.id))
-				})
 			}),
 			/* @__PURE__ */ jsxs("div", {
 				className: "space-y-3 pt-3 border-t border-slate-200/80",

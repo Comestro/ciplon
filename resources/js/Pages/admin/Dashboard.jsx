@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Link } from '@inertiajs/react';
 import { 
   Package, 
@@ -13,7 +12,6 @@ import {
   Presentation,
   ShieldCheck,
   CheckCircle2,
-  Play,
   MapPin,
   Navigation
 } from 'lucide-react';
@@ -27,79 +25,6 @@ export default function Dashboard({ stats = {}, recentProducts = [], recentEnqui
   const totalEnquiries = stats.totalEnquiries ?? 0;
   const pendingEnquiries = stats.pendingEnquiries ?? 0;
 
-  const [activeFilter, setActiveFilter] = useState('all');
-
-  // SpaceWork Style Visual Cards for Products & Presentations
-  const adminDecks = [
-    {
-      id: 'brand-slide',
-      title: 'Ciplon Corporate Profile',
-      category: 'Brand Heritage',
-      categoryColor: 'text-violet-600',
-      tag: 'ISO 9001:2015 & WHO-GMP',
-      updated: 'Updated today',
-      bgGradient: 'from-violet-600 via-purple-600 to-indigo-700',
-      image: '/images/ciplon_logo.png',
-      isLogo: true,
-      slidesCount: 'Fixed #1',
-    },
-    {
-      id: 'amoxiclav',
-      title: 'AmoxiClav 625 Duo',
-      category: 'Antibiotics',
-      categoryColor: 'text-sky-600',
-      tag: '10x10 Alu-Alu Strip',
-      updated: 'Updated 20m ago',
-      bgGradient: 'from-sky-500 via-blue-600 to-indigo-600',
-      image: '/images/box_factocel_ix.jpg',
-      slidesCount: '12 Slides',
-    },
-    {
-      id: 'ciplocid',
-      title: 'Ciplocid-DSR Capsules',
-      category: 'Gastro Care',
-      categoryColor: 'text-purple-600',
-      tag: 'Rabeprazole + Domperidone',
-      updated: 'Updated 1h ago',
-      bgGradient: 'from-purple-600 via-fuchsia-600 to-pink-600',
-      image: '/images/box_globucel_sc.jpg',
-      slidesCount: '8 Slides',
-    },
-    {
-      id: 'cardiovast',
-      title: 'Cardiovast 20',
-      category: 'Cardiology Care',
-      categoryColor: 'text-blue-600',
-      tag: 'Atorvastatin Calcium IP',
-      updated: 'Updated 2h ago',
-      bgGradient: 'from-blue-600 via-indigo-600 to-cyan-600',
-      image: '/images/box_fibrogen_i.jpg',
-      slidesCount: '10 Slides',
-    },
-    {
-      id: 'aerobreathe',
-      title: 'AeroBreathe 200 Inhaler',
-      category: 'Pulmonology',
-      categoryColor: 'text-violet-600',
-      tag: 'Budesonide + Formoterol',
-      updated: 'Updated 4h ago',
-      bgGradient: 'from-indigo-600 via-violet-600 to-purple-800',
-      image: '/images/box_globucel_sc.jpg',
-      slidesCount: '14 Slides',
-    },
-    {
-      id: 'ciplonpara',
-      title: 'CiplonPara 650',
-      category: 'Analgesics',
-      categoryColor: 'text-purple-600',
-      tag: 'Paracetamol Tablets IP',
-      updated: 'Updated today',
-      bgGradient: 'from-fuchsia-600 via-purple-700 to-indigo-800',
-      image: '/images/box_factocel_ix.jpg',
-      slidesCount: '6 Slides',
-    },
-  ];
-
   return (
     <AdminLayout>
       <div className="space-y-8 pb-12 font-sans">
@@ -108,7 +33,7 @@ export default function Dashboard({ stats = {}, recentProducts = [], recentEnqui
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-4">
             <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-800">
-              Recents
+              Quick Actions
             </h2>
 
             <Link
@@ -179,106 +104,6 @@ export default function Dashboard({ stats = {}, recentProducts = [], recentEnqui
                 Inquiries ({pendingEnquiries})
               </span>
             </Link>
-          </div>
-        </div>
-
-        {/* 2. Segmented Pill Filter */}
-        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-200/50 w-fit">
-          <button
-            type="button"
-            onClick={() => setActiveFilter('all')}
-            className={`px-3 py-1 rounded-lg text-xs transition-colors cursor-pointer ${
-              activeFilter === 'all'
-                ? 'bg-white text-slate-900 font-semibold'
-                : 'text-slate-600 hover:text-slate-900 font-normal'
-            }`}
-          >
-            All Catalogs
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveFilter('active')}
-            className={`px-3 py-1 rounded-lg text-xs transition-colors cursor-pointer ${
-              activeFilter === 'active'
-                ? 'bg-white text-slate-900 font-semibold'
-                : 'text-slate-600 hover:text-slate-900 font-normal'
-            }`}
-          >
-            Active Formulations ({activeProducts})
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveFilter('leads')}
-            className={`px-3 py-1 rounded-lg text-xs transition-colors cursor-pointer ${
-              activeFilter === 'leads'
-                ? 'bg-white text-slate-900 font-semibold'
-                : 'text-slate-600 hover:text-slate-900 font-normal'
-            }`}
-          >
-            Trade Leads ({totalEnquiries})
-          </button>
-        </div>
-
-        {/* 3. Presentation Cards Grid (Clean Flat Minimal) */}
-        <div className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {adminDecks.map((deck) => (
-              <Link
-                key={deck.id}
-                href="/admin/products"
-                className="group flex flex-col space-y-2 cursor-pointer select-none"
-              >
-                {/* Visual Card Thumbnail (Zero Shadow) */}
-                <div className={`relative aspect-[16/10] w-full rounded-2xl bg-gradient-to-br ${deck.bgGradient} p-4 sm:p-5 overflow-hidden flex flex-col justify-between border border-white/10`}>
-                  
-                  {/* Top Label */}
-                  <div className="flex items-center justify-between z-10">
-                    <span className="text-[10px] font-medium tracking-wider uppercase text-white/80">
-                      Ciplon
-                    </span>
-                    <span className="px-2 py-0.5 rounded-full text-[9px] font-medium bg-white/20 text-white backdrop-blur-xs">
-                      {deck.slidesCount}
-                    </span>
-                  </div>
-
-                  {/* 3D Product Pack Image / Logo (No Drop Shadow) */}
-                  <div className="absolute right-3 -bottom-2 w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center opacity-90 group-hover:scale-105 transition-transform duration-200">
-                    <img
-                      src={deck.image}
-                      alt={deck.title}
-                      className={`max-h-full max-w-full ${deck.isLogo ? 'object-contain brightness-0 invert' : 'object-contain'}`}
-                      onError={(e) => {
-                        e.currentTarget.src = '/images/box_globucel_sc.jpg';
-                      }}
-                    />
-                  </div>
-
-                  {/* Title on Artwork */}
-                  <div className="z-10 max-w-[65%]">
-                    <h3 className="text-base sm:text-lg font-semibold text-white leading-snug tracking-tight">
-                      {deck.title}
-                    </h3>
-                  </div>
-
-                  {/* Hover Overlay (No Shadow) */}
-                  <div className="absolute inset-0 bg-black/15 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <div className="w-10 h-10 rounded-full bg-white text-slate-900 border border-slate-200 flex items-center justify-center transform scale-90 group-hover:scale-100 transition-transform">
-                      <Play className="w-4 h-4 fill-slate-900 ml-0.5" />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Subtitle Under Thumbnail */}
-                <div className="px-0.5 flex items-center justify-between gap-2">
-                  <h4 className="text-xs font-medium text-slate-800 group-hover:text-violet-700 transition-colors truncate">
-                    {deck.title}
-                  </h4>
-                  <span className={`text-[11px] font-medium shrink-0 ${deck.categoryColor}`}>
-                    {deck.category}
-                  </span>
-                </div>
-              </Link>
-            ))}
           </div>
         </div>
 
