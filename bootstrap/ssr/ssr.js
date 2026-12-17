@@ -8956,6 +8956,26 @@ function ThreeSlideBackground({ slideIndex = 0 }) {
 }
 // resources/js/Pages/mr/Detailing.jsx
 var Detailing_exports = /* @__PURE__ */ __exportAll({ default: () => Detailing });
+var AKUMS_PROOF_ITEMS = [
+	{
+		brand: "Dr. Reddy's",
+		brandLogo: "/images/brand_dr_reddys.jpg",
+		product: "Zovanta-DSR",
+		image: "/images/trust_dr_reddys_akums.jpg?v=3"
+	},
+	{
+		brand: "Macleods",
+		brandLogo: "/images/brand_macleods.jpg",
+		product: "Macleods Pharmaceuticals",
+		image: "/images/trust_macleods_akums.jpg?v=3"
+	},
+	{
+		brand: "INTAS",
+		brandLogo: "/images/brand_intas.jpg",
+		product: "Gabapin NT 300",
+		image: "/images/trust_intas_akums.jpg?v=3"
+	}
+];
 function Detailing({ products = [], doctors = [], company = {}, greeting = null }) {
 	const [selectedDoctorId, setSelectedDoctorId] = useState("");
 	const [orderedProducts, setOrderedProducts] = useState([]);
@@ -8984,6 +9004,7 @@ function Detailing({ products = [], doctors = [], company = {}, greeting = null 
 	}, [products]);
 	const selectedDoctor = doctors.find((d) => String(d.id) === String(selectedDoctorId));
 	const includedProducts = orderedProducts.filter((p) => selectedProductIds.has(p.id));
+	const pairedProducts = includedProducts.length > 0 ? includedProducts : orderedProducts;
 	const slides = [
 		{
 			type: "greeting",
@@ -8995,10 +9016,12 @@ function Detailing({ products = [], doctors = [], company = {}, greeting = null 
 			type: "brand_intro",
 			id: "slide-brand"
 		},
-		{
-			type: "manufacturing_akums",
-			id: "slide-mfg-akums"
-		},
+		...AKUMS_PROOF_ITEMS.map((proof, idx) => ({
+			type: "manufacturing_akums_pair",
+			id: `slide-mfg-akums-${idx}`,
+			proof,
+			product: pairedProducts.length > 0 ? pairedProducts[idx % pairedProducts.length] : null
+		})),
 		{
 			type: "manufacturing_competitors",
 			id: "slide-mfg"
@@ -9540,33 +9563,91 @@ function Detailing({ products = [], doctors = [], company = {}, greeting = null 
 									})
 								]
 							}),
-							slides[currentSlideIndex].type === "manufacturing_akums" && /* @__PURE__ */ jsxs("div", {
-								className: "py-2 sm:py-4 w-full space-y-5",
-								children: [/* @__PURE__ */ jsxs("div", {
-									className: "flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-7 text-center sm:text-left pb-4 border-b border-slate-100",
-									children: [/* @__PURE__ */ jsx("img", {
-										src: "/images/akums_logo.png",
-										alt: "Akums Drugs & Pharmaceuticals Ltd.",
-										className: "h-28 sm:h-36 w-auto object-contain shrink-0"
-									}), /* @__PURE__ */ jsxs("div", {
-										className: "space-y-1",
-										children: [/* @__PURE__ */ jsx("h2", {
-											className: "text-2xl sm:text-4xl font-extrabold text-[#0c2340] tracking-tight",
-											children: "Pure & Cure Healthcare Pvt. Ltd."
-										}), /* @__PURE__ */ jsxs("p", {
-											className: "text-xs sm:text-sm text-slate-500",
+							slides[currentSlideIndex].type === "manufacturing_akums_pair" && (() => {
+								const { proof, product: ciplonProd } = slides[currentSlideIndex];
+								const ciplonImg = ciplonProd ? resolveProductImageUrl(ciplonProd, "/images/ciplon_d.png") : "/images/ciplon_d.png";
+								return /* @__PURE__ */ jsxs("div", {
+									className: "py-2 sm:py-4 w-full space-y-5",
+									children: [/* @__PURE__ */ jsxs("div", {
+										className: "flex flex-wrap items-center justify-center gap-3 pb-3 border-b border-slate-100 text-center",
+										children: [/* @__PURE__ */ jsx("img", {
+											src: "/images/akums_logo.png",
+											alt: "Akums Drugs & Pharmaceuticals Ltd.",
+											className: "h-10 sm:h-12 w-auto object-contain"
+										}), /* @__PURE__ */ jsxs("span", {
+											className: "text-xs sm:text-sm font-semibold text-slate-600",
 											children: [
-												"A subsidiary of ",
+												"Same Manufacturer:",
+												" ",
 												/* @__PURE__ */ jsx("strong", {
-													className: "text-[#c59324]",
-													children: "Akums Drugs & Pharmaceuticals Ltd."
+													className: "text-[#0c2340]",
+													children: "Pure & Cure Healthcare Pvt. Ltd."
 												}),
-												" • Haridwar & Baddi Units"
+												" ",
+												/* @__PURE__ */ jsx("span", {
+													className: "text-[#c59324] font-bold",
+													children: "(Akums Group)"
+												})
 											]
 										})]
+									}), /* @__PURE__ */ jsxs("div", {
+										className: "grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center",
+										children: [/* @__PURE__ */ jsxs("div", {
+											className: "space-y-3",
+											children: [/* @__PURE__ */ jsx("div", {
+												className: "aspect-[4/3] w-full rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80",
+												children: /* @__PURE__ */ jsx("img", {
+													src: proof.image,
+													alt: `${proof.brand} manufactured by Pure & Cure Healthcare (Akums)`,
+													className: "w-full h-full object-cover"
+												})
+											}), /* @__PURE__ */ jsxs("div", {
+												className: "flex items-center justify-between px-1",
+												children: [/* @__PURE__ */ jsx("img", {
+													src: proof.brandLogo,
+													alt: proof.brand,
+													className: "h-7 sm:h-8 w-auto object-contain rounded"
+												}), /* @__PURE__ */ jsx("span", {
+													className: "text-xs sm:text-sm font-bold text-slate-700",
+													children: proof.product
+												})]
+											})]
+										}), ciplonProd && /* @__PURE__ */ jsxs("div", {
+											className: "space-y-3",
+											children: [/* @__PURE__ */ jsx("div", {
+												className: "aspect-[4/3] w-full rounded-2xl bg-slate-50/70 border border-amber-200/60 p-5 sm:p-8 flex items-center justify-center",
+												children: /* @__PURE__ */ jsx("img", {
+													src: ciplonImg,
+													alt: ciplonProd.brand_name,
+													className: "max-h-full max-w-full object-contain",
+													onError: (e) => {
+														e.currentTarget.src = "/images/ciplon_d.png";
+													}
+												})
+											}), /* @__PURE__ */ jsxs("div", {
+												className: "flex items-center justify-between gap-3 px-1",
+												children: [/* @__PURE__ */ jsxs("div", {
+													className: "min-w-0",
+													children: [/* @__PURE__ */ jsx("h3", {
+														className: "text-lg sm:text-2xl font-extrabold text-[#0c2340] truncate",
+														children: ciplonProd.brand_name
+													}), /* @__PURE__ */ jsx("p", {
+														className: "text-xs text-slate-500 truncate",
+														children: ciplonProd.compositions && ciplonProd.compositions.length > 0 ? ciplonProd.compositions.map((c) => `${c.ingredient_name} ${c.strength}${c.unit || "mg"}`).join(" + ") : ciplonProd.generic_name
+													})]
+												}), /* @__PURE__ */ jsx("img", {
+													src: logoUrl,
+													alt: "Ciplon Pharma",
+													className: "h-8 sm:h-10 w-auto object-contain shrink-0",
+													onError: (e) => {
+														e.currentTarget.src = "/images/ciplon_logo.png";
+													}
+												})]
+											})]
+										})]
 									})]
-								}), /* @__PURE__ */ jsx(ManufacturerTrustProof, { compact: true })]
-							}),
+								});
+							})(),
 							slides[currentSlideIndex].type === "product" && (() => {
 								const prod = slides[currentSlideIndex].data;
 								const imageUrl = resolveProductImageUrl(prod, "/images/ciplon_d.png");

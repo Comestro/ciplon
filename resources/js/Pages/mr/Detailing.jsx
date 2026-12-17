@@ -26,6 +26,27 @@ import ThreeSlideBackground from '../../components/mr/ThreeSlideBackground';
 import toast from 'react-hot-toast';
 import { resolveProductImageUrl } from '../../utils/media';
 
+const AKUMS_PROOF_ITEMS = [
+  {
+    brand: "Dr. Reddy's",
+    brandLogo: '/images/brand_dr_reddys.jpg',
+    product: 'Zovanta-DSR',
+    image: '/images/trust_dr_reddys_akums.jpg?v=3',
+  },
+  {
+    brand: 'Macleods',
+    brandLogo: '/images/brand_macleods.jpg',
+    product: 'Macleods Pharmaceuticals',
+    image: '/images/trust_macleods_akums.jpg?v=3',
+  },
+  {
+    brand: 'INTAS',
+    brandLogo: '/images/brand_intas.jpg',
+    product: 'Gabapin NT 300',
+    image: '/images/trust_intas_akums.jpg?v=3',
+  },
+];
+
 export default function Detailing({ products = [], doctors = [], company = {}, greeting = null }) {
   // Setup State
   const [selectedDoctorId, setSelectedDoctorId] = useState('');
@@ -80,6 +101,8 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
   // Slide 3: Manufacturing Facility #2 (Walpar Wellness)
   // Slide 4 ... N+3: Product Slides (arranged order)
   // Final Slide: Recap
+  const pairedProducts = includedProducts.length > 0 ? includedProducts : orderedProducts;
+
   const hasGreeting = Boolean(greeting?.enabled && greeting?.message?.trim());
   const slides = [
     {
@@ -89,7 +112,12 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
       logo_url: greeting?.logo_url || null,
     },
     { type: 'brand_intro', id: 'slide-brand' },
-    { type: 'manufacturing_akums', id: 'slide-mfg-akums' },
+    ...AKUMS_PROOF_ITEMS.map((proof, idx) => ({
+      type: 'manufacturing_akums_pair',
+      id: `slide-mfg-akums-${idx}`,
+      proof,
+      product: pairedProducts.length > 0 ? pairedProducts[idx % pairedProducts.length] : null,
+    })),
     { type: 'manufacturing_competitors', id: 'slide-mfg' },
     ...includedProducts.map((p) => ({ type: 'product', id: `prod-${p.id}`, data: p })),
     { type: 'recap', id: 'slide-recap' },
@@ -668,30 +696,91 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
               )}
 
               {/* ------------------------------------------------------------- */}
-              {/* SLIDE 3: MANUFACTURING PARTNER #2 - PURE & CURE (AKUMS GROUP) */}
+              {/* SLIDE 3..5: 1 BRAND PROOF + 1 CIPLON PRODUCT PER SLIDE        */}
               {/* ------------------------------------------------------------- */}
-              {slides[currentSlideIndex].type === 'manufacturing_akums' && (
-                <div className="py-2 sm:py-4 w-full space-y-5">
-                  {/* Clean Centered Akums / Pure & Cure Header with Larger Logo */}
-                  <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-7 text-center sm:text-left pb-4 border-b border-slate-100">
-                    <img
-                      src="/images/akums_logo.png"
-                      alt="Akums Drugs & Pharmaceuticals Ltd."
-                      className="h-28 sm:h-36 w-auto object-contain shrink-0"
-                    />
-                    <div className="space-y-1">
-                      <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0c2340] tracking-tight">
-                        Pure &amp; Cure Healthcare Pvt. Ltd.
-                      </h2>
-                      <p className="text-xs sm:text-sm text-slate-500">
-                        A subsidiary of <strong className="text-[#c59324]">Akums Drugs &amp; Pharmaceuticals Ltd.</strong> • Haridwar &amp; Baddi Units
-                      </p>
-                    </div>
-                  </div>
+              {slides[currentSlideIndex].type === 'manufacturing_akums_pair' && (
+                (() => {
+                  const { proof, product: ciplonProd } = slides[currentSlideIndex];
+                  const ciplonImg = ciplonProd ? resolveProductImageUrl(ciplonProd, '/images/ciplon_d.png') : '/images/ciplon_d.png';
 
-                  {/* Full-Width Large Wrapper Zoom Proof (Dr. Reddy's, Macleods, INTAS) */}
-                  <ManufacturerTrustProof compact />
-                </div>
+                  return (
+                    <div className="py-2 sm:py-4 w-full space-y-5">
+                      {/* Slim Shared Manufacturer Banner */}
+                      <div className="flex flex-wrap items-center justify-center gap-3 pb-3 border-b border-slate-100 text-center">
+                        <img
+                          src="/images/akums_logo.png"
+                          alt="Akums Drugs & Pharmaceuticals Ltd."
+                          className="h-10 sm:h-12 w-auto object-contain"
+                        />
+                        <span className="text-xs sm:text-sm font-semibold text-slate-600">
+                          Same Manufacturer:{' '}
+                          <strong className="text-[#0c2340]">Pure &amp; Cure Healthcare Pvt. Ltd.</strong>{' '}
+                          <span className="text-[#c59324] font-bold">(Akums Group)</span>
+                        </span>
+                      </div>
+
+                      {/* 2-Column 1-on-1 Comparison: Top Brand Wrapper Proof vs Ciplon Product */}
+                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center">
+                        {/* Left: Original Top Brand Wrapper Zoom Proof */}
+                        <div className="space-y-3">
+                          <div className="aspect-[4/3] w-full rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80">
+                            <img
+                              src={proof.image}
+                              alt={`${proof.brand} manufactured by Pure & Cure Healthcare (Akums)`}
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                          <div className="flex items-center justify-between px-1">
+                            <img
+                              src={proof.brandLogo}
+                              alt={proof.brand}
+                              className="h-7 sm:h-8 w-auto object-contain rounded"
+                            />
+                            <span className="text-xs sm:text-sm font-bold text-slate-700">
+                              {proof.product}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Right: Ciplon's Own Product from Same Manufacturer */}
+                        {ciplonProd && (
+                          <div className="space-y-3">
+                            <div className="aspect-[4/3] w-full rounded-2xl bg-slate-50/70 border border-amber-200/60 p-5 sm:p-8 flex items-center justify-center">
+                              <img
+                                src={ciplonImg}
+                                alt={ciplonProd.brand_name}
+                                className="max-h-full max-w-full object-contain"
+                                onError={(e) => {
+                                  e.currentTarget.src = '/images/ciplon_d.png';
+                                }}
+                              />
+                            </div>
+                            <div className="flex items-center justify-between gap-3 px-1">
+                              <div className="min-w-0">
+                                <h3 className="text-lg sm:text-2xl font-extrabold text-[#0c2340] truncate">
+                                  {ciplonProd.brand_name}
+                                </h3>
+                                <p className="text-xs text-slate-500 truncate">
+                                  {ciplonProd.compositions && ciplonProd.compositions.length > 0
+                                    ? ciplonProd.compositions.map((c) => `${c.ingredient_name} ${c.strength}${c.unit || 'mg'}`).join(' + ')
+                                    : ciplonProd.generic_name}
+                                </p>
+                              </div>
+                              <img
+                                src={logoUrl}
+                                alt="Ciplon Pharma"
+                                className="h-8 sm:h-10 w-auto object-contain shrink-0"
+                                onError={(e) => {
+                                  e.currentTarget.src = '/images/ciplon_logo.png';
+                                }}
+                              />
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })()
               )}
 
               {/* ------------------------------------------------------------- */}

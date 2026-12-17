@@ -62,7 +62,7 @@ Route::middleware('guest')->group(function () {
         ->name('password.reset.submit');
 });
 
-Route::match(['get', 'post'], '/logout', [LoginController::class, 'destroy'])
+Route::post('/logout', [LoginController::class, 'destroy'])
     ->name('logout');
 
 // Admin Routes

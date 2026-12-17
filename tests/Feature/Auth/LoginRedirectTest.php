@@ -69,14 +69,14 @@ test('user can logout via standard post request', function () {
     $this->assertGuest();
 });
 
-test('user can logout via standard get request', function () {
+test('get request to logout does not log out authenticated user', function () {
     $mr = User::factory()->create(['role' => 'mr']);
     $mr->assignRole('mr');
 
     $response = $this->actingAs($mr)->get('/logout');
 
-    $response->assertRedirect('/login');
-    $this->assertGuest();
+    $response->assertStatus(405);
+    $this->assertAuthenticatedAs($mr);
 });
 
 test('authenticated mr accessing admin dashboard is redirected to mr dashboard', function () {
