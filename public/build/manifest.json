@@ -34,7 +34,7 @@
     "isDynamicEntry": true
   },
   "resources/css/app.css": {
-    "file": "assets/app-DdiFl_tf.css",
+    "file": "assets/app-CSOPmxtQ.css",
     "name": "app",
     "names": [
       "app.css"
@@ -43,7 +43,7 @@
     "isEntry": true
   },
   "resources/js/app.jsx": {
-    "file": "assets/app-D9nD8KIm.js",
+    "file": "assets/app-D5GZiBKR.js",
     "name": "app",
     "src": "resources/js/app.jsx",
     "isEntry": true,
@@ -51,7 +51,7 @@
       "node_modules/three/build/three.module.js"
     ],
     "css": [
-      "assets/app-DdiFl_tf.css"
+      "assets/app-CSOPmxtQ.css"
     ]
   }
 }

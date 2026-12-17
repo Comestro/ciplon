@@ -30,6 +30,8 @@ class Product extends Model
         'precautions',
         'storage',
         'prescription_type',
+        'manufacturer',
+        'manufacturer_details',
         'status',
         'is_featured',
         'created_by',

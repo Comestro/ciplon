@@ -61,6 +61,7 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
   // Slideshow Presentation State
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
+  const [proofOffset, setProofOffset] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [timeGreeting, setTimeGreeting] = useState('Good Day');
 
@@ -112,14 +113,9 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
       logo_url: greeting?.logo_url || null,
     },
     { type: 'brand_intro', id: 'slide-brand' },
-    ...AKUMS_PROOF_ITEMS.map((proof, idx) => ({
-      type: 'manufacturing_akums_pair',
-      id: `slide-mfg-akums-${idx}`,
-      proof,
-      product: pairedProducts.length > 0 ? pairedProducts[idx % pairedProducts.length] : null,
-    })),
+    { type: 'manufacturing_akums', id: 'slide-mfg-akums' },
     { type: 'manufacturing_competitors', id: 'slide-mfg' },
-    ...includedProducts.map((p) => ({ type: 'product', id: `prod-${p.id}`, data: p })),
+    ...includedProducts.map((p, idx) => ({ type: 'product', id: `prod-${p.id}`, data: p, productIndex: idx })),
     { type: 'recap', id: 'slide-recap' },
   ];
 
@@ -583,29 +579,19 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
               {/* SLIDE 1: TIME-BASED DOCTOR GREETING                           */}
               {/* ------------------------------------------------------------- */}
               {slides[currentSlideIndex].type === 'greeting' && (
-                <div className="py-12 sm:py-20 text-center space-y-6 max-w-3xl mx-auto">
-                  <div className="w-16 h-16 rounded-2xl bg-amber-50 border border-amber-200/70 text-[#c59324] flex items-center justify-center mx-auto">
-                    <Stethoscope className="w-8 h-8 stroke-[1.8]" />
-                  </div>
-
-                  <div className="space-y-3">
-                    <span className="inline-block text-xs sm:text-sm font-bold uppercase tracking-widest text-[#c59324]">
-                      {timeGreeting}
-                    </span>
-                    <h1 className="text-4xl sm:text-6xl font-extrabold text-[#0c2340] tracking-tight leading-tight">
-                      Hello {selectedDoctor ? `Dr. ${selectedDoctor.name}` : 'Doctor'}!
-                    </h1>
-                    {selectedDoctor?.specialization && (
-                      <p className="text-sm sm:text-base font-medium text-slate-500">
-                        {selectedDoctor.specialization}
-                        {selectedDoctor.clinic_hospital_name ? ` • ${selectedDoctor.clinic_hospital_name}` : ''}
-                      </p>
-                    )}
-                  </div>
-
-                  <p className="text-sm sm:text-base text-slate-500 max-w-md mx-auto leading-relaxed">
-                    {slides[currentSlideIndex].message || "Thank you for your valuable time. Let's explore Ciplon Pharma's WHO-GMP validated formulations."}
+                <div className="py-16 sm:py-24 text-center space-y-4 max-w-4xl mx-auto">
+                  <p className="text-xl sm:text-3xl font-bold uppercase tracking-[0.2em] text-[#c59324]">
+                    {timeGreeting}
                   </p>
+                  <h1 className="text-5xl sm:text-7xl font-extrabold text-[#0c2340] tracking-tight leading-tight">
+                    Hello {selectedDoctor ? `Dr. ${selectedDoctor.name}` : 'Doctor'}!
+                  </h1>
+                  {selectedDoctor?.specialization && (
+                    <p className="text-sm sm:text-base font-medium text-slate-500 pt-1">
+                      {selectedDoctor.specialization}
+                      {selectedDoctor.clinic_hospital_name ? ` • ${selectedDoctor.clinic_hospital_name}` : ''}
+                    </p>
+                  )}
                 </div>
               )}
 
@@ -619,7 +605,7 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
                     <img
                       src={logoUrl}
                       alt={company?.name || 'Ciplon Pharma'}
-                      className="h-44 sm:h-64 lg:h-72 w-auto object-contain"
+                      className="h-52 sm:h-72 lg:h-80 w-auto object-contain"
                       onError={(e) => {
                         e.currentTarget.src = '/images/ciplon_logo.png';
                       }}
@@ -663,21 +649,55 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
               )}
 
               {/* ------------------------------------------------------------- */}
-              {/* SLIDE 2: MANUFACTURING PARTNER #1 - WALPAR WELLNESS           */}
+              {/* SLIDE 3: MANUFACTURING PARTNER #1 - AKUMS (PURE & CURE)       */}
+              {/* ------------------------------------------------------------- */}
+              {slides[currentSlideIndex].type === 'manufacturing_akums' && (
+                <div className="py-6 sm:py-10 max-w-2xl mx-auto text-center space-y-6">
+                  <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-slate-900">
+                    Manufacturing Partner
+                  </p>
+
+                  <div className="flex items-center justify-center">
+                    <img
+                      src="/images/akums_logo.png"
+                      alt="Akums Drugs & Pharmaceuticals Ltd."
+                      className="h-48 sm:h-60 lg:h-64 w-auto object-contain"
+                    />
+                  </div>
+
+                  <h2 className="text-lg sm:text-xl font-bold text-[#0c2340]">
+                    Pure &amp; Cure Healthcare Pvt. Ltd.
+                  </h2>
+
+                  <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-xs font-bold">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                      <span>WHO-GMP Certified</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-50 text-[#0c2340] border border-amber-200/70 text-xs font-semibold">
+                      <ShieldCheck className="w-3.5 h-3.5 text-[#c59324]" />
+                      <span>India&apos;s #1 CDMO (12%+ Market Supply)</span>
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {/* ------------------------------------------------------------- */}
+              {/* SLIDE 4: MANUFACTURING PARTNER #2 - WALPAR WELLNESS           */}
               {/* ------------------------------------------------------------- */}
               {slides[currentSlideIndex].type === 'manufacturing_competitors' && (
-                <div className="py-6 sm:py-12 max-w-2xl mx-auto text-center space-y-7">
+                <div className="py-6 sm:py-10 max-w-2xl mx-auto text-center space-y-6">
+                  <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-slate-900">
+                    Manufacturing Partner
+                  </p>
+
                   <div className="flex items-center justify-center">
                     <img
                       src="/images/walpar_logo.png"
                       alt="Walpar Wellness Pvt. Ltd."
-                      className="h-40 sm:h-52 lg:h-56 w-auto object-contain"
+                      className="h-48 sm:h-60 lg:h-64 w-auto object-contain"
                     />
                   </div>
-
-                  <p className="text-xs sm:text-sm text-slate-500 max-w-lg mx-auto leading-relaxed">
-                    Plot No. 2/A &amp; 06, Opp. Sabarmati Gas Station, Khatraj, Kalol, Gandhinagar, Gujarat – 382721
-                  </p>
 
                   <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
                     <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-xs font-bold">
@@ -696,108 +716,31 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
               )}
 
               {/* ------------------------------------------------------------- */}
-              {/* SLIDE 3..5: 1 BRAND PROOF + 1 CIPLON PRODUCT PER SLIDE        */}
-              {/* ------------------------------------------------------------- */}
-              {slides[currentSlideIndex].type === 'manufacturing_akums_pair' && (
-                (() => {
-                  const { proof, product: ciplonProd } = slides[currentSlideIndex];
-                  const ciplonImg = ciplonProd ? resolveProductImageUrl(ciplonProd, '/images/ciplon_d.png') : '/images/ciplon_d.png';
-
-                  return (
-                    <div className="py-2 sm:py-4 w-full space-y-5">
-                      {/* Slim Shared Manufacturer Banner */}
-                      <div className="flex flex-wrap items-center justify-center gap-3 pb-3 border-b border-slate-100 text-center">
-                        <img
-                          src="/images/akums_logo.png"
-                          alt="Akums Drugs & Pharmaceuticals Ltd."
-                          className="h-10 sm:h-12 w-auto object-contain"
-                        />
-                        <span className="text-xs sm:text-sm font-semibold text-slate-600">
-                          Same Manufacturer:{' '}
-                          <strong className="text-[#0c2340]">Pure &amp; Cure Healthcare Pvt. Ltd.</strong>{' '}
-                          <span className="text-[#c59324] font-bold">(Akums Group)</span>
-                        </span>
-                      </div>
-
-                      {/* 2-Column 1-on-1 Comparison: Top Brand Wrapper Proof vs Ciplon Product */}
-                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center">
-                        {/* Left: Original Top Brand Wrapper Zoom Proof */}
-                        <div className="space-y-3">
-                          <div className="aspect-[4/3] w-full rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80">
-                            <img
-                              src={proof.image}
-                              alt={`${proof.brand} manufactured by Pure & Cure Healthcare (Akums)`}
-                              className="w-full h-full object-cover"
-                            />
-                          </div>
-                          <div className="flex items-center justify-between px-1">
-                            <img
-                              src={proof.brandLogo}
-                              alt={proof.brand}
-                              className="h-7 sm:h-8 w-auto object-contain rounded"
-                            />
-                            <span className="text-xs sm:text-sm font-bold text-slate-700">
-                              {proof.product}
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Right: Ciplon's Own Product from Same Manufacturer */}
-                        {ciplonProd && (
-                          <div className="space-y-3">
-                            <div className="aspect-[4/3] w-full rounded-2xl bg-slate-50/70 border border-amber-200/60 p-5 sm:p-8 flex items-center justify-center">
-                              <img
-                                src={ciplonImg}
-                                alt={ciplonProd.brand_name}
-                                className="max-h-full max-w-full object-contain"
-                                onError={(e) => {
-                                  e.currentTarget.src = '/images/ciplon_d.png';
-                                }}
-                              />
-                            </div>
-                            <div className="flex items-center justify-between gap-3 px-1">
-                              <div className="min-w-0">
-                                <h3 className="text-lg sm:text-2xl font-extrabold text-[#0c2340] truncate">
-                                  {ciplonProd.brand_name}
-                                </h3>
-                                <p className="text-xs text-slate-500 truncate">
-                                  {ciplonProd.compositions && ciplonProd.compositions.length > 0
-                                    ? ciplonProd.compositions.map((c) => `${c.ingredient_name} ${c.strength}${c.unit || 'mg'}`).join(' + ')
-                                    : ciplonProd.generic_name}
-                                </p>
-                              </div>
-                              <img
-                                src={logoUrl}
-                                alt="Ciplon Pharma"
-                                className="h-8 sm:h-10 w-auto object-contain shrink-0"
-                                onError={(e) => {
-                                  e.currentTarget.src = '/images/ciplon_logo.png';
-                                }}
-                              />
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })()
-              )}
-
-              {/* ------------------------------------------------------------- */}
-              {/* SLIDE 4...N: PRODUCT SLIDE (Minimal, Clean, Large Image & Text)*/}
+              {/* SLIDE 5..N: PRODUCT INFO + SIDE-BY-SIDE TOP BRAND COMPARISON  */}
               {/* ------------------------------------------------------------- */}
               {slides[currentSlideIndex].type === 'product' && (
                 (() => {
                   const prod = slides[currentSlideIndex].data;
+                  const prodIdx = slides[currentSlideIndex].productIndex ?? 0;
                   const imageUrl = resolveProductImageUrl(prod, '/images/ciplon_d.png');
+                  const mfgName = prod.manufacturer || '';
+                  const isWalpar = mfgName.toLowerCase().includes('walpar');
+                  const isCustomOther = Boolean(
+                    mfgName &&
+                    !mfgName.toLowerCase().includes('akums') &&
+                    !mfgName.toLowerCase().includes('pure & cure') &&
+                    !isWalpar
+                  );
+                  const activeProofIdx = (prodIdx + proofOffset) % AKUMS_PROOF_ITEMS.length;
+                  const activeProof = AKUMS_PROOF_ITEMS[activeProofIdx];
 
                   return (
-                    <div className="py-2 sm:py-6">
-                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+                    <div className="py-2 sm:py-4">
+                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
 
-                        {/* LEFT COLUMN: EXTRA LARGE PRODUCT PACK IMAGE (Clean, Borderless, No shadow) */}
-                        <div className="lg:col-span-6 flex flex-col items-center justify-center space-y-4">
-                          <div className="w-full h-80 sm:h-[430px] lg:h-[490px] rounded-3xl bg-slate-50/60 p-6 sm:p-10 flex items-center justify-center">
+                        {/* LEFT COLUMN: CIPLON PRODUCT IMAGE + INFO */}
+                        <div className="lg:col-span-6 space-y-4">
+                          <div className="w-full h-52 sm:h-64 rounded-2xl bg-slate-50/70 border border-slate-100 p-4 sm:p-6 flex items-center justify-center">
                             <img
                               src={imageUrl}
                               alt={prod.brand_name}
@@ -808,78 +751,178 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
                             />
                           </div>
 
-                          <div className="flex items-center gap-2 flex-wrap justify-center">
-                            <span className="px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-900 text-white">
-                              {prod.dosage_form || 'Formulation'}
-                            </span>
-                            {prod.packaging_type && (
-                              <span className="px-4 py-1.5 rounded-full text-xs font-semibold text-slate-700 bg-slate-100">
-                                {prod.packaging_type}
+                          <div className="space-y-2">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="text-[11px] font-bold text-[#c59324] uppercase tracking-widest">
+                                {prod.category?.name || 'Therapeutic Formulation'}
                               </span>
-                            )}
-                            {prod.sku && (
-                              <span className="px-3.5 py-1.5 rounded-full text-[11px] font-mono font-medium text-slate-500 bg-slate-50">
-                                SKU: {prod.sku}
+                              <span className="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-slate-900 text-white">
+                                {prod.dosage_form || 'Formulation'}
                               </span>
-                            )}
+                            </div>
+
+                            <h1 className="text-2xl sm:text-4xl font-extrabold text-[#0c2340] tracking-tight leading-tight">
+                              {prod.brand_name}
+                            </h1>
+
+                            <div className="py-2.5 border-y border-slate-100">
+                              {prod.compositions && prod.compositions.length > 0 ? (
+                                <p className="text-[11px] sm:text-xs font-semibold text-[#0c2340] leading-relaxed">
+                                  {prod.compositions.map((comp, idx) => (
+                                    <span key={comp.id || idx}>
+                                      <span>{comp.ingredient_name}</span>{' '}
+                                      <span className="text-[#c59324] font-bold">
+                                        {comp.strength}{comp.unit || 'mg'}
+                                      </span>
+                                      {idx < prod.compositions.length - 1 && (
+                                        <span className="text-slate-400 font-bold mx-1">+</span>
+                                      )}
+                                    </span>
+                                  ))}
+                                </p>
+                              ) : (
+                                <p className="text-[11px] sm:text-xs font-semibold text-[#0c2340] leading-relaxed">
+                                  {prod.generic_name}
+                                </p>
+                              )}
+                            </div>
+
+                            <div className="pt-1 text-xs">
+                              <p className="text-slate-600">
+                                <span className="font-bold text-[#c59324]">Manufactured By:</span>{' '}
+                                <span className="font-semibold text-[#0c2340]">
+                                  {prod.manufacturer || 'Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare Pvt. Ltd.)'}
+                                </span>
+                              </p>
+                              {prod.manufacturer_details && (
+                                <p className="text-[11px] text-slate-400 mt-0.5">{prod.manufacturer_details}</p>
+                              )}
+                            </div>
                           </div>
                         </div>
 
-                        {/* RIGHT COLUMN: BRAND NAME, + + SALT & CONCISE DETAILS */}
-                        <div className="lg:col-span-6 space-y-5">
-                          {/* 1. Category, Brand Name & Dosage Form */}
-                          <div className="space-y-1.5">
-                            <span className="text-xs font-bold text-[#c59324] uppercase tracking-widest block">
-                              {prod.category?.name || 'Therapeutic Formulation'}
-                            </span>
-                            <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0c2340] tracking-tight leading-tight">
-                              {prod.brand_name}
-                            </h1>
-                          </div>
+                        {/* RIGHT COLUMN: COMPARE WITH EXISTING TOP BRAND (SAME MANUFACTURER) */}
+                        <div className="lg:col-span-6 space-y-3.5 lg:border-l lg:border-slate-100 lg:pl-8">
+                          {isWalpar ? (
+                            <>
+                              <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+                                <div className="flex items-center gap-2.5">
+                                  <img
+                                    src="/images/walpar_logo.png"
+                                    alt="Walpar Wellness"
+                                    className="h-11 sm:h-12 w-auto object-contain"
+                                  />
+                                  <div className="text-left">
+                                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#c59324]">
+                                      Manufacturing Partner
+                                    </p>
+                                    <p className="text-xs font-bold text-[#0c2340]">
+                                      Walpar Wellness Pvt. Ltd.
+                                    </p>
+                                  </div>
+                                </div>
+                                <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200/70">
+                                  WHO-GMP
+                                </span>
+                              </div>
 
-                          {/* 2. Salt / Composition in Clean + + Format */}
-                          <div className="py-3.5 border-y border-slate-100">
-                            {prod.compositions && prod.compositions.length > 0 ? (
-                              <p className="text-sm sm:text-lg font-bold text-[#0c2340] leading-relaxed">
-                                {prod.compositions.map((comp, idx) => (
-                                  <span key={comp.id || idx}>
-                                    <span>{comp.ingredient_name}</span>{' '}
-                                    <span className="text-[#c59324] font-extrabold">
-                                      {comp.strength}{comp.unit || 'mg'}
-                                    </span>
-                                    {idx < prod.compositions.length - 1 && (
-                                      <span className="text-slate-400 font-bold mx-2">+</span>
-                                    )}
-                                  </span>
+                              <p className="text-xs font-semibold text-slate-600">
+                                Leading Brands Manufactured at This Same Facility:
+                              </p>
+
+                              <div className="grid grid-cols-3 gap-2.5">
+                                {[
+                                  'Sun Pharma',
+                                  'Cipla',
+                                  'Alkem Labs',
+                                  'Torrent Pharma',
+                                  'Mankind',
+                                  'Abbott',
+                                  'Intas Pharma',
+                                  'Lupin',
+                                  "Dr. Reddy's",
+                                ].map((brand) => (
+                                  <div
+                                    key={brand}
+                                    className="px-3 py-3 rounded-xl bg-slate-50 border border-slate-200/70 text-center"
+                                  >
+                                    <span className="text-xs font-bold text-[#0c2340]">{brand}</span>
+                                  </div>
                                 ))}
-                              </p>
-                            ) : (
-                              <p className="text-sm sm:text-lg font-bold text-[#0c2340] leading-relaxed">
-                                {prod.generic_name}
-                              </p>
-                            )}
-                          </div>
-
-                          {/* 3. Concise Indications & Dosage (Flat, Less Text) */}
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-xs">
-                            <div>
-                              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
-                                Indications
+                              </div>
+                            </>
+                          ) : isCustomOther ? (
+                            <div className="p-6 rounded-2xl bg-slate-50/80 border border-slate-200/70 space-y-2">
+                              <span className="text-[10px] font-bold uppercase tracking-wider text-[#c59324]">
+                                Verified Manufacturing Partner
                               </span>
-                              <p className="text-slate-600 leading-relaxed line-clamp-3">
-                                {prod.indications || 'Primary and secondary targeted clinical therapy.'}
-                              </p>
+                              <h3 className="text-lg font-extrabold text-[#0c2340]">{mfgName}</h3>
+                              {prod.manufacturer_details && (
+                                <p className="text-xs text-slate-600 leading-relaxed">{prod.manufacturer_details}</p>
+                              )}
                             </div>
+                          ) : (
+                            <>
+                              <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+                                <div className="flex items-center gap-2.5">
+                                  <img
+                                    src="/images/akums_logo.png"
+                                    alt="Akums Drugs & Pharmaceuticals Ltd."
+                                    className="h-11 sm:h-12 w-auto object-contain"
+                                  />
+                                  <div>
+                                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#c59324]">
+                                      Manufacturing Partner
+                                    </p>
+                                    <p className="text-xs font-bold text-[#0c2340]">
+                                      Pure &amp; Cure Healthcare Pvt. Ltd.
+                                    </p>
+                                  </div>
+                                </div>
+                              </div>
 
-                            <div>
-                              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
-                                Dosage
-                              </span>
-                              <p className="text-slate-600 leading-relaxed line-clamp-3">
-                                {prod.directions || 'As prescribed by physician or healthcare specialist.'}
-                              </p>
-                            </div>
-                          </div>
+                              <div className="aspect-[4/3] w-full rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80">
+                                <img
+                                  src={activeProof.image}
+                                  alt={`${activeProof.brand} manufactured by Pure & Cure Healthcare (Akums)`}
+                                  className="w-full h-full object-cover"
+                                />
+                              </div>
+
+                              <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+                                <div className="flex items-center gap-2.5">
+                                  <img
+                                    src={activeProof.brandLogo}
+                                    alt={activeProof.brand}
+                                    className="h-7 w-auto object-contain rounded"
+                                  />
+                                  <span className="text-xs font-bold text-slate-700">
+                                    {activeProof.product}
+                                  </span>
+                                </div>
+
+                                <div className="flex items-center gap-1.5">
+                                  {AKUMS_PROOF_ITEMS.map((item, i) => {
+                                    const isSelected = i === activeProofIdx;
+                                    return (
+                                      <button
+                                        key={item.brand}
+                                        type="button"
+                                        onClick={() => setProofOffset((i - prodIdx + AKUMS_PROOF_ITEMS.length * 10) % AKUMS_PROOF_ITEMS.length)}
+                                        className={`px-2.5 py-1 rounded-full text-[10px] font-bold transition-colors cursor-pointer ${
+                                          isSelected
+                                            ? 'bg-[#0c2340] text-white'
+                                            : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                                        }`}
+                                      >
+                                        {item.brand}
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+                            </>
+                          )}
                         </div>
 
                       </div>

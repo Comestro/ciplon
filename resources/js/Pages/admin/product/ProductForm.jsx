@@ -50,6 +50,20 @@ const STANDARD_PRESCRIPTION_TYPES = [
   { value: 'General Sales', label: 'General Sales' },
 ];
 
+// Standard preset manufacturing partners
+const STANDARD_MANUFACTURERS = [
+  {
+    value: 'Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare Pvt. Ltd.)',
+    label: 'Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare Pvt. Ltd.)',
+    details: 'Plot No. 26A, 27-30, Sector-8A, I.I.E., SIDCUL, Ranipur, Haridwar-249403, Uttarakhand',
+  },
+  {
+    value: 'Walpar Wellness Pvt. Ltd.',
+    label: 'Walpar Wellness Pvt. Ltd.',
+    details: 'Plot No. 2/A & 06, Opp. Sabarmati Gas Station, Khatraj, Kalol, Gandhinagar, Gujarat - 382721',
+  },
+];
+
 // Capitalize first letter helper function
 const ucfirst = (str) => (str && typeof str === 'string' ? str.charAt(0).toUpperCase() + str.slice(1) : str || '');
 
@@ -66,6 +80,11 @@ export default function ProductForm({ product = null, categories: propCategories
     currentRx && !STANDARD_PRESCRIPTION_TYPES.some((p) => p.value === currentRx)
   );
 
+  const currentManufacturer = product?.manufacturer || '';
+  const isCustomManufacturerInitial = Boolean(
+    currentManufacturer && !STANDARD_MANUFACTURERS.some((m) => m.value === currentManufacturer)
+  );
+
   // Custom dosage form state
   const [isCustomDosage, setIsCustomDosage] = useState(isCustomDosageInitial);
   const [customDosage, setCustomDosage] = useState(isCustomDosageInitial ? currentDosage : '');
@@ -73,6 +92,10 @@ export default function ProductForm({ product = null, categories: propCategories
   // Custom prescription type state
   const [isCustomPrescription, setIsCustomPrescription] = useState(isCustomRxInitial);
   const [customPrescription, setCustomPrescription] = useState(isCustomRxInitial ? ucfirst(currentRx) : '');
+
+  // Custom manufacturer state
+  const [isCustomManufacturer, setIsCustomManufacturer] = useState(isCustomManufacturerInitial);
+  const [customManufacturer, setCustomManufacturer] = useState(isCustomManufacturerInitial ? currentManufacturer : '');
 
   // Form specifications
   const [formData, setFormData] = useState({
@@ -83,6 +106,8 @@ export default function ProductForm({ product = null, categories: propCategories
     dosage_form: product ? ucfirst(currentDosage) : 'Tablet',
     strength: product ? ucfirst(product.strength) : '',
     prescription_type: product ? ucfirst(currentRx) : 'Schedule H',
+    manufacturer: currentManufacturer,
+    manufacturer_details: product?.manufacturer_details || '',
     short_description: product ? ucfirst(product.short_description) : '',
     description: product ? ucfirst(product.description) : '',
     indications: product ? ucfirst(product.indications) : '',
@@ -189,6 +214,33 @@ export default function ProductForm({ product = null, categories: propCategories
     }
     setCustomPrescription(val);
     setFormData((prev) => ({ ...prev, prescription_type: val }));
+  };
+
+  // Handle manufacturer select change
+  const handleManufacturerSelectChange = (e) => {
+    const val = e.target.value;
+    if (val === 'Other') {
+      setIsCustomManufacturer(true);
+      setFormData((prev) => ({
+        ...prev,
+        manufacturer: customManufacturer,
+      }));
+    } else {
+      setIsCustomManufacturer(false);
+      const preset = STANDARD_MANUFACTURERS.find((m) => m.value === val);
+      setFormData((prev) => ({
+        ...prev,
+        manufacturer: val,
+        manufacturer_details: preset ? preset.details : '',
+      }));
+    }
+  };
+
+  // Handle custom manufacturer name input change
+  const handleCustomManufacturerChange = (e) => {
+    const val = e.target.value;
+    setCustomManufacturer(val);
+    setFormData((prev) => ({ ...prev, manufacturer: val }));
   };
 
   // Modify composition row item with first letter capitalized
@@ -349,6 +401,8 @@ export default function ProductForm({ product = null, categories: propCategories
     if (formData.dosage_form) data.append('dosage_form', ucfirst(formData.dosage_form));
     if (formData.strength.trim()) data.append('strength', ucfirst(formData.strength.trim()));
     if (formData.prescription_type) data.append('prescription_type', ucfirst(formData.prescription_type));
+    data.append('manufacturer', formData.manufacturer ? formData.manufacturer.trim() : '');
+    data.append('manufacturer_details', formData.manufacturer_details ? formData.manufacturer_details.trim() : '');
 
     if (formData.short_description.trim()) data.append('short_description', ucfirst(formData.short_description.trim()));
     if (formData.description.trim()) data.append('description', ucfirst(formData.description.trim()));
@@ -613,6 +667,48 @@ export default function ProductForm({ product = null, categories: propCategories
                   />
                 )}
                 <FieldError message={errors.prescription_type} />
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold text-slate-700">Manufactured By (Company)</label>
+                <select
+                  value={isCustomManufacturer ? 'Other' : formData.manufacturer}
+                  onChange={handleManufacturerSelectChange}
+                  className="w-full px-3.5 py-2 text-xs sm:text-sm rounded-lg border border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-colors outline-none cursor-pointer text-slate-700"
+                >
+                  <option value="">Select Manufacturer Partner...</option>
+                  {STANDARD_MANUFACTURERS.map((m) => (
+                    <option key={m.value} value={m.value}>
+                      {m.label}
+                    </option>
+                  ))}
+                  <option value="Other">Other / Custom Manufacturer</option>
+                </select>
+
+                {isCustomManufacturer && (
+                  <input
+                    type="text"
+                    value={customManufacturer}
+                    onChange={handleCustomManufacturerChange}
+                    placeholder="Enter manufacturer company name"
+                    className="w-full mt-2 px-3.5 py-2 text-xs sm:text-sm rounded-lg border border-teal-300 bg-teal-50/30 focus:bg-white focus:border-teal-500 transition-colors outline-none"
+                    autoFocus
+                  />
+                )}
+                <FieldError message={errors.manufacturer} />
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold text-slate-700">Manufacturer Unit / Address Details</label>
+                <input
+                  type="text"
+                  name="manufacturer_details"
+                  value={formData.manufacturer_details}
+                  onChange={handleChange}
+                  placeholder="e.g. Plot No. 26A, SIDCUL, Haridwar, Uttarakhand"
+                  className="w-full px-3.5 py-2 text-xs sm:text-sm rounded-lg border border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-colors outline-none"
+                />
+                <FieldError message={errors.manufacturer_details} />
               </div>
             </div>
           </div>

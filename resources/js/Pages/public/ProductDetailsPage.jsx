@@ -96,6 +96,9 @@ export default function ProductDetailsPage({ product, relatedProducts: initialRe
   const relatedProducts = initialRelated.slice(0, 3);
 
   // SEO Product Schema
+  const manufacturerName = product?.manufacturer || 'Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare) / Walpar Wellness Pvt. Ltd.';
+  const manufacturerDetails = product?.manufacturer_details || '';
+
   const productSchema = {
     '@context': 'https://schema.org',
     '@type': 'Drug',
@@ -106,7 +109,7 @@ export default function ProductDetailsPage({ product, relatedProducts: initialRe
     prescriptionStatus: prescriptionType,
     manufacturer: {
       '@type': 'Organization',
-      name: 'Akums Drugs & Pharmaceuticals Ltd. (Pure & Cure Healthcare) / Walpar Wellness Pvt. Ltd.',
+      name: manufacturerName,
     },
     recognizingAuthority: {
       '@type': 'Organization',
@@ -327,9 +330,20 @@ export default function ProductDetailsPage({ product, relatedProducts: initialRe
                 <p className="text-slate-600">
                   <span className="font-bold text-[#0c2340]">Marketed By:</span> Ciplon Pharma Private Limited (ISO 9001:2015)
                 </p>
-                <p className="text-slate-600">
-                  <span className="font-bold text-[#c59324]">Mfg Partners:</span> Akums Drugs (Pure &amp; Cure) • Walpar Wellness
-                </p>
+                {product?.manufacturer ? (
+                  <div className="text-slate-600">
+                    <p>
+                      <span className="font-bold text-[#c59324]">Manufactured By:</span> {product.manufacturer}
+                    </p>
+                    {manufacturerDetails && (
+                      <p className="text-[11px] text-slate-400 mt-0.5">{manufacturerDetails}</p>
+                    )}
+                  </div>
+                ) : (
+                  <p className="text-slate-600">
+                    <span className="font-bold text-[#c59324]">Mfg Partners:</span> Akums Drugs (Pure &amp; Cure) • Walpar Wellness
+                  </p>
+                )}
               </div>
             </div>
           </div>

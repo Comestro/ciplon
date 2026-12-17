@@ -12,7 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('products', function (Blueprint $table) {
-            //
+            $table->string('manufacturer')->nullable()->after('prescription_type');
+            $table->text('manufacturer_details')->nullable()->after('manufacturer');
         });
     }
 
@@ -22,7 +23,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('products', function (Blueprint $table) {
-            //
+            $table->dropColumn(['manufacturer', 'manufacturer_details']);
         });
     }
 };
