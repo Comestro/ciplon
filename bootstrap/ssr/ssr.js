@@ -9374,19 +9374,19 @@ function Detailing({ products = [], doctors = [], company = {}, greeting = null 
 					})
 				}),
 				/* @__PURE__ */ jsx("div", {
-					className: "relative z-10 flex-1 overflow-y-auto p-4 sm:p-8 lg:p-12 flex items-center justify-center",
+					className: "relative z-10 flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 flex items-center justify-center",
 					children: /* @__PURE__ */ jsxs("div", {
-						className: "w-full max-w-6xl",
+						className: "w-full max-w-7xl",
 						children: [
 							slides[currentSlideIndex].type === "greeting" && /* @__PURE__ */ jsxs("div", {
-								className: "py-16 sm:py-24 text-center space-y-4 max-w-4xl mx-auto",
+								className: "py-12 sm:py-20 text-center space-y-5 max-w-5xl mx-auto",
 								children: [
 									/* @__PURE__ */ jsx("p", {
-										className: "text-xl sm:text-3xl font-bold uppercase tracking-[0.2em] text-[#c59324]",
+										className: "text-2xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-[0.22em] text-[#c59324]",
 										children: timeGreeting
 									}),
 									/* @__PURE__ */ jsxs("h1", {
-										className: "text-5xl sm:text-7xl font-extrabold text-[#0c2340] tracking-tight leading-tight",
+										className: "text-5xl sm:text-7xl lg:text-8xl xl:text-9xl font-extrabold text-[#0c2340] tracking-tight leading-none",
 										children: [
 											"Hello ",
 											selectedDoctor ? `Dr. ${selectedDoctor.name}` : "Doctor",
@@ -9394,19 +9394,19 @@ function Detailing({ products = [], doctors = [], company = {}, greeting = null 
 										]
 									}),
 									selectedDoctor?.specialization && /* @__PURE__ */ jsxs("p", {
-										className: "text-sm sm:text-base font-medium text-slate-500 pt-1",
+										className: "text-base sm:text-xl lg:text-2xl font-medium text-slate-500 pt-2",
 										children: [selectedDoctor.specialization, selectedDoctor.clinic_hospital_name ? ` • ${selectedDoctor.clinic_hospital_name}` : ""]
 									})
 								]
 							}),
 							slides[currentSlideIndex].type === "brand_intro" && /* @__PURE__ */ jsxs("div", {
-								className: "py-6 sm:py-10 text-center space-y-6 max-w-4xl mx-auto",
+								className: "py-6 sm:py-8 text-center space-y-6 max-w-5xl mx-auto",
 								children: [/* @__PURE__ */ jsx("div", {
 									className: "flex items-center justify-center",
 									children: /* @__PURE__ */ jsx("img", {
 										src: logoUrl,
 										alt: company?.name || "Ciplon Pharma",
-										className: "h-52 sm:h-72 lg:h-80 w-auto object-contain",
+										className: "h-56 sm:h-72 lg:h-88 xl:h-96 w-auto object-contain",
 										onError: (e) => {
 											e.currentTarget.src = "/images/ciplon_logo.png";
 										}
@@ -9463,10 +9463,10 @@ function Detailing({ products = [], doctors = [], company = {}, greeting = null 
 								})]
 							}),
 							slides[currentSlideIndex].type === "manufacturing_akums" && /* @__PURE__ */ jsxs("div", {
-								className: "py-6 sm:py-10 max-w-2xl mx-auto text-center space-y-6",
+								className: "py-6 sm:py-8 max-w-3xl mx-auto text-center space-y-6",
 								children: [
 									/* @__PURE__ */ jsx("p", {
-										className: "text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-slate-900",
+										className: "text-sm sm:text-base lg:text-lg font-bold uppercase tracking-[0.24em] text-slate-900",
 										children: "Manufacturing Partner"
 									}),
 									/* @__PURE__ */ jsx("div", {
@@ -9474,11 +9474,11 @@ function Detailing({ products = [], doctors = [], company = {}, greeting = null 
 										children: /* @__PURE__ */ jsx("img", {
 											src: "/images/akums_logo.png",
 											alt: "Akums Drugs & Pharmaceuticals Ltd.",
-											className: "h-48 sm:h-60 lg:h-64 w-auto object-contain"
+											className: "h-52 sm:h-64 lg:h-72 xl:h-80 w-auto object-contain"
 										})
 									}),
 									/* @__PURE__ */ jsx("h2", {
-										className: "text-lg sm:text-xl font-bold text-[#0c2340]",
+										className: "text-xl sm:text-2xl lg:text-3xl font-bold text-[#0c2340]",
 										children: "Pure & Cure Healthcare Pvt. Ltd."
 									}),
 									/* @__PURE__ */ jsxs("div", {
@@ -9494,10 +9494,10 @@ function Detailing({ products = [], doctors = [], company = {}, greeting = null 
 								]
 							}),
 							slides[currentSlideIndex].type === "manufacturing_competitors" && /* @__PURE__ */ jsxs("div", {
-								className: "py-6 sm:py-10 max-w-2xl mx-auto text-center space-y-6",
+								className: "py-6 sm:py-8 max-w-3xl mx-auto text-center space-y-6",
 								children: [
 									/* @__PURE__ */ jsx("p", {
-										className: "text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-slate-900",
+										className: "text-sm sm:text-base lg:text-lg font-bold uppercase tracking-[0.24em] text-slate-900",
 										children: "Manufacturing Partner"
 									}),
 									/* @__PURE__ */ jsx("div", {
@@ -9505,7 +9505,7 @@ function Detailing({ products = [], doctors = [], company = {}, greeting = null 
 										children: /* @__PURE__ */ jsx("img", {
 											src: "/images/walpar_logo.png",
 											alt: "Walpar Wellness Pvt. Ltd.",
-											className: "h-48 sm:h-60 lg:h-64 w-auto object-contain"
+											className: "h-52 sm:h-64 lg:h-72 xl:h-80 w-auto object-contain"
 										})
 									}),
 									/* @__PURE__ */ jsxs("div", {
@@ -9543,7 +9543,7 @@ function Detailing({ products = [], doctors = [], company = {}, greeting = null 
 										children: [/* @__PURE__ */ jsxs("div", {
 											className: "lg:col-span-6 space-y-4",
 											children: [/* @__PURE__ */ jsx("div", {
-												className: "w-full h-52 sm:h-64 rounded-2xl bg-slate-50/70 border border-slate-100 p-4 sm:p-6 flex items-center justify-center",
+												className: "w-full h-60 sm:h-72 lg:h-80 rounded-2xl bg-slate-50/70 border border-slate-100 p-4 sm:p-6 flex items-center justify-center",
 												children: /* @__PURE__ */ jsx("img", {
 													src: imageUrl,
 													alt: prod.brand_name,
@@ -9558,21 +9558,21 @@ function Detailing({ products = [], doctors = [], company = {}, greeting = null 
 													/* @__PURE__ */ jsxs("div", {
 														className: "flex flex-wrap items-center justify-between gap-2",
 														children: [/* @__PURE__ */ jsx("span", {
-															className: "text-[11px] font-bold text-[#c59324] uppercase tracking-widest",
+															className: "text-xs sm:text-sm font-bold text-[#c59324] uppercase tracking-widest",
 															children: prod.category?.name || "Therapeutic Formulation"
 														}), /* @__PURE__ */ jsx("span", {
-															className: "px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-slate-900 text-white",
+															className: "px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-900 text-white",
 															children: prod.dosage_form || "Formulation"
 														})]
 													}),
 													/* @__PURE__ */ jsx("h1", {
-														className: "text-2xl sm:text-4xl font-extrabold text-[#0c2340] tracking-tight leading-tight",
+														className: "text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0c2340] tracking-tight leading-tight",
 														children: prod.brand_name
 													}),
 													/* @__PURE__ */ jsx("div", {
 														className: "py-2.5 border-y border-slate-100",
 														children: prod.compositions && prod.compositions.length > 0 ? /* @__PURE__ */ jsx("p", {
-															className: "text-[11px] sm:text-xs font-semibold text-[#0c2340] leading-relaxed",
+															className: "text-xs sm:text-sm font-semibold text-[#0c2340] leading-relaxed",
 															children: prod.compositions.map((comp, idx) => /* @__PURE__ */ jsxs("span", { children: [
 																/* @__PURE__ */ jsx("span", { children: comp.ingredient_name }),
 																" ",
@@ -9586,12 +9586,12 @@ function Detailing({ products = [], doctors = [], company = {}, greeting = null 
 																})
 															] }, comp.id || idx))
 														}) : /* @__PURE__ */ jsx("p", {
-															className: "text-[11px] sm:text-xs font-semibold text-[#0c2340] leading-relaxed",
+															className: "text-xs sm:text-sm font-semibold text-[#0c2340] leading-relaxed",
 															children: prod.generic_name
 														})
 													}),
 													/* @__PURE__ */ jsxs("div", {
-														className: "pt-1 text-xs",
+														className: "pt-1 text-xs sm:text-sm",
 														children: [/* @__PURE__ */ jsxs("p", {
 															className: "text-slate-600",
 															children: [
