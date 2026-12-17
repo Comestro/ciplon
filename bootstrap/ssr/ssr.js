@@ -9455,55 +9455,40 @@ function Detailing({ products = [], doctors = [], company = {}, greeting = null 
 											})]
 										}), /* @__PURE__ */ jsx("div", {
 											className: "lg:col-span-6 space-y-3.5 lg:border-l lg:border-slate-100 lg:pl-8",
-											children: isWalpar ? /* @__PURE__ */ jsxs(Fragment, { children: [
-												/* @__PURE__ */ jsxs("div", {
-													className: "flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100",
-													children: [/* @__PURE__ */ jsxs("div", {
-														className: "flex items-center gap-2.5",
-														children: [/* @__PURE__ */ jsx("img", {
+											children: isWalpar ? /* @__PURE__ */ jsxs("div", {
+												className: "p-6 sm:p-8 rounded-2xl bg-slate-50/70 border border-slate-200/70 text-center space-y-5",
+												children: [
+													/* @__PURE__ */ jsx("p", {
+														className: "text-xs font-bold uppercase tracking-[0.2em] text-slate-900",
+														children: "Manufacturing Partner"
+													}),
+													/* @__PURE__ */ jsx("div", {
+														className: "flex items-center justify-center",
+														children: /* @__PURE__ */ jsx("img", {
 															src: "/images/walpar_logo.png",
-															alt: "Walpar Wellness",
-															className: "h-11 sm:h-12 w-auto object-contain"
-														}), /* @__PURE__ */ jsxs("div", {
-															className: "text-left",
-															children: [/* @__PURE__ */ jsx("p", {
-																className: "text-[10px] font-bold uppercase tracking-wider text-[#c59324]",
-																children: "Manufacturing Partner"
-															}), /* @__PURE__ */ jsx("p", {
-																className: "text-xs font-bold text-[#0c2340]",
-																children: "Walpar Wellness Pvt. Ltd."
-															})]
-														})]
-													}), /* @__PURE__ */ jsx("span", {
-														className: "px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200/70",
-														children: "WHO-GMP"
-													})]
-												}),
-												/* @__PURE__ */ jsx("p", {
-													className: "text-xs font-semibold text-slate-600",
-													children: "Leading Brands Manufactured at This Same Facility:"
-												}),
-												/* @__PURE__ */ jsx("div", {
-													className: "grid grid-cols-3 gap-2.5",
-													children: [
-														"Sun Pharma",
-														"Cipla",
-														"Alkem Labs",
-														"Torrent Pharma",
-														"Mankind",
-														"Abbott",
-														"Intas Pharma",
-														"Lupin",
-														"Dr. Reddy's"
-													].map((brand) => /* @__PURE__ */ jsx("div", {
-														className: "px-3 py-3 rounded-xl bg-slate-50 border border-slate-200/70 text-center",
-														children: /* @__PURE__ */ jsx("span", {
-															className: "text-xs font-bold text-[#0c2340]",
-															children: brand
+															alt: "Walpar Wellness Pvt. Ltd.",
+															className: "h-28 sm:h-36 w-auto object-contain"
 														})
-													}, brand))
-												})
-											] }) : isCustomOther ? /* @__PURE__ */ jsxs("div", {
+													}),
+													/* @__PURE__ */ jsxs("div", {
+														className: "flex flex-wrap items-center justify-center gap-2 pt-1",
+														children: [
+															/* @__PURE__ */ jsxs("span", {
+																className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-xs font-bold",
+																children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-3.5 h-3.5 text-emerald-600" }), /* @__PURE__ */ jsx("span", { children: "WHO-GMP & ISO 9001:2015" })]
+															}),
+															/* @__PURE__ */ jsx("span", {
+																className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-slate-700 border border-slate-200/80 text-xs font-semibold",
+																children: /* @__PURE__ */ jsx("span", { children: "Class 10,000 Cleanrooms" })
+															}),
+															/* @__PURE__ */ jsxs("span", {
+																className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 text-[#0c2340] border border-amber-200/70 text-xs font-semibold",
+																children: [/* @__PURE__ */ jsx(ShieldCheck, { className: "w-3.5 h-3.5 text-[#c59324]" }), /* @__PURE__ */ jsx("span", { children: "HEPA Integrated" })]
+															})
+														]
+													})
+												]
+											}) : isCustomOther ? /* @__PURE__ */ jsxs("div", {
 												className: "p-6 rounded-2xl bg-slate-50/80 border border-slate-200/70 space-y-2",
 												children: [
 													/* @__PURE__ */ jsx("span", {
