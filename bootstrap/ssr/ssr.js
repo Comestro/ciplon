@@ -8903,155 +8903,6 @@ function ManufacturerTrustProof({ compact = false }) {
 		]
 	});
 }
-// resources/js/components/mr/ThreeSlideBackground.jsx
-/**
-* Flowing 3D Three.js wave ribbons & particles moving smoothly from one side to the other.
-* Dynamically imports `three` inside useEffect so SSR stays completely safe.
-*/
-function ThreeSlideBackground({ slideIndex = 0 }) {
-	const containerRef = useRef(null);
-	const waveSpeedBoostRef = useRef(0);
-	useEffect(() => {
-		waveSpeedBoostRef.current = .8;
-	}, [slideIndex]);
-	useEffect(() => {
-		const container = containerRef.current;
-		if (!container || typeof window === "undefined") return;
-		let animationFrameId = null;
-		let renderer = null;
-		let handleResize = null;
-		let isDisposed = false;
-		import("three").then((THREE) => {
-			if (isDisposed || !container) return;
-			const width = container.clientWidth || window.innerWidth;
-			const height = container.clientHeight || window.innerHeight;
-			const scene = new THREE.Scene();
-			const camera = new THREE.PerspectiveCamera(45, width / height, .1, 1e3);
-			camera.position.set(0, 1.5, 22);
-			renderer = new THREE.WebGLRenderer({
-				antialias: true,
-				alpha: true
-			});
-			renderer.setSize(width, height);
-			renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-			renderer.setClearColor(0, 0);
-			container.innerHTML = "";
-			container.appendChild(renderer.domElement);
-			const waveCount = 10;
-			const pointsPerWave = 110;
-			const spanX = 44;
-			const waves = [];
-			for (let w = 0; w < waveCount; w += 1) {
-				const geometry = new THREE.BufferGeometry();
-				const positions = /* @__PURE__ */ new Float32Array(330);
-				geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-				const isGrey = w % 2 === 0;
-				const material = new THREE.LineBasicMaterial({
-					color: isGrey ? 9741240 : 12948260,
-					transparent: true,
-					opacity: isGrey ? .22 - w * .01 : .14 - w * .008
-				});
-				const line = new THREE.Line(geometry, material);
-				scene.add(line);
-				waves.push({
-					line,
-					geometry,
-					yOffset: (w - waveCount / 2) * 1.15,
-					zOffset: -w * .65,
-					amplitude: 1.3 + w % 3 * .45,
-					frequency: .22 + w % 4 * .035,
-					speed: .35 + w * .04,
-					phase: w * .6
-				});
-			}
-			const particleCount = 150;
-			const particlePositions = /* @__PURE__ */ new Float32Array(450);
-			const particleMeta = [];
-			for (let i = 0; i < particleCount; i += 1) {
-				const x = (Math.random() - .5) * spanX;
-				const lane = (Math.random() - .5) * 10;
-				const z = (Math.random() - .5) * 6;
-				particlePositions[i * 3] = x;
-				particlePositions[i * 3 + 1] = lane;
-				particlePositions[i * 3 + 2] = z;
-				particleMeta.push({
-					x,
-					baseY: lane,
-					z,
-					speed: .55 + Math.random() * .65,
-					amp: .85 + Math.random() * .9,
-					phase: Math.random() * Math.PI * 2
-				});
-			}
-			const particleGeo = new THREE.BufferGeometry();
-			particleGeo.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
-			const particleMat = new THREE.PointsMaterial({
-				color: 9741240,
-				size: .22,
-				transparent: true,
-				opacity: .45
-			});
-			const particles = new THREE.Points(particleGeo, particleMat);
-			scene.add(particles);
-			handleResize = () => {
-				if (!container || !renderer) return;
-				const w = container.clientWidth || window.innerWidth;
-				const h = container.clientHeight || window.innerHeight;
-				camera.aspect = w / h;
-				camera.updateProjectionMatrix();
-				renderer.setSize(w, h);
-			};
-			window.addEventListener("resize", handleResize);
-			const clock = new THREE.Clock();
-			let flowTime = 0;
-			const animate = () => {
-				if (isDisposed) return;
-				animationFrameId = requestAnimationFrame(animate);
-				const dt = Math.min(clock.getDelta(), .05);
-				waveSpeedBoostRef.current *= .94;
-				flowTime += dt * (.65 + waveSpeedBoostRef.current * .4);
-				waves.forEach((wave) => {
-					const posAttr = wave.geometry.getAttribute("position");
-					const arr = posAttr.array;
-					for (let i = 0; i < pointsPerWave; i += 1) {
-						const x = -22 + i / 109 * spanX;
-						const y = wave.yOffset + Math.sin(x * wave.frequency - flowTime * wave.speed + wave.phase) * wave.amplitude + Math.cos(x * .12 - flowTime * .3 + wave.phase) * .5;
-						const z = wave.zOffset + Math.cos(x * .18 - flowTime * .35 + wave.phase) * .9;
-						arr[i * 3] = x;
-						arr[i * 3 + 1] = y;
-						arr[i * 3 + 2] = z;
-					}
-					posAttr.needsUpdate = true;
-				});
-				const pAttr = particleGeo.getAttribute("position");
-				const pArr = pAttr.array;
-				for (let i = 0; i < particleCount; i += 1) {
-					const m = particleMeta[i];
-					m.x += dt * m.speed * (1 + waveSpeedBoostRef.current * .3);
-					if (m.x > spanX / 2) m.x = -22;
-					pArr[i * 3] = m.x;
-					pArr[i * 3 + 1] = m.baseY + Math.sin(m.x * .24 - flowTime * .55 + m.phase) * m.amp;
-					pArr[i * 3 + 2] = m.z;
-				}
-				pAttr.needsUpdate = true;
-				renderer.render(scene, camera);
-			};
-			animate();
-		}).catch(() => {});
-		return () => {
-			isDisposed = true;
-			if (animationFrameId) cancelAnimationFrame(animationFrameId);
-			if (handleResize) window.removeEventListener("resize", handleResize);
-			if (renderer) renderer.dispose();
-			if (container) container.innerHTML = "";
-		};
-	}, []);
-	return /* @__PURE__ */ jsx("div", {
-		ref: containerRef,
-		className: "absolute inset-0 pointer-events-none z-0 overflow-hidden",
-		"aria-hidden": "true"
-	});
-}
 // resources/js/Pages/mr/Detailing.jsx
 var Detailing_exports = /* @__PURE__ */ __exportAll({ default: () => Detailing });
 var AKUMS_PROOF_ITEMS = [
@@ -9479,7 +9330,11 @@ function Detailing({ products = [], doctors = [], company = {}, greeting = null 
 			onTouchMove: handleTouchMove,
 			onTouchEnd: handleTouchEnd,
 			children: [
-				/* @__PURE__ */ jsx(ThreeSlideBackground, { slideIndex: currentSlideIndex }),
+				/* @__PURE__ */ jsx("div", {
+					"aria-hidden": "true",
+					className: "pointer-events-none absolute inset-0 z-0 bg-cover bg-center bg-no-repeat",
+					style: { backgroundImage: "url('/images/detailing_bg.svg')" }
+				}),
 				/* @__PURE__ */ jsxs("div", {
 					className: "relative z-10 h-13 px-4 sm:px-6 border-b border-slate-200 flex items-center justify-between shrink-0 bg-white/85 backdrop-blur-xs",
 					children: [/* @__PURE__ */ jsxs("div", {

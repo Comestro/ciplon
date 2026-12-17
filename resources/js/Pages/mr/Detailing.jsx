@@ -22,7 +22,6 @@ import {
 } from 'lucide-react';
 import MRLayout from '../../layouts/MR/MRLayout';
 import ManufacturerTrustProof from '../../components/common/ManufacturerTrustProof';
-import ThreeSlideBackground from '../../components/mr/ThreeSlideBackground';
 import toast from 'react-hot-toast';
 import { resolveProductImageUrl } from '../../utils/media';
 
@@ -528,8 +527,12 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
         >
-          {/* Three.js 3D Animated Molecular Background */}
-          <ThreeSlideBackground slideIndex={currentSlideIndex} />
+          {/* Clean Pharmaceutical Presentation Background Image */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: "url('/images/detailing_bg.svg')" }}
+          />
 
           {/* Top Bar: Clean, Flat, Border Only */}
           <div className="relative z-10 h-13 px-4 sm:px-6 border-b border-slate-200 flex items-center justify-between shrink-0 bg-white/85 backdrop-blur-xs">
