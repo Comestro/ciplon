@@ -9401,73 +9401,66 @@ function Detailing({ products = [], doctors = [], company = {}, greeting = null 
 							}),
 							slides[currentSlideIndex].type === "brand_intro" && /* @__PURE__ */ jsxs("div", {
 								className: "py-6 sm:py-10 text-center space-y-6 max-w-4xl mx-auto",
-								children: [
-									/* @__PURE__ */ jsx("div", {
-										className: "flex items-center justify-center",
-										children: /* @__PURE__ */ jsx("img", {
-											src: logoUrl,
-											alt: company?.name || "Ciplon Pharma",
-											className: "h-52 sm:h-72 lg:h-80 w-auto object-contain",
-											onError: (e) => {
-												e.currentTarget.src = "/images/ciplon_logo.png";
-											}
-										})
-									}),
-									/* @__PURE__ */ jsx("p", {
-										className: "text-base sm:text-xl font-medium text-slate-600 tracking-wide",
-										children: "Science Into Smiles"
-									}),
-									/* @__PURE__ */ jsxs("div", {
-										className: "pt-4 border-t border-slate-100 max-w-2xl mx-auto space-y-3",
-										children: [/* @__PURE__ */ jsxs("div", {
-											className: "flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs font-semibold",
-											children: [
-												/* @__PURE__ */ jsxs("span", {
-													className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70",
-													children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-3.5 h-3.5 text-emerald-600" }), /* @__PURE__ */ jsx("span", { children: "ISO 9001:2015 Certified" })]
-												}),
-												/* @__PURE__ */ jsxs("span", {
-													className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-[#0c2340] border border-amber-200/70",
-													children: [/* @__PURE__ */ jsx(ShieldCheck, { className: "w-3.5 h-3.5 text-[#c59324]" }), /* @__PURE__ */ jsx("span", { children: "WHO-GMP Partnered" })]
-												}),
-												/* @__PURE__ */ jsxs("span", {
-													className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 text-slate-700 border border-slate-200/80",
-													children: [/* @__PURE__ */ jsx(Award, { className: "w-3.5 h-3.5 text-[#c59324]" }), /* @__PURE__ */ jsxs("span", { children: ["FSSAI: ", company?.fssai_lic_no || "10426340000172"] })]
-												})
-											]
-										}), /* @__PURE__ */ jsxs("div", {
-											className: "flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[11px] sm:text-xs text-slate-600",
-											children: [
-												/* @__PURE__ */ jsxs("span", { children: [
-													/* @__PURE__ */ jsx("strong", {
-														className: "text-[#0c2340]",
-														children: "DL No:"
-													}),
-													" ",
-													/* @__PURE__ */ jsx("span", {
-														className: "font-mono",
-														children: company?.drug_license_no || "WLF20B2026BR003829, WLF21B2026BR003792"
-													})
-												] }),
-												/* @__PURE__ */ jsx("span", {
-													className: "hidden sm:inline text-slate-300",
-													children: "•"
-												}),
-												/* @__PURE__ */ jsxs("span", { children: [
-													/* @__PURE__ */ jsx("strong", {
-														className: "text-[#0c2340]",
-														children: "GST No:"
-													}),
-													" ",
-													/* @__PURE__ */ jsx("span", {
-														className: "font-mono font-semibold text-[#c59324]",
-														children: company?.gst_tax_id || "10AANCC6406L1ZH"
-													})
-												] })
-											]
-										})]
+								children: [/* @__PURE__ */ jsx("div", {
+									className: "flex items-center justify-center",
+									children: /* @__PURE__ */ jsx("img", {
+										src: logoUrl,
+										alt: company?.name || "Ciplon Pharma",
+										className: "h-52 sm:h-72 lg:h-80 w-auto object-contain",
+										onError: (e) => {
+											e.currentTarget.src = "/images/ciplon_logo.png";
+										}
 									})
-								]
+								}), /* @__PURE__ */ jsxs("div", {
+									className: "pt-4 border-t border-slate-100 max-w-2xl mx-auto space-y-3",
+									children: [/* @__PURE__ */ jsxs("div", {
+										className: "flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs font-semibold",
+										children: [
+											/* @__PURE__ */ jsxs("span", {
+												className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70",
+												children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-3.5 h-3.5 text-emerald-600" }), /* @__PURE__ */ jsx("span", { children: "ISO 9001:2015 Certified" })]
+											}),
+											/* @__PURE__ */ jsxs("span", {
+												className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-[#0c2340] border border-amber-200/70",
+												children: [/* @__PURE__ */ jsx(ShieldCheck, { className: "w-3.5 h-3.5 text-[#c59324]" }), /* @__PURE__ */ jsx("span", { children: "WHO-GMP Partnered" })]
+											}),
+											/* @__PURE__ */ jsxs("span", {
+												className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 text-slate-700 border border-slate-200/80",
+												children: [/* @__PURE__ */ jsx(Award, { className: "w-3.5 h-3.5 text-[#c59324]" }), /* @__PURE__ */ jsxs("span", { children: ["FSSAI: ", company?.fssai_lic_no || "10426340000172"] })]
+											})
+										]
+									}), /* @__PURE__ */ jsxs("div", {
+										className: "flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[11px] sm:text-xs text-slate-600",
+										children: [
+											/* @__PURE__ */ jsxs("span", { children: [
+												/* @__PURE__ */ jsx("strong", {
+													className: "text-[#0c2340]",
+													children: "DL No:"
+												}),
+												" ",
+												/* @__PURE__ */ jsx("span", {
+													className: "font-mono",
+													children: company?.drug_license_no || "WLF20B2026BR003829, WLF21B2026BR003792"
+												})
+											] }),
+											/* @__PURE__ */ jsx("span", {
+												className: "hidden sm:inline text-slate-300",
+												children: "•"
+											}),
+											/* @__PURE__ */ jsxs("span", { children: [
+												/* @__PURE__ */ jsx("strong", {
+													className: "text-[#0c2340]",
+													children: "GST No:"
+												}),
+												" ",
+												/* @__PURE__ */ jsx("span", {
+													className: "font-mono font-semibold text-[#c59324]",
+													children: company?.gst_tax_id || "10AANCC6406L1ZH"
+												})
+											] })
+										]
+									})]
+								})]
 							}),
 							slides[currentSlideIndex].type === "manufacturing_akums" && /* @__PURE__ */ jsxs("div", {
 								className: "py-6 sm:py-10 max-w-2xl mx-auto text-center space-y-6",

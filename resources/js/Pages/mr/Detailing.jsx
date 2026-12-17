@@ -615,10 +615,6 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
                     />
                   </div>
 
-                  <p className="text-base sm:text-xl font-medium text-slate-600 tracking-wide">
-                    Science Into Smiles
-                  </p>
-
                   {/* Verified Badges & Official Licensing Below Logo */}
                   <div className="pt-4 border-t border-slate-100 max-w-2xl mx-auto space-y-3">
                     <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs font-semibold">
