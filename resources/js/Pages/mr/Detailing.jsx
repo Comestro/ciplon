@@ -575,8 +575,8 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
           </div>
 
           {/* SLIDE CANVAS: Full Screen Width, Spacious, Complete Details */}
-          <div className="relative z-10 flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 flex items-center justify-center">
-            <div className="w-full max-w-7xl">
+          <div className="relative z-10 flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 flex justify-center">
+            <div className="w-full max-w-7xl my-auto">
 
               {/* ------------------------------------------------------------- */}
               {/* SLIDE 1: TIME-BASED DOCTOR GREETING                           */}
@@ -735,11 +735,11 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
 
                   return (
                     <div className="py-2 sm:py-4">
-                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+                      <div className="grid grid-cols-1 md:grid-cols-12 gap-5 lg:gap-8 items-center">
 
                         {/* LEFT COLUMN: CIPLON PRODUCT IMAGE + INFO */}
-                        <div className="lg:col-span-6 space-y-4">
-                          <div className="w-full h-60 sm:h-72 lg:h-80 rounded-2xl bg-slate-50/70 border border-slate-100 p-4 sm:p-6 flex items-center justify-center">
+                        <div className="md:col-span-6 space-y-3">
+                          <div className="w-full h-40 sm:h-48 lg:h-56 rounded-2xl bg-slate-50/70 border border-slate-100 p-3 sm:p-4 flex items-center justify-center">
                             <img
                               src={imageUrl}
                               alt={prod.brand_name}
@@ -750,23 +750,23 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
                             />
                           </div>
 
-                          <div className="space-y-2">
+                          <div className="space-y-1.5">
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                              <span className="text-xs sm:text-sm font-bold text-[#c59324] uppercase tracking-widest">
+                              <span className="text-[11px] font-bold text-[#c59324] uppercase tracking-widest">
                                 {prod.category?.name || 'Therapeutic Formulation'}
                               </span>
-                              <span className="px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-900 text-white">
+                              <span className="px-3 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-slate-900 text-white">
                                 {prod.dosage_form || 'Formulation'}
                               </span>
                             </div>
 
-                            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0c2340] tracking-tight leading-tight">
+                            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0c2340] tracking-tight leading-tight">
                               {prod.brand_name}
                             </h1>
 
-                            <div className="py-2.5 border-y border-slate-100">
+                            <div className="py-2 border-y border-slate-100">
                               {prod.compositions && prod.compositions.length > 0 ? (
-                                <p className="text-xs sm:text-sm font-semibold text-[#0c2340] leading-relaxed">
+                                <p className="text-[10px] sm:text-[11px] font-medium text-[#0c2340] leading-snug">
                                   {prod.compositions.map((comp, idx) => (
                                     <span key={comp.id || idx}>
                                       <span>{comp.ingredient_name}</span>{' '}
@@ -780,13 +780,13 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
                                   ))}
                                 </p>
                               ) : (
-                                <p className="text-xs sm:text-sm font-semibold text-[#0c2340] leading-relaxed">
+                                <p className="text-[10px] sm:text-[11px] font-medium text-[#0c2340] leading-snug">
                                   {prod.generic_name}
                                 </p>
                               )}
                             </div>
 
-                            <div className="pt-1 text-xs sm:text-sm">
+                            <div className="pt-0.5 text-[11px] sm:text-xs">
                               <p className="text-slate-600">
                                 <span className="font-bold text-[#c59324]">Manufactured By:</span>{' '}
                                 <span className="font-semibold text-[#0c2340]">
@@ -801,7 +801,7 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
                         </div>
 
                         {/* RIGHT COLUMN: COMPARE WITH EXISTING TOP BRAND (SAME MANUFACTURER) */}
-                        <div className="lg:col-span-6 space-y-3.5 lg:border-l lg:border-slate-100 lg:pl-8">
+                        <div className="md:col-span-6 space-y-3.5 md:border-l md:border-slate-100 md:pl-6 lg:pl-8">
                           {isWalpar ? (
                             <div className="p-6 sm:p-8 rounded-2xl bg-slate-50/70 border border-slate-200/70 text-center space-y-5">
                               <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-900">
