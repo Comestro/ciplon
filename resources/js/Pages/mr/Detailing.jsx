@@ -803,53 +803,31 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
                         {/* RIGHT COLUMN: COMPARE WITH EXISTING TOP BRAND (SAME MANUFACTURER) */}
                         <div className="lg:col-span-6 space-y-3.5 lg:border-l lg:border-slate-100 lg:pl-8">
                           {isWalpar ? (
-                            <>
-                              <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
-                                <div className="flex items-center gap-2.5">
-                                  <img
-                                    src="/images/walpar_logo.png"
-                                    alt="Walpar Wellness"
-                                    className="h-11 sm:h-12 w-auto object-contain"
-                                  />
-                                  <div className="text-left">
-                                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#c59324]">
-                                      Manufacturing Partner
-                                    </p>
-                                    <p className="text-xs font-bold text-[#0c2340]">
-                                      Walpar Wellness Pvt. Ltd.
-                                    </p>
-                                  </div>
-                                </div>
-                                <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200/70">
-                                  WHO-GMP
+                            <div className="p-6 sm:p-8 rounded-2xl bg-slate-50/70 border border-slate-200/70 text-center space-y-5">
+                              <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-900">
+                                Manufacturing Partner
+                              </p>
+                              <div className="flex items-center justify-center">
+                                <img
+                                  src="/images/walpar_logo.png"
+                                  alt="Walpar Wellness Pvt. Ltd."
+                                  className="h-28 sm:h-36 w-auto object-contain"
+                                />
+                              </div>
+                              <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-xs font-bold">
+                                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                                  <span>WHO-GMP &amp; ISO 9001:2015</span>
+                                </span>
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-slate-700 border border-slate-200/80 text-xs font-semibold">
+                                  <span>Class 10,000 Cleanrooms</span>
+                                </span>
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 text-[#0c2340] border border-amber-200/70 text-xs font-semibold">
+                                  <ShieldCheck className="w-3.5 h-3.5 text-[#c59324]" />
+                                  <span>HEPA Integrated</span>
                                 </span>
                               </div>
-
-                              <p className="text-xs font-semibold text-slate-600">
-                                Leading Brands Manufactured at This Same Facility:
-                              </p>
-
-                              <div className="grid grid-cols-3 gap-2.5">
-                                {[
-                                  'Sun Pharma',
-                                  'Cipla',
-                                  'Alkem Labs',
-                                  'Torrent Pharma',
-                                  'Mankind',
-                                  'Abbott',
-                                  'Intas Pharma',
-                                  'Lupin',
-                                  "Dr. Reddy's",
-                                ].map((brand) => (
-                                  <div
-                                    key={brand}
-                                    className="px-3 py-3 rounded-xl bg-slate-50 border border-slate-200/70 text-center"
-                                  >
-                                    <span className="text-xs font-bold text-[#0c2340]">{brand}</span>
-                                  </div>
-                                ))}
-                              </div>
-                            </>
+                            </div>
                           ) : isCustomOther ? (
                             <div className="p-6 rounded-2xl bg-slate-50/80 border border-slate-200/70 space-y-2">
                               <span className="text-[10px] font-bold uppercase tracking-wider text-[#c59324]">
