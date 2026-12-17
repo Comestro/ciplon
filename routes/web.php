@@ -23,6 +23,7 @@ use App\Http\Controllers\MRConnectController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProductCatalogController;
 use App\Http\Controllers\SeoController;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 
@@ -70,6 +71,18 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     // Dashboard
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/dashboard', [DashboardController::class, 'index']);
+
+    // Run pending database migrations (Admin-only)
+    Route::get('/system/migrate', function () {
+        Artisan::call('migrate', ['--force' => true]);
+        $migrateOutput = Artisan::output();
+        Artisan::call('optimize:clear');
+
+        return response()->json([
+            'status' => 'ok',
+            'output' => trim($migrateOutput),
+        ]);
+    })->name('system.migrate');
 
     // Categories
     Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
