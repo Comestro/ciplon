@@ -739,11 +739,11 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
 
                         {/* LEFT COLUMN: CIPLON PRODUCT IMAGE + INFO */}
                         <div className="md:col-span-6 space-y-3">
-                          <div className="w-full h-40 sm:h-48 lg:h-56 rounded-2xl bg-slate-50/70 border border-slate-100 p-3 sm:p-4 flex items-center justify-center">
+                          <div className="w-full h-52 sm:h-64 lg:h-72 rounded-2xl bg-slate-50/50 border border-slate-100 p-1 flex items-center justify-center overflow-hidden">
                             <img
                               src={imageUrl}
                               alt={prod.brand_name}
-                              className="max-h-full max-w-full object-contain"
+                              className="w-full h-full object-contain scale-105"
                               onError={(e) => {
                                 e.currentTarget.src = '/images/ciplon_d.png';
                               }}
