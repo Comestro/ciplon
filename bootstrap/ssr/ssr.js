@@ -6752,7 +6752,7 @@ function Header({ companyData, onOpenEnquiryModal }) {
 		}
 	];
 	const rawCompanyName = companyData?.company_name || companyData?.companyName || "Ciplon Life Sciences";
-	const companyPhone = companyData?.company_phone || companyData?.companyPhone || "+91 88939 57588";
+	const companyPhone = Boolean(companyData?.show_contact_number) ? companyData?.company_phone || companyData?.companyPhone || "" : "";
 	const logoUrl = companyData?.logo_url || companyData?.logoUrl;
 	rawCompanyName.toUpperCase().replace(" PHARMACEUTICALS", "").replace(" LIFE SCIENCES", "").replace(" PVT. LTD.", "").replace(" LTD.", "").trim();
 	return /* @__PURE__ */ jsxs("header", {
@@ -18590,7 +18590,7 @@ function Footer({ companyData, categories = [], onOpenEnquiryModal }) {
 	const postalCode = companyData?.postal_code || "110025";
 	const country = companyData?.country || "India";
 	const email = companyData?.company_email || companyData?.enquiries_email || "info@ciplonpharma.in";
-	const phone = companyData?.company_phone || "+91 88939 57588";
+	const phone = Boolean(companyData?.show_contact_number) ? companyData?.company_phone || "" : "";
 	const website = companyData?.website_url || "https://www.ciplonpharma.in";
 	const drugLicenseNo = companyData?.drug_license_no || "WLF20B2026BR003829, WLF21B2026BR003792";
 	const gstNo = companyData?.gst_tax_id || "10AANCC6406L1ZH";
@@ -18769,7 +18769,7 @@ function Footer({ companyData, categories = [], onOpenEnquiryModal }) {
 												postalCode
 											] })]
 										}),
-										/* @__PURE__ */ jsxs("div", {
+										phone && /* @__PURE__ */ jsxs("div", {
 											className: "flex items-center gap-2.5 pt-1",
 											children: [/* @__PURE__ */ jsx(Phone, { className: "w-4 h-4 text-[#c59324] shrink-0" }), /* @__PURE__ */ jsx("a", {
 												href: `tel:${phone.replace(/\s+/g, "")}`,
@@ -19870,6 +19870,7 @@ function AboutPage({ company, categories = [], featuredProducts = [] }) {
 var ContactPage_exports = /* @__PURE__ */ __exportAll({ default: () => ContactPage });
 function ContactPage({ company }) {
 	const companyData = company || {};
+	const companyPhone = Boolean(companyData?.show_contact_number) ? companyData?.company_phone || "" : "";
 	const [submitted, setSubmitted] = useState(false);
 	const { data, setData, post, processing, errors, reset } = useForm({
 		name: "",
@@ -20136,12 +20137,12 @@ function ContactPage({ company }) {
 														children: "info@ciplonpharma.in"
 													})]
 												}),
-												/* @__PURE__ */ jsxs("div", {
+												companyPhone && /* @__PURE__ */ jsxs("div", {
 													className: "flex items-center gap-3",
 													children: [/* @__PURE__ */ jsx(Phone, { className: "w-4 h-4 text-[#dfad36] shrink-0" }), /* @__PURE__ */ jsx("a", {
-														href: `tel:${(companyData?.company_phone || "+91 88939 57588").replace(/\s+/g, "")}`,
+														href: `tel:${companyPhone.replace(/\s+/g, "")}`,
 														className: "text-slate-200 hover:text-white font-semibold",
-														children: companyData?.company_phone || "+91 88939 57588"
+														children: companyPhone
 													})]
 												}),
 												/* @__PURE__ */ jsxs("div", {
@@ -21666,6 +21667,30 @@ function HomePage({ featuredProducts = [], categories = [], company = null }) {
 	const handleContactUs = () => {
 		setIsEnquiryModalOpen(true);
 	};
+	const organizationSchema = {
+		"@context": "https://schema.org",
+		"@type": "MedicalOrganization",
+		name: "Ciplon Pharma Private Limited",
+		alternateName: "Ciplon Pharma",
+		url: "https://www.ciplonpharma.in",
+		logo: "https://www.ciplonpharma.in/images/ciplon_logo.png",
+		description: "ISO 9001:2015 certified pharmaceutical formulations company marketing WHO-GMP finished formulations across India.",
+		address: {
+			"@type": "PostalAddress",
+			streetAddress: "M24/A, KH No. 294, 1st Floor, Batla House, Okhla, Jamia Nagar, South Delhi",
+			addressLocality: "New Delhi",
+			addressRegion: "Delhi",
+			postalCode: "110025",
+			addressCountry: "IN"
+		},
+		...companyData?.show_contact_number && companyData?.company_phone ? { contactPoint: {
+			"@type": "ContactPoint",
+			telephone: companyData.company_phone.replace(/\s+/g, ""),
+			contactType: "customer support",
+			areaServed: "IN",
+			availableLanguage: ["en", "hi"]
+		} } : {}
+	};
 	return /* @__PURE__ */ jsxs(PublicLayout, {
 		companyData,
 		categories,
@@ -21673,30 +21698,7 @@ function HomePage({ featuredProducts = [], categories = [], company = null }) {
 			title: "Ciplon Pharma — WHO-GMP & ISO 9001:2015 Formulations & PCD Pharma",
 			description: "Ciplon Pharma Private Limited delivers WHO-GMP certified finished pharmaceutical formulations, PCD pharma franchises, hospital supplies, and high-quality generics across India.",
 			canonicalUrl: "https://www.ciplonpharma.in",
-			schemaJson: {
-				"@context": "https://schema.org",
-				"@type": "MedicalOrganization",
-				name: "Ciplon Pharma Private Limited",
-				alternateName: "Ciplon Pharma",
-				url: "https://www.ciplonpharma.in",
-				logo: "https://www.ciplonpharma.in/images/ciplon_logo.png",
-				description: "ISO 9001:2015 certified pharmaceutical formulations company marketing WHO-GMP finished formulations across India.",
-				address: {
-					"@type": "PostalAddress",
-					streetAddress: "M24/A, KH No. 294, 1st Floor, Batla House, Okhla, Jamia Nagar, South Delhi",
-					addressLocality: "New Delhi",
-					addressRegion: "Delhi",
-					postalCode: "110025",
-					addressCountry: "IN"
-				},
-				contactPoint: {
-					"@type": "ContactPoint",
-					telephone: "+91-8893957588",
-					contactType: "customer support",
-					areaServed: "IN",
-					availableLanguage: ["en", "hi"]
-				}
-			}
+			schemaJson: organizationSchema
 		}), /* @__PURE__ */ jsxs("div", {
 			className: "w-full bg-white text-slate-900 selection:bg-[#c59324] selection:text-white",
 			children: [

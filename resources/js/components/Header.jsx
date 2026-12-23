@@ -82,7 +82,8 @@ export default function Header({ companyData, onOpenEnquiryModal }) {
   ];
 
   const rawCompanyName = companyData?.company_name || companyData?.companyName || 'Ciplon Life Sciences';
-  const companyPhone = companyData?.company_phone || companyData?.companyPhone || '+91 88939 57588';
+  const showPhone = Boolean(companyData?.show_contact_number);
+  const companyPhone = showPhone ? (companyData?.company_phone || companyData?.companyPhone || '') : '';
   const logoUrl = companyData?.logo_url || companyData?.logoUrl;
 
   const displayBrandName = rawCompanyName

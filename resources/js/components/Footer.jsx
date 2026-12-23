@@ -17,7 +17,8 @@ export default function Footer({ companyData, categories = [], onOpenEnquiryModa
   const postalCode = companyData?.postal_code || '110025';
   const country = companyData?.country || 'India';
   const email = companyData?.company_email || companyData?.enquiries_email || 'info@ciplonpharma.in';
-  const phone = companyData?.company_phone || '+91 88939 57588';
+  const showPhone = Boolean(companyData?.show_contact_number);
+  const phone = showPhone ? (companyData?.company_phone || '') : '';
   const website = companyData?.website_url || 'https://www.ciplonpharma.in';
   const drugLicenseNo = companyData?.drug_license_no || 'WLF20B2026BR003829, WLF21B2026BR003792';
   const gstNo = companyData?.gst_tax_id || '10AANCC6406L1ZH';
@@ -151,12 +152,14 @@ export default function Footer({ companyData, categories = [], onOpenEnquiryModa
                     {headquarters}, {city}, {state}, {country}-{postalCode}
                   </p>
                 </div>
-                <div className="flex items-center gap-2.5 pt-1">
-                  <Phone className="w-4 h-4 text-[#c59324] shrink-0" />
-                  <a href={`tel:${phone.replace(/\s+/g, '')}`} className="text-white hover:text-amber-300 transition-colors font-semibold">
-                    {phone}
-                  </a>
-                </div>
+                {phone && (
+                  <div className="flex items-center gap-2.5 pt-1">
+                    <Phone className="w-4 h-4 text-[#c59324] shrink-0" />
+                    <a href={`tel:${phone.replace(/\s+/g, '')}`} className="text-white hover:text-amber-300 transition-colors font-semibold">
+                      {phone}
+                    </a>
+                  </div>
+                )}
                 <div className="flex items-center gap-2.5">
                   <Mail className="w-4 h-4 text-[#c59324] shrink-0" />
                   <a href={`mailto:${email}`} className="text-amber-200 hover:text-white transition-colors underline">

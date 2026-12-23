@@ -49,13 +49,17 @@ export default function HomePage({ featuredProducts = [], categories = [], compa
       postalCode: '110025',
       addressCountry: 'IN',
     },
-    contactPoint: {
-      '@type': 'ContactPoint',
-      telephone: '+91-8893957588',
-      contactType: 'customer support',
-      areaServed: 'IN',
-      availableLanguage: ['en', 'hi'],
-    },
+    ...(companyData?.show_contact_number && companyData?.company_phone
+      ? {
+          contactPoint: {
+            '@type': 'ContactPoint',
+            telephone: companyData.company_phone.replace(/\s+/g, ''),
+            contactType: 'customer support',
+            areaServed: 'IN',
+            availableLanguage: ['en', 'hi'],
+          },
+        }
+      : {}),
   };
 
   return (

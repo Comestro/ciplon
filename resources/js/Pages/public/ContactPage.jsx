@@ -19,6 +19,8 @@ import SeoHead from '../../components/common/SeoHead';
 
 export default function ContactPage({ company }) {
   const companyData = company || {};
+  const showPhone = Boolean(companyData?.show_contact_number);
+  const companyPhone = showPhone ? (companyData?.company_phone || '') : '';
   const [submitted, setSubmitted] = useState(false);
 
   const { data, setData, post, processing, errors, reset } = useForm({
@@ -209,12 +211,14 @@ export default function ContactPage({ company }) {
                         info@ciplonpharma.in
                       </a>
                     </div>
-                    <div className="flex items-center gap-3">
-                      <Phone className="w-4 h-4 text-[#dfad36] shrink-0" />
-                      <a href={`tel:${(companyData?.company_phone || '+91 88939 57588').replace(/\s+/g, '')}`} className="text-slate-200 hover:text-white font-semibold">
-                        {companyData?.company_phone || '+91 88939 57588'}
-                      </a>
-                    </div>
+                    {companyPhone && (
+                      <div className="flex items-center gap-3">
+                        <Phone className="w-4 h-4 text-[#dfad36] shrink-0" />
+                        <a href={`tel:${companyPhone.replace(/\s+/g, '')}`} className="text-slate-200 hover:text-white font-semibold">
+                          {companyPhone}
+                        </a>
+                      </div>
+                    )}
                     <div className="flex items-center gap-3">
                       <Clock className="w-4 h-4 text-[#dfad36] shrink-0" />
                       <span className="text-slate-300">

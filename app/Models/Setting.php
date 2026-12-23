@@ -105,6 +105,19 @@ class Setting extends Model
             };
         }
 
+        $showContactNumber = (bool) config('contact.show_contact_number', false);
+        $contactNo = trim((string) config('contact.contact_no', ''));
+
+        $map['show_contact_number'] = $showContactNumber;
+
+        if ($showContactNumber && $contactNo !== '') {
+            $map['company_phone'] = $contactNo;
+            $map['whatsapp_number'] = $contactNo;
+        } else {
+            $map['company_phone'] = null;
+            $map['whatsapp_number'] = null;
+        }
+
         return $map;
     }
 }
