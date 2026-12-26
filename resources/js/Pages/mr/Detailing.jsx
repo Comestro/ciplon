@@ -26,6 +26,8 @@ import DoctorSearchSelect from '../../components/mr/DoctorSearchSelect';
 import CiplomaxCd3Slide from '../../components/mr/slides/CiplomaxCd3Slide';
 import DiclotrypFortSlide from '../../components/mr/slides/DiclotrypFortSlide';
 import ThrotoxGargleSlide from '../../components/mr/slides/ThrotoxGargleSlide';
+import CiplonDSlide from '../../components/mr/slides/CiplonDSlide';
+import VitosGoldSlide from '../../components/mr/slides/VitosGoldSlide';
 import toast from 'react-hot-toast';
 import { resolveProductImageUrl } from '../../utils/media';
 
@@ -144,7 +146,10 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
     (((activeProductName.includes('ciplomax') || activeProductName.includes('diplomax')) &&
       activeProductName.includes('cd3')) ||
       activeProductName.includes('diclotryp') ||
-      activeProductName.includes('throtox'));
+      activeProductName.includes('throtox') ||
+      activeProductName.includes('ciplon-d') ||
+      activeProductName.includes('ciplon d') ||
+      activeProductName.includes('vitos'));
 
   // Toggle individual product selection
   const handleToggleProduct = (id) => {
@@ -698,7 +703,7 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
                     {timeGreeting}
                   </p>
                   <h1 className="text-5xl sm:text-7xl lg:text-8xl xl:text-9xl font-extrabold text-[#0c2340] tracking-tight leading-none">
-                    Hello {selectedDoctor ? `Dr. ${selectedDoctor.name}` : 'Doctor'}!
+                    {selectedDoctor ? `${selectedDoctor.name}` : 'Doctor'}!
                   </h1>
                   {selectedDoctor?.specialization && (
                     <p className="text-base sm:text-xl lg:text-2xl font-medium text-slate-500 pt-2">
@@ -861,6 +866,17 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
                   const isThrotoxGargle = normalizedName.includes('throtox');
                   if (isThrotoxGargle) {
                     return <ThrotoxGargleSlide boxImageUrl={imageUrl} />;
+                  }
+
+                  const isCiplonD =
+                    normalizedName.includes('ciplon-d') || normalizedName.includes('ciplon d');
+                  if (isCiplonD) {
+                    return <CiplonDSlide boxImageUrl={imageUrl} />;
+                  }
+
+                  const isVitosGold = normalizedName.includes('vitos');
+                  if (isVitosGold) {
+                    return <VitosGoldSlide boxImageUrl={imageUrl} />;
                   }
 
                   return (
