@@ -23,6 +23,7 @@ import {
 import MRLayout from '../../layouts/MR/MRLayout';
 import ManufacturerTrustProof from '../../components/common/ManufacturerTrustProof';
 import DoctorSearchSelect from '../../components/mr/DoctorSearchSelect';
+import CiplomaxCd3Slide from '../../components/mr/slides/CiplomaxCd3Slide';
 import toast from 'react-hot-toast';
 import { resolveProductImageUrl } from '../../utils/media';
 
@@ -134,6 +135,12 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
   ];
 
   const totalSlides = slides.length;
+  const activeSlide = slides[currentSlideIndex];
+  const activeProductName = activeSlide?.type === 'product' ? (activeSlide.data?.brand_name || '').toLowerCase() : '';
+  const isFullBleedSlide =
+    activeSlide?.type === 'product' &&
+    (activeProductName.includes('ciplomax') || activeProductName.includes('diplomax')) &&
+    activeProductName.includes('cd3');
 
   // Toggle individual product selection
   const handleToggleProduct = (id) => {
@@ -672,9 +679,11 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
           {/* SLIDE CANVAS: Full Screen Width, Spacious, Complete Details */}
           <div
             onClick={handleCanvasClick}
-            className="relative z-10 flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 flex justify-center"
+            className={`relative z-10 flex-1 overflow-y-auto overscroll-contain ${
+              isFullBleedSlide ? 'p-0' : 'p-4 sm:p-6 lg:p-8 flex justify-center'
+            }`}
           >
-            <div className="w-full max-w-7xl my-auto">
+            <div className={isFullBleedSlide ? 'w-full min-h-full flex flex-col' : 'w-full max-w-7xl my-auto'}>
 
               {/* ------------------------------------------------------------- */}
               {/* SLIDE 1: TIME-BASED DOCTOR GREETING                           */}
@@ -831,6 +840,14 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
                   );
                   const activeProofIdx = (prodIdx + proofOffset) % AKUMS_PROOF_ITEMS.length;
                   const activeProof = AKUMS_PROOF_ITEMS[activeProofIdx];
+                  const normalizedName = (prod.brand_name || '').toLowerCase();
+                  const isCiplomaxCd3 =
+                    (normalizedName.includes('ciplomax') || normalizedName.includes('diplomax')) &&
+                    normalizedName.includes('cd3');
+
+                  if (isCiplomaxCd3) {
+                    return <CiplomaxCd3Slide boxImageUrl={imageUrl} />;
+                  }
 
                   return (
                     <div className="py-2 sm:py-4">
