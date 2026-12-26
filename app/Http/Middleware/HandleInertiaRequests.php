@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Notification;
 use App\Models\Setting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -96,7 +97,17 @@ class HandleInertiaRequests extends Middleware
                 }
             },
             'company' => fn () => Setting::getPublicMap(),
-            'navCategories' => fn () => Category::where('status', 'active')->whereNull('parent_id')->with('children:id,name,slug,parent_id')->orderBy('name')->get(['id', 'name', 'slug']),
+            'navCategories' => function () use ($request) {
+                if ($request->is('mr', 'mr/*', 'admin', 'admin/*', 'mrconnect/*')) {
+                    return [];
+                }
+
+                return Cache::remember(Category::NAV_CACHE_KEY, 3600, fn () => Category::where('status', 'active')
+                    ->whereNull('parent_id')
+                    ->with('children:id,name,slug,parent_id')
+                    ->orderBy('name')
+                    ->get(['id', 'name', 'slug']));
+            },
         ];
     }
 }

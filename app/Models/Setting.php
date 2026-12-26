@@ -3,9 +3,17 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 
 class Setting extends Model
 {
+    public const PUBLIC_CACHE_KEY = 'public_settings_raw_map';
+
+    protected static function booted(): void
+    {
+        static::saved(fn () => Cache::forget(self::PUBLIC_CACHE_KEY));
+        static::deleted(fn () => Cache::forget(self::PUBLIC_CACHE_KEY));
+    }
     // Mass assignable attributes
     protected $fillable = [
         'key',
@@ -93,17 +101,21 @@ class Setting extends Model
     // Retrieve all public settings as a flat key => value map
     public static function getPublicMap(): array
     {
-        $settings = static::where('is_public', true)->get();
-        $map = [];
+        $map = Cache::remember(self::PUBLIC_CACHE_KEY, 3600, function (): array {
+            $settings = static::where('is_public', true)->get();
+            $cached = [];
 
-        foreach ($settings as $setting) {
-            $map[$setting->key] = match ($setting->type) {
-                'boolean' => filter_var($setting->value, FILTER_VALIDATE_BOOLEAN),
-                'json' => json_decode($setting->value, true),
-                'integer' => (int) $setting->value,
-                default => $setting->value,
-            };
-        }
+            foreach ($settings as $setting) {
+                $cached[$setting->key] = match ($setting->type) {
+                    'boolean' => filter_var($setting->value, FILTER_VALIDATE_BOOLEAN),
+                    'json' => json_decode($setting->value, true),
+                    'integer' => (int) $setting->value,
+                    default => $setting->value,
+                };
+            }
+
+            return $cached;
+        });
 
         $showContactNumber = (bool) config('contact.show_contact_number', false);
         $contactNo = trim((string) config('contact.contact_no', ''));

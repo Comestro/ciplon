@@ -288,6 +288,8 @@ function AdminSidebar({ isOpen, onClose }) {
 							const Icon = item.icon;
 							return /* @__PURE__ */ jsxs(Link, {
 								href: item.path,
+								prefetch: true,
+								cacheFor: "20s",
 								onClick: handleLinkClick,
 								className: `flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer ${item.active ? "bg-slate-900 text-white font-medium" : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/50"}`,
 								children: [/* @__PURE__ */ jsx(Icon, { className: `w-4 h-4 ${item.active ? "text-violet-400 stroke-[2]" : "text-slate-400"}` }), /* @__PURE__ */ jsx("span", {
@@ -667,7 +669,7 @@ function ContentLoader() {
 		const handleStart = () => {
 			timer = setTimeout(() => {
 				setLoading(true);
-			}, 30);
+			}, 250);
 		};
 		const handleEnd = () => {
 			if (timer) clearTimeout(timer);
@@ -7843,6 +7845,8 @@ function MRSidebar({ isOpen, onClose }) {
 							const Icon = item.icon;
 							return /* @__PURE__ */ jsxs(Link, {
 								href: item.path,
+								prefetch: true,
+								cacheFor: "20s",
 								onClick: handleLinkClick,
 								className: `flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer ${item.active ? "bg-slate-900 text-white font-medium" : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/50"}`,
 								children: [/* @__PURE__ */ jsx(Icon, { className: `w-4 h-4 ${item.active ? "text-violet-400 stroke-[2]" : "text-slate-400"}` }), /* @__PURE__ */ jsx("span", {

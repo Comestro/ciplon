@@ -8,10 +8,10 @@ export default function ContentLoader() {
     let timer = null;
 
     const handleStart = () => {
-      // 30ms debounce to avoid flicker on immediate cached transitions
+      // Delay showing the overlay so fast/prefetched transitions feel instant
       timer = setTimeout(() => {
         setLoading(true);
-      }, 30);
+      }, 250);
     };
 
     const handleEnd = () => {
