@@ -8797,6 +8797,9 @@ function Detailing({ products = [], doctors = [], company = {}, greeting = null 
 	const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
 	const [proofOffset, setProofOffset] = useState(0);
 	const [isFullscreen, setIsFullscreen] = useState(false);
+	const [showTopBar, setShowTopBar] = useState(true);
+	const [showBottomBar, setShowBottomBar] = useState(true);
+	const hideControlsTimerRef = useRef(null);
 	const [timeGreeting, setTimeGreeting] = useState("Good Day");
 	useEffect(() => {
 		const hour = (/* @__PURE__ */ new Date()).getHours();
@@ -8828,12 +8831,8 @@ function Detailing({ products = [], doctors = [], company = {}, greeting = null 
 			id: "slide-brand"
 		},
 		{
-			type: "manufacturing_akums",
-			id: "slide-mfg-akums"
-		},
-		{
-			type: "manufacturing_competitors",
-			id: "slide-mfg"
+			type: "manufacturing_partners",
+			id: "slide-mfg-partners"
 		},
 		...includedProducts.map((p, idx) => ({
 			type: "product",
@@ -8919,6 +8918,45 @@ function Detailing({ products = [], doctors = [], company = {}, greeting = null 
 	const handleToggleFullscreen = () => {
 		if (!document.fullscreenElement) document.documentElement.requestFullscreen().then(() => setIsFullscreen(true)).catch(() => {});
 		else document.exitFullscreen().then(() => setIsFullscreen(false)).catch(() => {});
+	};
+	useEffect(() => {
+		const handleFullscreenChange = () => {
+			const active = Boolean(document.fullscreenElement);
+			setIsFullscreen(active);
+			if (hideControlsTimerRef.current) clearTimeout(hideControlsTimerRef.current);
+			if (active) {
+				setShowTopBar(false);
+				setShowBottomBar(false);
+			} else {
+				setShowTopBar(true);
+				setShowBottomBar(true);
+			}
+		};
+		document.addEventListener("fullscreenchange", handleFullscreenChange);
+		return () => {
+			document.removeEventListener("fullscreenchange", handleFullscreenChange);
+			if (hideControlsTimerRef.current) clearTimeout(hideControlsTimerRef.current);
+		};
+	}, []);
+	const handleCanvasClick = (e) => {
+		if (!isFullscreen) return;
+		if (e.target.closest("button, a, input, select, textarea")) return;
+		const shouldShow = !(showTopBar || showBottomBar);
+		setShowTopBar(shouldShow);
+		setShowBottomBar(shouldShow);
+		if (hideControlsTimerRef.current) clearTimeout(hideControlsTimerRef.current);
+		if (shouldShow) hideControlsTimerRef.current = setTimeout(() => {
+			setShowTopBar(false);
+			setShowBottomBar(false);
+		}, 3500);
+	};
+	const resetTouchAutoHide = () => {
+		if (!isFullscreen) return;
+		if (hideControlsTimerRef.current) clearTimeout(hideControlsTimerRef.current);
+		hideControlsTimerRef.current = setTimeout(() => {
+			setShowTopBar(false);
+			setShowBottomBar(false);
+		}, 3500);
 	};
 	const goToNextSlide = () => {
 		if (currentSlideIndex < totalSlides - 1) setCurrentSlideIndex((prev) => prev + 1);
@@ -9196,8 +9234,15 @@ function Detailing({ products = [], doctors = [], company = {}, greeting = null 
 					className: "pointer-events-none absolute inset-0 z-0 bg-cover bg-center bg-no-repeat",
 					style: { backgroundImage: "url('/images/detailing_bg.svg')" }
 				}),
+				isFullscreen && /* @__PURE__ */ jsx("div", {
+					className: "fixed top-0 inset-x-0 h-14 z-30",
+					onMouseEnter: () => setShowTopBar(true)
+				}),
 				/* @__PURE__ */ jsxs("div", {
-					className: "relative z-10 h-13 px-4 sm:px-6 border-b border-slate-200 flex items-center justify-between shrink-0 bg-white/85 backdrop-blur-xs",
+					onMouseEnter: () => isFullscreen && setShowTopBar(true),
+					onMouseLeave: () => isFullscreen && setShowTopBar(false),
+					onTouchStart: resetTouchAutoHide,
+					className: `z-40 h-13 px-4 sm:px-6 border-b border-slate-200 flex items-center justify-between shrink-0 bg-white/90 backdrop-blur-xs transition-all duration-200 ${isFullscreen ? `fixed top-0 inset-x-0 ${showTopBar ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0 pointer-events-none"}` : "relative"}`,
 					children: [/* @__PURE__ */ jsxs("div", {
 						className: "flex items-center gap-3",
 						children: [/* @__PURE__ */ jsxs("span", {
@@ -9228,13 +9273,14 @@ function Detailing({ products = [], doctors = [], company = {}, greeting = null 
 					})]
 				}),
 				/* @__PURE__ */ jsx("div", {
-					className: "h-0.5 bg-slate-100 w-full relative shrink-0",
+					className: `h-0.5 bg-slate-100 w-full shrink-0 z-20 ${isFullscreen ? "fixed top-0 inset-x-0" : "relative"}`,
 					children: /* @__PURE__ */ jsx("div", {
 						className: "h-full bg-slate-800 transition-all duration-200",
 						style: { width: `${(currentSlideIndex + 1) / totalSlides * 100}%` }
 					})
 				}),
 				/* @__PURE__ */ jsx("div", {
+					onClick: handleCanvasClick,
 					className: "relative z-10 flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 flex justify-center",
 					children: /* @__PURE__ */ jsxs("div", {
 						className: "w-full max-w-7xl my-auto",
@@ -9323,70 +9369,74 @@ function Detailing({ products = [], doctors = [], company = {}, greeting = null 
 									})]
 								})]
 							}),
-							slides[currentSlideIndex].type === "manufacturing_akums" && /* @__PURE__ */ jsxs("div", {
-								className: "py-6 sm:py-8 max-w-3xl mx-auto text-center space-y-6",
-								children: [
-									/* @__PURE__ */ jsx("p", {
-										className: "text-sm sm:text-base lg:text-lg font-bold uppercase tracking-[0.24em] text-slate-900",
-										children: "Manufacturing Partner"
-									}),
-									/* @__PURE__ */ jsx("div", {
-										className: "flex items-center justify-center",
-										children: /* @__PURE__ */ jsx("img", {
-											src: "/images/akums_logo.png",
-											alt: "Akums Drugs & Pharmaceuticals Ltd.",
-											className: "h-52 sm:h-64 lg:h-72 xl:h-80 w-auto object-contain"
-										})
-									}),
-									/* @__PURE__ */ jsx("h2", {
-										className: "text-xl sm:text-2xl lg:text-3xl font-bold text-[#0c2340]",
-										children: "Pure & Cure Healthcare Pvt. Ltd."
-									}),
-									/* @__PURE__ */ jsxs("div", {
-										className: "flex flex-wrap items-center justify-center gap-2.5 pt-1",
-										children: [/* @__PURE__ */ jsxs("span", {
-											className: "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-xs font-bold",
-											children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-3.5 h-3.5 text-emerald-600" }), /* @__PURE__ */ jsx("span", { children: "WHO-GMP Certified" })]
-										}), /* @__PURE__ */ jsxs("span", {
-											className: "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-50 text-[#0c2340] border border-amber-200/70 text-xs font-semibold",
-											children: [/* @__PURE__ */ jsx(ShieldCheck, { className: "w-3.5 h-3.5 text-[#c59324]" }), /* @__PURE__ */ jsx("span", { children: "India's #1 CDMO (12%+ Market Supply)" })]
-										})]
-									})
-								]
-							}),
-							slides[currentSlideIndex].type === "manufacturing_competitors" && /* @__PURE__ */ jsxs("div", {
-								className: "py-6 sm:py-8 max-w-3xl mx-auto text-center space-y-6",
-								children: [
-									/* @__PURE__ */ jsx("p", {
-										className: "text-sm sm:text-base lg:text-lg font-bold uppercase tracking-[0.24em] text-slate-900",
-										children: "Manufacturing Partner"
-									}),
-									/* @__PURE__ */ jsx("div", {
-										className: "flex items-center justify-center",
-										children: /* @__PURE__ */ jsx("img", {
-											src: "/images/walpar_logo.png",
-											alt: "Walpar Wellness Pvt. Ltd.",
-											className: "h-52 sm:h-64 lg:h-72 xl:h-80 w-auto object-contain"
-										})
-									}),
-									/* @__PURE__ */ jsxs("div", {
-										className: "flex flex-wrap items-center justify-center gap-2.5 pt-2",
+							slides[currentSlideIndex].type === "manufacturing_partners" && /* @__PURE__ */ jsxs("div", {
+								className: "py-4 sm:py-6 w-full h-full flex flex-col justify-center space-y-6",
+								children: [/* @__PURE__ */ jsx("p", {
+									className: "text-center text-sm sm:text-base lg:text-lg font-bold uppercase tracking-[0.24em] text-slate-900",
+									children: "Manufacturing Partners"
+								}), /* @__PURE__ */ jsxs("div", {
+									className: "grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200/80 items-stretch w-full",
+									children: [/* @__PURE__ */ jsxs("div", {
+										className: "py-6 md:py-4 md:px-8 flex flex-col items-center justify-center text-center space-y-4",
 										children: [
-											/* @__PURE__ */ jsxs("span", {
-												className: "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-xs font-bold",
-												children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-3.5 h-3.5 text-emerald-600" }), /* @__PURE__ */ jsx("span", { children: "WHO-GMP & ISO 9001:2015" })]
+											/* @__PURE__ */ jsx("div", {
+												className: "flex items-center justify-center h-40 sm:h-48 lg:h-56",
+												children: /* @__PURE__ */ jsx("img", {
+													src: "/images/akums_logo.png",
+													alt: "Akums Drugs & Pharmaceuticals Ltd.",
+													className: "max-h-full w-auto object-contain"
+												})
 											}),
-											/* @__PURE__ */ jsx("span", {
-												className: "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-50 text-slate-700 border border-slate-200/80 text-xs font-semibold",
-												children: /* @__PURE__ */ jsx("span", { children: "Class 10,000 Cleanrooms" })
+											/* @__PURE__ */ jsx("h2", {
+												className: "text-lg sm:text-xl lg:text-2xl font-bold text-[#0c2340]",
+												children: "Pure & Cure Healthcare Pvt. Ltd."
 											}),
-											/* @__PURE__ */ jsxs("span", {
-												className: "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-50 text-[#0c2340] border border-amber-200/70 text-xs font-semibold",
-												children: [/* @__PURE__ */ jsx(ShieldCheck, { className: "w-3.5 h-3.5 text-[#c59324]" }), /* @__PURE__ */ jsx("span", { children: "HEPA Integrated" })]
+											/* @__PURE__ */ jsxs("div", {
+												className: "flex flex-wrap items-center justify-center gap-2 pt-1",
+												children: [/* @__PURE__ */ jsxs("span", {
+													className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-xs font-bold",
+													children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-3.5 h-3.5 text-emerald-600" }), /* @__PURE__ */ jsx("span", { children: "WHO-GMP Certified" })]
+												}), /* @__PURE__ */ jsxs("span", {
+													className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-[#0c2340] border border-amber-200/70 text-xs font-semibold",
+													children: [/* @__PURE__ */ jsx(ShieldCheck, { className: "w-3.5 h-3.5 text-[#c59324]" }), /* @__PURE__ */ jsx("span", { children: "India's #1 CDMO (12%+ Market Supply)" })]
+												})]
 											})
 										]
-									})
-								]
+									}), /* @__PURE__ */ jsxs("div", {
+										className: "py-6 md:py-4 md:px-8 flex flex-col items-center justify-center text-center space-y-4",
+										children: [
+											/* @__PURE__ */ jsx("div", {
+												className: "flex items-center justify-center h-40 sm:h-48 lg:h-56",
+												children: /* @__PURE__ */ jsx("img", {
+													src: "/images/walpar_logo.png",
+													alt: "Walpar Wellness Pvt. Ltd.",
+													className: "max-h-full w-auto object-contain"
+												})
+											}),
+											/* @__PURE__ */ jsx("h2", {
+												className: "text-lg sm:text-xl lg:text-2xl font-bold text-[#0c2340]",
+												children: "Walpar Wellness Pvt. Ltd."
+											}),
+											/* @__PURE__ */ jsxs("div", {
+												className: "flex flex-wrap items-center justify-center gap-2 pt-1",
+												children: [
+													/* @__PURE__ */ jsxs("span", {
+														className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-xs font-bold",
+														children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-3.5 h-3.5 text-emerald-600" }), /* @__PURE__ */ jsx("span", { children: "WHO-GMP & ISO 9001:2015" })]
+													}),
+													/* @__PURE__ */ jsx("span", {
+														className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 text-slate-700 border border-slate-200/80 text-xs font-semibold",
+														children: /* @__PURE__ */ jsx("span", { children: "Class 10,000 Cleanrooms" })
+													}),
+													/* @__PURE__ */ jsxs("span", {
+														className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-[#0c2340] border border-amber-200/70 text-xs font-semibold",
+														children: [/* @__PURE__ */ jsx(ShieldCheck, { className: "w-3.5 h-3.5 text-[#c59324]" }), /* @__PURE__ */ jsx("span", { children: "HEPA Integrated" })]
+													})
+												]
+											})
+										]
+									})]
+								})]
 							}),
 							slides[currentSlideIndex].type === "product" && (() => {
 								const prod = slides[currentSlideIndex].data;
@@ -9621,8 +9671,32 @@ function Detailing({ products = [], doctors = [], company = {}, greeting = null 
 						]
 					})
 				}),
+				isFullscreen && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("button", {
+					type: "button",
+					onClick: goToPrevSlide,
+					disabled: currentSlideIndex === 0,
+					"aria-label": "Previous slide",
+					title: "Previous slide (←)",
+					className: "hidden sm:flex fixed left-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/80 hover:bg-white border border-slate-200/90 text-slate-700 hover:text-slate-900 shadow-sm items-center justify-center opacity-55 hover:opacity-100 disabled:opacity-15 disabled:pointer-events-none transition-all cursor-pointer backdrop-blur-xs",
+					children: /* @__PURE__ */ jsx(ChevronLeft, { className: "w-5 h-5" })
+				}), /* @__PURE__ */ jsx("button", {
+					type: "button",
+					onClick: goToNextSlide,
+					disabled: currentSlideIndex === totalSlides - 1,
+					"aria-label": "Next slide",
+					title: "Next slide (→)",
+					className: "hidden sm:flex fixed right-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/80 hover:bg-white border border-slate-200/90 text-slate-700 hover:text-slate-900 shadow-sm items-center justify-center opacity-55 hover:opacity-100 disabled:opacity-15 disabled:pointer-events-none transition-all cursor-pointer backdrop-blur-xs",
+					children: /* @__PURE__ */ jsx(ChevronRight, { className: "w-5 h-5" })
+				})] }),
+				isFullscreen && /* @__PURE__ */ jsx("div", {
+					className: "fixed bottom-0 inset-x-0 h-14 z-30",
+					onMouseEnter: () => setShowBottomBar(true)
+				}),
 				/* @__PURE__ */ jsxs("div", {
-					className: "relative z-10 h-14 px-4 sm:px-6 border-t border-slate-200 flex items-center justify-between shrink-0 bg-white/85 backdrop-blur-xs",
+					onMouseEnter: () => isFullscreen && setShowBottomBar(true),
+					onMouseLeave: () => isFullscreen && setShowBottomBar(false),
+					onTouchStart: resetTouchAutoHide,
+					className: `z-40 h-14 px-4 sm:px-6 border-t border-slate-200 flex items-center justify-between shrink-0 bg-white/90 backdrop-blur-xs transition-all duration-200 ${isFullscreen ? `fixed bottom-0 inset-x-0 ${showBottomBar ? "translate-y-0 opacity-100" : "translate-y-full opacity-0 pointer-events-none"}` : "relative"}`,
 					children: [
 						/* @__PURE__ */ jsxs("button", {
 							type: "button",

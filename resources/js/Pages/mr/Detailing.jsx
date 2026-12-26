@@ -62,6 +62,9 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
   const [proofOffset, setProofOffset] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [showTopBar, setShowTopBar] = useState(true);
+  const [showBottomBar, setShowBottomBar] = useState(true);
+  const hideControlsTimerRef = useRef(null);
   const [timeGreeting, setTimeGreeting] = useState('Good Day');
 
   useEffect(() => {
@@ -112,8 +115,7 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
       logo_url: greeting?.logo_url || null,
     },
     { type: 'brand_intro', id: 'slide-brand' },
-    { type: 'manufacturing_akums', id: 'slide-mfg-akums' },
-    { type: 'manufacturing_competitors', id: 'slide-mfg' },
+    { type: 'manufacturing_partners', id: 'slide-mfg-partners' },
     ...includedProducts.map((p, idx) => ({ type: 'product', id: `prod-${p.id}`, data: p, productIndex: idx })),
     { type: 'recap', id: 'slide-recap' },
   ];
@@ -224,6 +226,64 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
     } else {
       document.exitFullscreen().then(() => setIsFullscreen(false)).catch(() => {});
     }
+  };
+
+  // Sync fullscreen state with browser (e.g. Esc key exit)
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      const active = Boolean(document.fullscreenElement);
+      setIsFullscreen(active);
+      if (hideControlsTimerRef.current) {
+        clearTimeout(hideControlsTimerRef.current);
+      }
+      if (active) {
+        setShowTopBar(false);
+        setShowBottomBar(false);
+      } else {
+        setShowTopBar(true);
+        setShowBottomBar(true);
+      }
+    };
+
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+      if (hideControlsTimerRef.current) {
+        clearTimeout(hideControlsTimerRef.current);
+      }
+    };
+  }, []);
+
+  // Reveal/toggle controls on tap (primarily for mobile/touch in fullscreen)
+  const handleCanvasClick = (e) => {
+    if (!isFullscreen) return;
+    if (e.target.closest('button, a, input, select, textarea')) return;
+
+    const shouldShow = !(showTopBar || showBottomBar);
+    setShowTopBar(shouldShow);
+    setShowBottomBar(shouldShow);
+
+    if (hideControlsTimerRef.current) {
+      clearTimeout(hideControlsTimerRef.current);
+    }
+
+    if (shouldShow) {
+      hideControlsTimerRef.current = setTimeout(() => {
+        setShowTopBar(false);
+        setShowBottomBar(false);
+      }, 3500);
+    }
+  };
+
+  const resetTouchAutoHide = () => {
+    if (!isFullscreen) return;
+    if (hideControlsTimerRef.current) {
+      clearTimeout(hideControlsTimerRef.current);
+    }
+    hideControlsTimerRef.current = setTimeout(() => {
+      setShowTopBar(false);
+      setShowBottomBar(false);
+    }, 3500);
   };
 
   // Slide Navigation
@@ -534,8 +594,29 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
             style={{ backgroundImage: "url('/images/detailing_bg.svg')" }}
           />
 
-          {/* Top Bar: Clean, Flat, Border Only */}
-          <div className="relative z-10 h-13 px-4 sm:px-6 border-b border-slate-200 flex items-center justify-between shrink-0 bg-white/85 backdrop-blur-xs">
+          {/* Fullscreen Top Hover Zone (desktop cursor reveal) */}
+          {isFullscreen && (
+            <div
+              className="fixed top-0 inset-x-0 h-14 z-30"
+              onMouseEnter={() => setShowTopBar(true)}
+            />
+          )}
+
+          {/* Top Bar: Auto-hides in Fullscreen, reveals on hover/tap */}
+          <div
+            onMouseEnter={() => isFullscreen && setShowTopBar(true)}
+            onMouseLeave={() => isFullscreen && setShowTopBar(false)}
+            onTouchStart={resetTouchAutoHide}
+            className={`z-40 h-13 px-4 sm:px-6 border-b border-slate-200 flex items-center justify-between shrink-0 bg-white/90 backdrop-blur-xs transition-all duration-200 ${
+              isFullscreen
+                ? `fixed top-0 inset-x-0 ${
+                    showTopBar
+                      ? 'translate-y-0 opacity-100'
+                      : '-translate-y-full opacity-0 pointer-events-none'
+                  }`
+                : 'relative'
+            }`}
+          >
             <div className="flex items-center gap-3">
               <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-mono font-bold text-xs border border-slate-200">
                 {currentSlideIndex + 1} / {totalSlides}
@@ -566,8 +647,12 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
             </div>
           </div>
 
-          {/* Simple Progress line */}
-          <div className="h-0.5 bg-slate-100 w-full relative shrink-0">
+          {/* Simple Progress line (stays subtly pinned in fullscreen) */}
+          <div
+            className={`h-0.5 bg-slate-100 w-full shrink-0 z-20 ${
+              isFullscreen ? 'fixed top-0 inset-x-0' : 'relative'
+            }`}
+          >
             <div
               className="h-full bg-slate-800 transition-all duration-200"
               style={{ width: `${((currentSlideIndex + 1) / totalSlides) * 100}%` }}
@@ -575,7 +660,10 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
           </div>
 
           {/* SLIDE CANVAS: Full Screen Width, Spacious, Complete Details */}
-          <div className="relative z-10 flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 flex justify-center">
+          <div
+            onClick={handleCanvasClick}
+            className="relative z-10 flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 flex justify-center"
+          >
             <div className="w-full max-w-7xl my-auto">
 
               {/* ------------------------------------------------------------- */}
@@ -648,68 +736,69 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
               )}
 
               {/* ------------------------------------------------------------- */}
-              {/* SLIDE 3: MANUFACTURING PARTNER #1 - AKUMS (PURE & CURE)       */}
+              {/* SLIDE 3: MANUFACTURING PARTNERS (HALF-AND-HALF SPLIT)         */}
               {/* ------------------------------------------------------------- */}
-              {slides[currentSlideIndex].type === 'manufacturing_akums' && (
-                <div className="py-6 sm:py-8 max-w-3xl mx-auto text-center space-y-6">
-                  <p className="text-sm sm:text-base lg:text-lg font-bold uppercase tracking-[0.24em] text-slate-900">
-                    Manufacturing Partner
+              {slides[currentSlideIndex].type === 'manufacturing_partners' && (
+                <div className="py-4 sm:py-6 w-full h-full flex flex-col justify-center space-y-6">
+                  <p className="text-center text-sm sm:text-base lg:text-lg font-bold uppercase tracking-[0.24em] text-slate-900">
+                    Manufacturing Partners
                   </p>
 
-                  <div className="flex items-center justify-center">
-                    <img
-                      src="/images/akums_logo.png"
-                      alt="Akums Drugs & Pharmaceuticals Ltd."
-                      className="h-52 sm:h-64 lg:h-72 xl:h-80 w-auto object-contain"
-                    />
-                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200/80 items-stretch w-full">
+                    {/* Left Half: Akums (Pure & Cure) */}
+                    <div className="py-6 md:py-4 md:px-8 flex flex-col items-center justify-center text-center space-y-4">
+                      <div className="flex items-center justify-center h-40 sm:h-48 lg:h-56">
+                        <img
+                          src="/images/akums_logo.png"
+                          alt="Akums Drugs & Pharmaceuticals Ltd."
+                          className="max-h-full w-auto object-contain"
+                        />
+                      </div>
 
-                  <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#0c2340]">
-                    Pure &amp; Cure Healthcare Pvt. Ltd.
-                  </h2>
+                      <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-[#0c2340]">
+                        Pure &amp; Cure Healthcare Pvt. Ltd.
+                      </h2>
 
-                  <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-xs font-bold">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                      <span>WHO-GMP Certified</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-50 text-[#0c2340] border border-amber-200/70 text-xs font-semibold">
-                      <ShieldCheck className="w-3.5 h-3.5 text-[#c59324]" />
-                      <span>India&apos;s #1 CDMO (12%+ Market Supply)</span>
-                    </span>
-                  </div>
-                </div>
-              )}
+                      <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-xs font-bold">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                          <span>WHO-GMP Certified</span>
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-[#0c2340] border border-amber-200/70 text-xs font-semibold">
+                          <ShieldCheck className="w-3.5 h-3.5 text-[#c59324]" />
+                          <span>India&apos;s #1 CDMO (12%+ Market Supply)</span>
+                        </span>
+                      </div>
+                    </div>
 
-              {/* ------------------------------------------------------------- */}
-              {/* SLIDE 4: MANUFACTURING PARTNER #2 - WALPAR WELLNESS           */}
-              {/* ------------------------------------------------------------- */}
-              {slides[currentSlideIndex].type === 'manufacturing_competitors' && (
-                <div className="py-6 sm:py-8 max-w-3xl mx-auto text-center space-y-6">
-                  <p className="text-sm sm:text-base lg:text-lg font-bold uppercase tracking-[0.24em] text-slate-900">
-                    Manufacturing Partner
-                  </p>
+                    {/* Right Half: Walpar Wellness */}
+                    <div className="py-6 md:py-4 md:px-8 flex flex-col items-center justify-center text-center space-y-4">
+                      <div className="flex items-center justify-center h-40 sm:h-48 lg:h-56">
+                        <img
+                          src="/images/walpar_logo.png"
+                          alt="Walpar Wellness Pvt. Ltd."
+                          className="max-h-full w-auto object-contain"
+                        />
+                      </div>
 
-                  <div className="flex items-center justify-center">
-                    <img
-                      src="/images/walpar_logo.png"
-                      alt="Walpar Wellness Pvt. Ltd."
-                      className="h-52 sm:h-64 lg:h-72 xl:h-80 w-auto object-contain"
-                    />
-                  </div>
+                      <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-[#0c2340]">
+                        Walpar Wellness Pvt. Ltd.
+                      </h2>
 
-                  <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
-                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-xs font-bold">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                      <span>WHO-GMP &amp; ISO 9001:2015</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-50 text-slate-700 border border-slate-200/80 text-xs font-semibold">
-                      <span>Class 10,000 Cleanrooms</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-50 text-[#0c2340] border border-amber-200/70 text-xs font-semibold">
-                      <ShieldCheck className="w-3.5 h-3.5 text-[#c59324]" />
-                      <span>HEPA Integrated</span>
-                    </span>
+                      <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-xs font-bold">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                          <span>WHO-GMP &amp; ISO 9001:2015</span>
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 text-slate-700 border border-slate-200/80 text-xs font-semibold">
+                          <span>Class 10,000 Cleanrooms</span>
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-[#0c2340] border border-amber-200/70 text-xs font-semibold">
+                          <ShieldCheck className="w-3.5 h-3.5 text-[#c59324]" />
+                          <span>HEPA Integrated</span>
+                        </span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               )}
@@ -960,8 +1049,56 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
             </div>
           </div>
 
-          {/* Bottom Bar: Flat, Simple Previous / Next Buttons */}
-          <div className="relative z-10 h-14 px-4 sm:px-6 border-t border-slate-200 flex items-center justify-between shrink-0 bg-white/85 backdrop-blur-xs">
+          {/* Fullscreen Floating Prev / Next Arrows (always clickable on desktop) */}
+          {isFullscreen && (
+            <>
+              <button
+                type="button"
+                onClick={goToPrevSlide}
+                disabled={currentSlideIndex === 0}
+                aria-label="Previous slide"
+                title="Previous slide (←)"
+                className="hidden sm:flex fixed left-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/80 hover:bg-white border border-slate-200/90 text-slate-700 hover:text-slate-900 shadow-sm items-center justify-center opacity-55 hover:opacity-100 disabled:opacity-15 disabled:pointer-events-none transition-all cursor-pointer backdrop-blur-xs"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+
+              <button
+                type="button"
+                onClick={goToNextSlide}
+                disabled={currentSlideIndex === totalSlides - 1}
+                aria-label="Next slide"
+                title="Next slide (→)"
+                className="hidden sm:flex fixed right-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/80 hover:bg-white border border-slate-200/90 text-slate-700 hover:text-slate-900 shadow-sm items-center justify-center opacity-55 hover:opacity-100 disabled:opacity-15 disabled:pointer-events-none transition-all cursor-pointer backdrop-blur-xs"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </>
+          )}
+
+          {/* Fullscreen Bottom Hover Zone (desktop cursor reveal) */}
+          {isFullscreen && (
+            <div
+              className="fixed bottom-0 inset-x-0 h-14 z-30"
+              onMouseEnter={() => setShowBottomBar(true)}
+            />
+          )}
+
+          {/* Bottom Bar: Auto-hides in Fullscreen, reveals on hover/tap */}
+          <div
+            onMouseEnter={() => isFullscreen && setShowBottomBar(true)}
+            onMouseLeave={() => isFullscreen && setShowBottomBar(false)}
+            onTouchStart={resetTouchAutoHide}
+            className={`z-40 h-14 px-4 sm:px-6 border-t border-slate-200 flex items-center justify-between shrink-0 bg-white/90 backdrop-blur-xs transition-all duration-200 ${
+              isFullscreen
+                ? `fixed bottom-0 inset-x-0 ${
+                    showBottomBar
+                      ? 'translate-y-0 opacity-100'
+                      : 'translate-y-full opacity-0 pointer-events-none'
+                  }`
+                : 'relative'
+            }`}
+          >
             <button
               type="button"
               onClick={goToPrevSlide}
