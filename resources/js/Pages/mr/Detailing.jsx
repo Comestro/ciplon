@@ -28,6 +28,7 @@ import DiclotrypFortSlide from '../../components/mr/slides/DiclotrypFortSlide';
 import ThrotoxGargleSlide from '../../components/mr/slides/ThrotoxGargleSlide';
 import CiplonDSlide from '../../components/mr/slides/CiplonDSlide';
 import VitosGoldSlide from '../../components/mr/slides/VitosGoldSlide';
+import ThankYouSlide from '../../components/mr/slides/ThankYouSlide';
 import toast from 'react-hot-toast';
 import { resolveProductImageUrl } from '../../utils/media';
 
@@ -50,6 +51,39 @@ const AKUMS_PROOF_ITEMS = [
     product: 'Gabapin NT 300',
     image: '/images/trust_intas_akums.jpg?v=3',
   },
+];
+
+const BRAND_INTRO_SLIDE_ITEM = {
+  id: 'custom-brand-intro',
+  slideType: 'brand_intro',
+  brand_name: 'Brand Logo & Heritage',
+  generic_name: 'Ciplon Pharma Private Limited',
+  image_url: '/images/ciplon_logo.png',
+  category: { name: 'Corporate' },
+};
+
+const MFG_PARTNERS_SLIDE_ITEM = {
+  id: 'custom-mfg-partners',
+  slideType: 'manufacturing_partners',
+  brand_name: 'Manufacturing Partners',
+  generic_name: 'Pure & Cure (Akums Drugs) • Walpar Wellness',
+  image_url: '/images/akums_logo.png',
+  category: { name: 'Corporate' },
+};
+
+const MISSION_SLIDE_ITEM = {
+  id: 'custom-mission-slide',
+  isCustomImage: true,
+  brand_name: 'Our Mission & Certifications',
+  generic_name: 'Quality, Trust & Commitment • Certified Manufacturing Facilities',
+  image_url: '/images/ciplon_mission_slide.jpg',
+  category: { name: 'Corporate' },
+};
+
+const CORPORATE_SLIDES = [
+  BRAND_INTRO_SLIDE_ITEM,
+  MFG_PARTNERS_SLIDE_ITEM,
+  MISSION_SLIDE_ITEM,
 ];
 
 export default function Detailing({ products = [], doctors = [], company = {}, greeting = null }) {
@@ -101,12 +135,11 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
   const touchStartY = useRef(0);
   const touchDeltaX = useRef(0);
 
-  // Initialize ordered products from database props
+  // Initialize ordered slides (corporate + products, all reorderable & toggleable)
   useEffect(() => {
-    if (products && products.length > 0) {
-      setOrderedProducts(products);
-      setSelectedProductIds(new Set(products.map((p) => p.id)));
-    }
+    const initialList = products && products.length > 0 ? [...CORPORATE_SLIDES, ...products] : [...CORPORATE_SLIDES];
+    setOrderedProducts(initialList);
+    setSelectedProductIds(new Set(initialList.map((p) => p.id)));
   }, [products]);
 
   // Selected Doctor details
@@ -132,9 +165,12 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
       message: hasGreeting ? greeting.message.trim() : null,
       logo_url: greeting?.logo_url || null,
     },
-    { type: 'brand_intro', id: 'slide-brand' },
-    { type: 'manufacturing_partners', id: 'slide-mfg-partners' },
-    ...includedProducts.map((p, idx) => ({ type: 'product', id: `prod-${p.id}`, data: p, productIndex: idx })),
+    ...includedProducts.map((p, idx) => ({
+      type: p.slideType || 'product',
+      id: p.slideType ? p.id : `prod-${p.id}`,
+      data: p,
+      productIndex: idx,
+    })),
     { type: 'recap', id: 'slide-recap' },
   ];
 
@@ -142,14 +178,16 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
   const activeSlide = slides[currentSlideIndex];
   const activeProductName = activeSlide?.type === 'product' ? (activeSlide.data?.brand_name || '').toLowerCase() : '';
   const isFullBleedSlide =
-    activeSlide?.type === 'product' &&
-    (((activeProductName.includes('ciplomax') || activeProductName.includes('diplomax')) &&
-      activeProductName.includes('cd3')) ||
-      activeProductName.includes('diclotryp') ||
-      activeProductName.includes('throtox') ||
-      activeProductName.includes('ciplon-d') ||
-      activeProductName.includes('ciplon d') ||
-      activeProductName.includes('vitos'));
+    activeSlide?.type === 'recap' ||
+    (activeSlide?.type === 'product' &&
+      (Boolean(activeSlide.data?.isCustomImage) ||
+        ((activeProductName.includes('ciplomax') || activeProductName.includes('diplomax')) &&
+          activeProductName.includes('cd3')) ||
+        activeProductName.includes('diclotryp') ||
+        activeProductName.includes('throtox') ||
+        activeProductName.includes('ciplon-d') ||
+        activeProductName.includes('ciplon d') ||
+        activeProductName.includes('vitos')));
 
   // Toggle individual product selection
   const handleToggleProduct = (id) => {
@@ -223,10 +261,11 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
     toast.success('Slide order updated');
   };
 
-  // Reset to original database order
+  // Reset to original default order
   const handleResetOrder = () => {
-    setOrderedProducts([...products]);
-    setSelectedProductIds(new Set(products.map((p) => p.id)));
+    const initialList = [...CORPORATE_SLIDES, ...products];
+    setOrderedProducts(initialList);
+    setSelectedProductIds(new Set(initialList.map((p) => p.id)));
     toast.success('Restored default order');
   };
 
@@ -420,58 +459,10 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
           </div>
         </div>
 
-        {/* 2. COMPACT OPENING SLIDES INDICATOR: Flat, Minimal Text */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-          <div className="bg-white rounded-lg border border-slate-200 px-3.5 py-2.5 flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <span className="w-6 h-6 rounded bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center">
-                1
-              </span>
-              <span className="font-semibold text-slate-800">Slide 1: Brand Logo &amp; Heritage</span>
-            </div>
-            <img
-              src={logoUrl}
-              alt="Ciplon Logo"
-              className="h-5 w-auto object-contain opacity-80"
-              onError={(e) => {
-                e.currentTarget.src = '/images/ciplon_logo.png';
-              }}
-            />
-          </div>
-
-          <div className="bg-white rounded-lg border border-slate-200 px-3.5 py-2.5 flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <span className="w-6 h-6 rounded bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center">
-                2
-              </span>
-              <span className="font-semibold text-slate-800">Slide 3: Pure &amp; Cure (Akums Drugs)</span>
-            </div>
-            <img
-              src="/images/akums_logo.png"
-              alt="Akums Logo"
-              className="h-5 w-auto object-contain"
-            />
-          </div>
-
-          <div className="bg-white rounded-lg border border-slate-200 px-3.5 py-2.5 flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <span className="w-6 h-6 rounded bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center">
-                3
-              </span>
-              <span className="font-semibold text-slate-800">Slide 4: Walpar Wellness (WHO-GMP)</span>
-            </div>
-            <img
-              src="/images/walpar_logo.png"
-              alt="Walpar Logo"
-              className="h-5 w-auto object-contain"
-            />
-          </div>
-        </div>
-
-        {/* 3. MEDICINE SLIDES HEADER & FILTER */}
+        {/* 2. PRESENTATION SLIDES HEADER & FILTER */}
         <div className="flex items-center justify-between pt-1">
           <div className="text-xs font-semibold text-slate-700">
-            Medicine Slides ({includedProducts.length} selected)
+            Presentation Slides ({includedProducts.length} selected)
           </div>
 
           <div className="flex items-center gap-2 text-xs">
@@ -501,12 +492,12 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
           </div>
         </div>
 
-        {/* 4. PRODUCT CARDS: Simple, Flat, No Shadows, Clean Text */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+        {/* 4. SLIDE LIST: Full-width compact rows starting from 1 */}
+        <div className="flex flex-col gap-2">
           {filteredOrderedProducts.map((product) => {
             const actualIndex = orderedProducts.findIndex((p) => p.id === product.id);
             const isIncluded = selectedProductIds.has(product.id);
-            const slideNumber = actualIndex + 4; // #1 is brand, #2 is Walpar, #3 is Pure & Cure (Akums)
+            const slideNumber = actualIndex + 1;
             const isBeingDragged = draggedIndex === actualIndex;
             const isDragTarget = dragOverIndex === actualIndex;
 
@@ -520,7 +511,7 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
                 onDragEnd={handleDragEnd}
                 onDragOver={(e) => handleDragOver(e, actualIndex)}
                 onDrop={(e) => handleDrop(e, actualIndex)}
-                className={`rounded-xl bg-white border p-3 select-none transition-colors ${
+                className={`w-full rounded-xl bg-white border px-3 py-2.5 flex items-center gap-3 select-none transition-colors ${
                   isBeingDragged
                     ? 'opacity-40 border-dashed border-slate-400'
                     : isDragTarget
@@ -530,18 +521,51 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
                     : 'border-slate-200 bg-slate-50/70 opacity-50'
                 }`}
               >
-                {/* Header: Slide Number + Move Arrows + Drag handle */}
-                <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-                  <span className="w-6 h-6 rounded bg-slate-100 text-slate-800 font-bold text-xs flex items-center justify-center">
-                    {slideNumber}
-                  </span>
+                <span className="cursor-grab text-slate-400 hover:text-slate-800 shrink-0">
+                  <GripVertical className="w-4 h-4" />
+                </span>
 
-                  <div className="flex items-center gap-1 text-slate-400">
+                <span className="w-6 h-6 rounded bg-slate-100 text-slate-800 font-bold text-xs flex items-center justify-center shrink-0">
+                  {slideNumber}
+                </span>
+
+                <div className="w-11 h-11 rounded-lg bg-slate-50 border border-slate-100 p-1 flex items-center justify-center shrink-0">
+                  <img
+                    src={imageUrl}
+                    alt={product.brand_name}
+                    className="max-h-full max-w-full object-contain"
+                    onError={(e) => {
+                      e.currentTarget.src = '/images/ciplon_d.png';
+                    }}
+                  />
+                </div>
+
+                <div className="flex-1 min-w-0">
+                  <h4 className="text-sm font-bold text-slate-900 truncate">
+                    {product.brand_name}
+                  </h4>
+                  <p className="text-xs text-slate-500 truncate" title={product.generic_name}>
+                    {product.generic_name}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+                  <label className="flex items-center gap-1.5 cursor-pointer text-xs text-slate-600">
+                    <input
+                      type="checkbox"
+                      checked={isIncluded}
+                      onChange={() => handleToggleProduct(product.id)}
+                      className="w-3.5 h-3.5 rounded text-slate-900 focus:ring-0 cursor-pointer"
+                    />
+                    <span className="hidden sm:inline">{isIncluded ? 'Included' : 'Skip'}</span>
+                  </label>
+
+                  <div className="flex items-center gap-0.5 text-slate-400 border-l border-slate-100 pl-2">
                     <button
                       type="button"
                       onClick={() => handleMoveProduct(actualIndex, -1)}
                       disabled={actualIndex === 0}
-                      className="p-1 rounded hover:text-slate-800 disabled:opacity-20 cursor-pointer"
+                      className="p-1 rounded hover:text-slate-800 hover:bg-slate-100 disabled:opacity-20 cursor-pointer"
                       title="Move up"
                     >
                       <ArrowUp className="w-3.5 h-3.5" />
@@ -550,51 +574,12 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
                       type="button"
                       onClick={() => handleMoveProduct(actualIndex, 1)}
                       disabled={actualIndex === orderedProducts.length - 1}
-                      className="p-1 rounded hover:text-slate-800 disabled:opacity-20 cursor-pointer"
+                      className="p-1 rounded hover:text-slate-800 hover:bg-slate-100 disabled:opacity-20 cursor-pointer"
                       title="Move down"
                     >
                       <ArrowDown className="w-3.5 h-3.5" />
                     </button>
-                    <span className="cursor-grab hover:text-slate-800 px-0.5">
-                      <GripVertical className="w-3.5 h-3.5" />
-                    </span>
                   </div>
-                </div>
-
-                {/* Body: Product Image + Brand & Salt (Clean, Simple) */}
-                <div className="py-2.5 flex items-center gap-3">
-                  <div className="w-14 h-14 rounded-lg bg-slate-50 border border-slate-100 p-1 flex items-center justify-center shrink-0">
-                    <img
-                      src={imageUrl}
-                      alt={product.brand_name}
-                      className="max-h-full max-w-full object-contain"
-                      onError={(e) => {
-                        e.currentTarget.src = '/images/ciplon_d.png';
-                      }}
-                    />
-                  </div>
-
-                  <div className="flex-1 min-w-0">
-                    <h4 className="text-sm font-bold text-slate-900 truncate">
-                      {product.brand_name}
-                    </h4>
-                    <p className="text-xs text-slate-500 truncate mt-0.5" title={product.generic_name}>
-                      {product.generic_name}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Footer: Checkbox only */}
-                <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
-                  <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-600">
-                    <input
-                      type="checkbox"
-                      checked={isIncluded}
-                      onChange={() => handleToggleProduct(product.id)}
-                      className="w-3.5 h-3.5 rounded text-slate-900 focus:ring-0 cursor-pointer"
-                    />
-                    <span>{isIncluded ? 'Included' : 'Skip'}</span>
-                  </label>
                 </div>
               </div>
             );
@@ -837,6 +822,19 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
               {slides[currentSlideIndex].type === 'product' && (
                 (() => {
                   const prod = slides[currentSlideIndex].data;
+
+                  if (prod.isCustomImage) {
+                    return (
+                      <div className="relative w-full min-h-full flex-1 shrink-0 flex items-center justify-center bg-white">
+                        <img
+                          src={prod.image_url}
+                          alt={prod.brand_name}
+                          className="w-full h-full max-h-screen object-contain"
+                        />
+                      </div>
+                    );
+                  }
+
                   const prodIdx = slides[currentSlideIndex].productIndex ?? 0;
                   const imageUrl = resolveProductImageUrl(prod, '/images/ciplon_d.png');
                   const mfgName = prod.manufacturer || '';
@@ -1055,52 +1053,10 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
               )}
 
               {/* ------------------------------------------------------------- */}
-              {/* SLIDE CLOSING: RECAP (Minimal, Elegant, Clean)                */}
+              {/* SLIDE CLOSING: RECAP (Full-Bleed Thank You Split Slide)       */}
               {/* ------------------------------------------------------------- */}
               {slides[currentSlideIndex].type === 'recap' && (
-                <div className="py-8 sm:py-16 text-center space-y-8 max-w-3xl mx-auto">
-                  <div className="w-16 h-16 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center mx-auto">
-                    <CheckCircle2 className="w-8 h-8 stroke-[2]" />
-                  </div>
-
-                  <div className="space-y-2">
-                    <h2 className="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight">
-                      Thank You{selectedDoctor ? `, Dr. ${selectedDoctor.name}` : ''}
-                    </h2>
-                    <p className="text-base text-slate-500">
-                      Formulation detailing session successfully concluded.
-                    </p>
-                  </div>
-
-                  {/* Medicines pills */}
-                  <div className="flex flex-wrap justify-center gap-2.5 pt-2">
-                    {includedProducts.map((p) => (
-                      <span
-                        key={p.id}
-                        className="px-4 py-2 rounded-full bg-slate-100 text-xs text-slate-800 font-semibold"
-                      >
-                        {p.brand_name}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
-                    <Link
-                      href="/mr/visits"
-                      className="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-medium text-xs transition-colors cursor-pointer"
-                    >
-                      Log Field Visit &amp; Samples
-                    </Link>
-
-                    <button
-                      type="button"
-                      onClick={() => setCurrentSlideIndex(0)}
-                      className="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium cursor-pointer"
-                    >
-                      Restart Slideshow
-                    </button>
-                  </div>
-                </div>
+                <ThankYouSlide onRestart={() => setCurrentSlideIndex(0)} />
               )}
 
             </div>

@@ -69,6 +69,7 @@
   "resources/js/components/mr/slides/CiplomaxCd3Slide.jsx": [],
   "resources/js/components/mr/slides/CiplonDSlide.jsx": [],
   "resources/js/components/mr/slides/DiclotrypFortSlide.jsx": [],
+  "resources/js/components/mr/slides/ThankYouSlide.jsx": [],
   "resources/js/components/mr/slides/ThrotoxGargleSlide.jsx": [],
   "resources/js/components/mr/slides/VitosGoldSlide.jsx": [],
   "resources/js/layouts/AdminLayout.jsx": [],

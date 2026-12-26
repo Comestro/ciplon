@@ -113,7 +113,7 @@ export default function CiplomaxCd3Slide({ boxImageUrl = '/images/diplomax_cd3.p
       </svg>
 
       {/* Main Slide Content */}
-      <div className="relative z-20 flex-1 flex flex-col justify-center px-3.5 sm:px-6 md:px-8 lg:px-14 pt-4 sm:pt-5 lg:pt-8 pb-4 sm:pb-5 lg:pb-6 space-y-2.5 sm:space-y-3 lg:space-y-4">
+      <div className="relative z-20 flex-1 flex flex-col justify-center px-3.5 sm:px-6 md:px-8 lg:px-12 pt-4 sm:pt-5 lg:pt-4 pb-4 sm:pb-5 lg:pb-3 space-y-2.5 sm:space-y-3 lg:space-y-2.5">
         {/* Top Header Block */}
         <div className="max-w-4xl mx-auto pl-6 sm:pl-10 lg:pl-10 space-y-0.5 sm:space-y-1">
           <p className="text-[13px] sm:text-base md:text-lg lg:text-2xl font-extrabold italic text-[#e31e24] tracking-tight leading-tight">
@@ -193,18 +193,18 @@ export default function CiplomaxCd3Slide({ boxImageUrl = '/images/diplomax_cd3.p
         </div>
 
         {/* Main 2-Column Body */}
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-3.5 md:gap-4 lg:gap-5 items-end pt-0.5 sm:pt-1">
+        <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-3.5 md:gap-4 lg:gap-5 items-end pt-0.5">
           {/* Left Half: Glowing Nerve, Neuron Inset & Runner Art */}
           <div className="sm:col-span-5 lg:col-span-6 relative flex items-center justify-center">
             <img
               src="/images/ciplomax_cd3_nerve_art.jpg"
               alt="Nerve care, neuron regeneration, and metabolic health illustration"
-              className="w-full max-w-[300px] sm:max-w-full lg:max-w-xl h-auto object-contain rounded-xl mix-blend-multiply"
+              className="w-full max-w-[300px] sm:max-w-full lg:max-w-xl lg:max-h-[56vh] h-auto object-contain rounded-xl mix-blend-multiply"
             />
           </div>
 
           {/* Right Half: Benefits Card + Effective In + Box Photo */}
-          <div className="sm:col-span-7 lg:col-span-6 space-y-2.5 sm:space-y-3 lg:space-y-4">
+          <div className="sm:col-span-7 lg:col-span-6 space-y-2.5 sm:space-y-3 lg:space-y-2.5">
             {/* Ingredient Benefits Box */}
             <div
               className="rounded-xl p-[2px] shadow-xs"
@@ -212,7 +212,7 @@ export default function CiplomaxCd3Slide({ boxImageUrl = '/images/diplomax_cd3.p
                 background: 'linear-gradient(135deg, #8b3f8c 0%, #c0588d 40%, #ef6c21 75%, #2f855a 100%)',
               }}
             >
-              <ul className="bg-white/95 rounded-[10px] px-3 sm:px-3.5 md:px-4 lg:px-5 py-2 sm:py-2.5 lg:py-3.5 space-y-1 sm:space-y-1 lg:space-y-1.5">
+              <ul className="bg-white/95 rounded-[10px] px-3 sm:px-3.5 md:px-4 lg:px-5 py-2 sm:py-2.5 lg:py-2.5 space-y-1">
                 {BENEFITS.map((item) => (
                   <li
                     key={item.name}
