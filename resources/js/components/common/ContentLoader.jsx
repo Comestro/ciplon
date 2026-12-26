@@ -7,14 +7,18 @@ export default function ContentLoader() {
   useEffect(() => {
     let timer = null;
 
-    const handleStart = () => {
+    const handleStart = (event) => {
+      if (event?.detail?.visit?.prefetch) return;
+
       // Delay showing the overlay so fast/prefetched transitions feel instant
       timer = setTimeout(() => {
         setLoading(true);
       }, 250);
     };
 
-    const handleEnd = () => {
+    const handleEnd = (event) => {
+      if (event?.detail?.visit?.prefetch) return;
+
       if (timer) clearTimeout(timer);
       setLoading(false);
     };
