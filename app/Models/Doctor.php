@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -23,6 +25,8 @@ class Doctor extends Model
         'city',
         'phone',
         'email',
+        'birthday',
+        'anniversary',
         'visiting_hours',
         'visiting_days',
         'tier',
@@ -34,6 +38,8 @@ class Doctor extends Model
     ];
 
     protected $casts = [
+        'birthday' => 'date:Y-m-d',
+        'anniversary' => 'date:Y-m-d',
         'target_frequency_per_month' => 'integer',
         'latitude' => 'float',
         'longitude' => 'float',
@@ -101,5 +107,39 @@ class Doctor extends Model
     public function visits(): HasMany
     {
         return $this->hasMany(Visit::class, 'doctor_id');
+    }
+
+    /**
+     * Calculate the number of days until the next occurrence of a given month/day date.
+     */
+    public static function daysUntilNextOccurrence(?CarbonInterface $date, ?CarbonInterface $from = null): ?int
+    {
+        if (! $date) {
+            return null;
+        }
+
+        $today = ($from ? Carbon::instance($from) : now())->startOfDay();
+        $month = (int) $date->month;
+        $day = (int) $date->day;
+
+        $next = static::safeAnnualDate($today->year, $month, $day);
+
+        if ($next->lt($today)) {
+            $next = static::safeAnnualDate($today->year + 1, $month, $day);
+        }
+
+        return (int) $today->diffInDays($next, false);
+    }
+
+    /**
+     * Return a Carbon date for the given year/month/day, clamping Feb 29 to Feb 28 in non-leap years.
+     */
+    public static function safeAnnualDate(int $year, int $month, int $day): Carbon
+    {
+        if ($month === 2 && $day === 29 && ! Carbon::createFromDate($year, 1, 1)->isLeapYear()) {
+            $day = 28;
+        }
+
+        return Carbon::createFromDate($year, $month, $day)->startOfDay();
     }
 }

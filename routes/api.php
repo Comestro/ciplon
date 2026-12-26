@@ -40,9 +40,10 @@ Route::prefix('v1')->group(function () {
 |--------------------------------------------------------------------------
 | Supports both Sanctum Bearer Tokens (Mobile App) and Web Sessions.
 */
-Route::middleware(['web', 'auth:sanctum', 'mr'])->prefix('v1/mr')->group(function () {
+Route::middleware(['auth:sanctum', 'mr'])->prefix('v1/mr')->group(function () {
     Route::get('/dashboard', [MRDashboardController::class, 'index']);
     Route::get('/doctors', [MRDoctorController::class, 'index']);
+    Route::get('/doctors/celebrations', [MRDoctorController::class, 'celebrationsApi']);
     Route::post('/doctors', [MRDoctorController::class, 'store']);
     Route::get('/doctors/{id}', [MRDoctorController::class, 'showDoctor']);
     Route::put('/doctors/{id}', [MRDoctorController::class, 'update']);

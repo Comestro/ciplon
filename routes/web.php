@@ -143,7 +143,9 @@ Route::middleware(['auth', 'mr'])->prefix('mr')->name('mr.')->group(function () 
     Route::get('/dashboard', [MRDashboardController::class, 'show'])->name('dashboard');
     Route::get('/doctors', [MRDoctorController::class, 'show'])->name('doctors');
     Route::get('/doctors/create', [MRDoctorController::class, 'create'])->name('doctors.create');
-    Route::get('/doctors/{id}/edit', [MRDoctorController::class, 'edit'])->name('doctors.edit');
+    Route::get('/doctors/{id}', [MRDoctorController::class, 'view'])->whereNumber('id')->name('doctors.show');
+    Route::get('/doctors/{id}/edit', [MRDoctorController::class, 'edit'])->whereNumber('id')->name('doctors.edit');
+    Route::get('/celebrations', [MRDoctorController::class, 'celebrations'])->name('celebrations');
     Route::get('/visits', [MRVisitController::class, 'show'])->name('visits');
     Route::get('/products', [MRProductController::class, 'show'])->name('products');
 

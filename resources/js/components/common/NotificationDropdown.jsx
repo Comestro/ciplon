@@ -8,7 +8,9 @@ import {
   Check, 
   Clock,
   CheckCheck,
-  X
+  X,
+  Cake,
+  Heart
 } from 'lucide-react';
 import { usePage as useInertiaPage, router as inertiaRouter } from '@inertiajs/react';
 
@@ -120,6 +122,16 @@ export default function NotificationDropdown() {
       case 'expense_rejected':
         return {
           icon: XCircle,
+          bg: 'bg-rose-50 text-rose-600 border-rose-100',
+        };
+      case 'doctor_birthday':
+        return {
+          icon: Cake,
+          bg: 'bg-pink-50 text-pink-600 border-pink-100',
+        };
+      case 'doctor_anniversary':
+        return {
+          icon: Heart,
           bg: 'bg-rose-50 text-rose-600 border-rose-100',
         };
       default:

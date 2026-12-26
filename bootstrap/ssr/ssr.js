@@ -1,5 +1,5 @@
 import { Head, Link, createInertiaApp, router, useForm, usePage } from "@inertiajs/react";
-import { Activity, AlertCircle, AlertTriangle, Archive, ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Award, Battery, BatteryCharging, Bell, Briefcase, Building2, Calendar, CalendarCheck, CalendarClock, CalendarRange, Check, CheckCheck, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Clock, Compass, Copy, Crosshair, Database, Download, Droplet, Edit2, Edit3, ExternalLink, Eye, EyeOff, Factory, FileCheck2, FileText, Film, Filter, FlaskConical, Folder, FolderEdit, FolderPlus, FolderTree, Gift, Globe, Globe2, GripVertical, Handshake, HeartPulse, Home, Image, ImageIcon, Key, KeyRound, Layers, LayoutDashboard, LayoutGrid, Link as Link$1, List, Loader2, Lock, LogIn, LogOut, Mail, MapPin, Maximize, Megaphone, Menu, MessageSquare, Microscope, Minimize, Navigation, Package, Percent, Phone, PhoneCall, Pill, Play, Plus, PlusCircle, Presentation, Radio, Receipt, RefreshCw, RotateCcw, RotateCw, Save, Search, Send, Settings, Share2, Shield, ShieldAlert, ShieldCheck, ShoppingBag, Sliders, Smartphone, Sparkles, Star, Stethoscope, Store, Target, Thermometer, ToggleLeft, Trash2, TrendingUp, Truck, Upload, UploadCloud, User, UserCheck, UserPlus, Users, X, XCircle, ZoomIn } from "lucide-react";
+import { Activity, AlertCircle, AlertTriangle, Archive, ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Award, Battery, BatteryCharging, Bell, Briefcase, Building2, Cake, Calendar, CalendarCheck, CalendarClock, CalendarRange, Check, CheckCheck, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Clock, Compass, Copy, Crosshair, Database, Download, Droplet, Edit2, Edit3, ExternalLink, Eye, EyeOff, Factory, FileCheck2, FileText, Film, Filter, FlaskConical, Folder, FolderEdit, FolderPlus, FolderTree, Gift, Globe, Globe2, GripVertical, Handshake, Heart, HeartPulse, Home, Image, ImageIcon, Key, KeyRound, Layers, LayoutDashboard, LayoutGrid, Link as Link$1, List, Loader2, Lock, LogIn, LogOut, Mail, MapPin, Maximize, Megaphone, Menu, MessageSquare, Microscope, Minimize, Navigation, Package, Pencil, Percent, Phone, PhoneCall, Pill, Play, Plus, PlusCircle, Presentation, Radio, Receipt, RefreshCw, RotateCcw, RotateCw, Save, Search, Send, Settings, Share2, Shield, ShieldAlert, ShieldCheck, ShoppingBag, Sliders, Smartphone, Sparkles, Star, Stethoscope, Store, Target, Thermometer, ToggleLeft, Trash2, TrendingUp, Truck, Upload, UploadCloud, User, UserCheck, UserPlus, Users, X, XCircle, ZoomIn } from "lucide-react";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
@@ -406,6 +406,14 @@ function NotificationDropdown() {
 			case "leave_rejected":
 			case "expense_rejected": return {
 				icon: XCircle,
+				bg: "bg-rose-50 text-rose-600 border-rose-100"
+			};
+			case "doctor_birthday": return {
+				icon: Cake,
+				bg: "bg-pink-50 text-pink-600 border-pink-100"
+			};
+			case "doctor_anniversary": return {
+				icon: Heart,
 				bg: "bg-rose-50 text-rose-600 border-rose-100"
 			};
 			default: return {
@@ -7660,6 +7668,12 @@ function MRSidebar({ isOpen, onClose }) {
 					active: isParentActive("/mr/doctors")
 				},
 				{
+					name: "Celebrations",
+					path: "/mr/celebrations",
+					icon: Cake,
+					active: isParentActive("/mr/celebrations")
+				},
+				{
 					name: "Calls & Visits Planner",
 					path: "/mr/visits",
 					icon: Calendar,
@@ -9628,6 +9642,191 @@ function Detailing({ products = [], doctors = [], company = {}, greeting = null 
 		})]
 	});
 }
+// resources/js/Pages/mr/DoctorCelebrations.jsx
+var DoctorCelebrations_exports = /* @__PURE__ */ __exportAll({ default: () => DoctorCelebrations });
+var RANGE_OPTIONS = [
+	{
+		label: "7 days",
+		value: 7
+	},
+	{
+		label: "30 days",
+		value: 30
+	},
+	{
+		label: "60 days",
+		value: 60
+	},
+	{
+		label: "90 days",
+		value: 90
+	},
+	{
+		label: "1 year",
+		value: 365
+	}
+];
+function DoctorCelebrations({ events = [], selectedDays = 30 }) {
+	const [typeFilter, setTypeFilter] = useState("all");
+	const [searchTerm, setSearchTerm] = useState("");
+	const handleRangeChange = (days) => {
+		router.get("/mr/celebrations", { days }, {
+			preserveState: true,
+			preserveScroll: true
+		});
+	};
+	const filteredEvents = useMemo(() => {
+		const query = searchTerm.trim().toLowerCase();
+		return events.filter((item) => {
+			if (typeFilter !== "all" && item.type !== typeFilter) return false;
+			if (!query) return true;
+			return item.doctor_name?.toLowerCase().includes(query) || item.clinic_hospital_name?.toLowerCase().includes(query);
+		});
+	}, [
+		events,
+		typeFilter,
+		searchTerm
+	]);
+	const todayEvents = useMemo(() => filteredEvents.filter((item) => item.days_until === 0), [filteredEvents]);
+	const upcomingEvents = useMemo(() => filteredEvents.filter((item) => item.days_until > 0), [filteredEvents]);
+	const formatCountdown = (daysUntil) => {
+		if (daysUntil === 0) return "Today";
+		if (daysUntil === 1) return "Tomorrow";
+		return `${daysUntil}d`;
+	};
+	const renderEventRow = (event) => {
+		const isBirthday = event.type === "birthday";
+		const isToday = event.days_until === 0;
+		return /* @__PURE__ */ jsxs("div", {
+			className: `px-3.5 py-2.5 flex items-center justify-between gap-3 transition-colors hover:bg-slate-50/80 ${isToday ? "bg-rose-50/30" : ""}`,
+			children: [/* @__PURE__ */ jsxs(Link, {
+				href: `/mr/doctors/${event.doctor_id}`,
+				className: "flex items-center gap-2.5 min-w-0 flex-1 group",
+				children: [isBirthday ? /* @__PURE__ */ jsx(Cake, { className: "w-4 h-4 text-pink-500 shrink-0" }) : /* @__PURE__ */ jsx(Heart, { className: "w-4 h-4 text-rose-500 shrink-0" }), /* @__PURE__ */ jsxs("div", {
+					className: "min-w-0",
+					children: [/* @__PURE__ */ jsx("p", {
+						className: "text-sm font-medium text-slate-900 truncate group-hover:text-teal-700 transition-colors",
+						children: event.doctor_name
+					}), /* @__PURE__ */ jsx("p", {
+						className: "text-[11px] text-slate-400 truncate",
+						children: event.clinic_hospital_name
+					})]
+				})]
+			}), /* @__PURE__ */ jsxs("div", {
+				className: "flex items-center gap-2 shrink-0",
+				children: [
+					/* @__PURE__ */ jsx("span", {
+						className: "hidden sm:inline text-xs text-slate-500",
+						children: event.display_date
+					}),
+					/* @__PURE__ */ jsx("span", {
+						className: `text-[11px] font-medium px-2 py-0.5 rounded-md ${isToday ? "bg-rose-100 text-rose-700" : event.days_until <= 7 ? "bg-amber-50 text-amber-700" : "bg-slate-100 text-slate-500"}`,
+						children: event.days_until <= 1 ? formatCountdown(event.days_until) : /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("span", {
+							className: "sm:hidden",
+							children: event.display_date
+						}), /* @__PURE__ */ jsx("span", {
+							className: "hidden sm:inline",
+							children: formatCountdown(event.days_until)
+						})] })
+					}),
+					event.phone && /* @__PURE__ */ jsx("a", {
+						href: `tel:${event.phone.replace(/\s+/g, "")}`,
+						title: "Call",
+						className: "p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors",
+						children: /* @__PURE__ */ jsx(Phone, { className: "w-3.5 h-3.5" })
+					})
+				]
+			})]
+		}, event.id);
+	};
+	return /* @__PURE__ */ jsx(MRLayout, {
+		title: "Celebrations",
+		children: /* @__PURE__ */ jsxs("div", {
+			className: "space-y-4",
+			children: [/* @__PURE__ */ jsxs("div", {
+				className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "flex items-center gap-1.5 overflow-x-auto",
+					children: [[
+						{
+							id: "all",
+							label: "All"
+						},
+						{
+							id: "birthday",
+							label: "Birthdays"
+						},
+						{
+							id: "anniversary",
+							label: "Anniversaries"
+						}
+					].map((tab) => /* @__PURE__ */ jsx("button", {
+						type: "button",
+						onClick: () => setTypeFilter(tab.id),
+						className: `px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${typeFilter === tab.id ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-200/70"}`,
+						children: tab.label
+					}, tab.id)), /* @__PURE__ */ jsx("select", {
+						value: selectedDays,
+						onChange: (e) => handleRangeChange(Number(e.target.value)),
+						className: "ml-1 px-2 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-600 focus:outline-none focus:border-slate-400",
+						children: RANGE_OPTIONS.map((opt) => /* @__PURE__ */ jsx("option", {
+							value: opt.value,
+							children: opt.label
+						}, opt.value))
+					})]
+				}), /* @__PURE__ */ jsxs("div", {
+					className: "relative w-full sm:w-52",
+					children: [/* @__PURE__ */ jsx(Search, { className: "w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" }), /* @__PURE__ */ jsx("input", {
+						type: "text",
+						value: searchTerm,
+						onChange: (e) => setSearchTerm(e.target.value),
+						placeholder: "Search doctor or clinic...",
+						className: "w-full pl-8 pr-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-slate-400"
+					})]
+				})]
+			}), filteredEvents.length === 0 ? /* @__PURE__ */ jsx("div", {
+				className: "bg-white rounded-xl border border-slate-200/80 py-10 px-4 text-center",
+				children: /* @__PURE__ */ jsxs("p", {
+					className: "text-xs text-slate-500",
+					children: [
+						"No upcoming birthdays or anniversaries in the next ",
+						selectedDays,
+						" days."
+					]
+				})
+			}) : /* @__PURE__ */ jsxs("div", {
+				className: "space-y-4",
+				children: [todayEvents.length > 0 && /* @__PURE__ */ jsxs("section", {
+					className: "space-y-1.5",
+					children: [/* @__PURE__ */ jsxs("h3", {
+						className: "px-1 text-xs font-semibold text-slate-500 uppercase tracking-wider",
+						children: [
+							"Today (",
+							todayEvents.length,
+							")"
+						]
+					}), /* @__PURE__ */ jsx("div", {
+						className: "bg-white rounded-xl border border-rose-200/80 divide-y divide-rose-100/70 overflow-hidden",
+						children: todayEvents.map(renderEventRow)
+					})]
+				}), upcomingEvents.length > 0 && /* @__PURE__ */ jsxs("section", {
+					className: "space-y-1.5",
+					children: [/* @__PURE__ */ jsxs("h3", {
+						className: "px-1 text-xs font-semibold text-slate-500 uppercase tracking-wider",
+						children: [
+							"Upcoming (",
+							upcomingEvents.length,
+							")"
+						]
+					}), /* @__PURE__ */ jsx("div", {
+						className: "bg-white rounded-xl border border-slate-200/80 divide-y divide-slate-100 overflow-hidden",
+						children: upcomingEvents.map(renderEventRow)
+					})]
+				})]
+			})]
+		})
+	});
+}
 // resources/js/Pages/mr/DoctorForm.jsx
 var DoctorForm_exports = /* @__PURE__ */ __exportAll({ default: () => DoctorForm });
 var SPECIALTY_OPTIONS$1 = [
@@ -9686,6 +9885,8 @@ function DoctorForm({ mode = "create", doctorId = null }) {
 		city: "",
 		phone: "",
 		email: "",
+		birthday: "",
+		anniversary: "",
 		visiting_hours: "",
 		visiting_days: "",
 		tier: "core",
@@ -9713,6 +9914,8 @@ function DoctorForm({ mode = "create", doctorId = null }) {
 						city: doc.city || "",
 						phone: doc.phone || "",
 						email: doc.email || "",
+						birthday: doc.birthday ? String(doc.birthday).slice(0, 10) : "",
+						anniversary: doc.anniversary ? String(doc.anniversary).slice(0, 10) : "",
 						visiting_hours: doc.visiting_hours || "",
 						visiting_days: doc.visiting_days || "",
 						tier: doc.tier || "core",
@@ -10136,6 +10339,42 @@ function DoctorForm({ mode = "create", doctorId = null }) {
 									})] })
 								]
 							}),
+							/* @__PURE__ */ jsxs("div", {
+								className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
+								children: [/* @__PURE__ */ jsxs("div", { children: [
+									/* @__PURE__ */ jsx("label", {
+										className: "block text-xs font-semibold text-slate-700 mb-1",
+										children: "Doctor Birthday"
+									}),
+									/* @__PURE__ */ jsx("input", {
+										type: "date",
+										name: "birthday",
+										value: formData.birthday,
+										onChange: handleChange,
+										className: `w-full px-3.5 py-2.5 bg-slate-50 border rounded-xl text-xs text-slate-900 focus:outline-none focus:bg-white focus:ring-2 focus:ring-teal-600/15 transition-all ${errors.birthday ? "border-rose-400 focus:border-rose-500" : "border-slate-200 focus:border-teal-600"}`
+									}),
+									errors.birthday && /* @__PURE__ */ jsx("p", {
+										className: "text-[11px] text-rose-600 mt-1",
+										children: errors.birthday[0]
+									})
+								] }), /* @__PURE__ */ jsxs("div", { children: [
+									/* @__PURE__ */ jsx("label", {
+										className: "block text-xs font-semibold text-slate-700 mb-1",
+										children: "Anniversary Date"
+									}),
+									/* @__PURE__ */ jsx("input", {
+										type: "date",
+										name: "anniversary",
+										value: formData.anniversary,
+										onChange: handleChange,
+										className: `w-full px-3.5 py-2.5 bg-slate-50 border rounded-xl text-xs text-slate-900 focus:outline-none focus:bg-white focus:ring-2 focus:ring-teal-600/15 transition-all ${errors.anniversary ? "border-rose-400 focus:border-rose-500" : "border-slate-200 focus:border-teal-600"}`
+									}),
+									errors.anniversary && /* @__PURE__ */ jsx("p", {
+										className: "text-[11px] text-rose-600 mt-1",
+										children: errors.anniversary[0]
+									})
+								] })]
+							}),
 							/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
 								className: "block text-xs font-semibold text-slate-700 mb-1",
 								children: "Directory Status"
@@ -10191,6 +10430,655 @@ function DoctorForm({ mode = "create", doctorId = null }) {
 					})
 				]
 			})]
+		})
+	});
+}
+// resources/js/Pages/mr/DoctorView.jsx
+var DoctorView_exports = /* @__PURE__ */ __exportAll({ default: () => DoctorView });
+var TIER_LABELS = {
+	core: {
+		label: "Core KOL",
+		className: "bg-emerald-50 text-emerald-700 border-emerald-200"
+	},
+	class_a: {
+		label: "Class A",
+		className: "bg-teal-50 text-teal-700 border-teal-200"
+	},
+	class_b: {
+		label: "Class B",
+		className: "bg-amber-50 text-amber-700 border-amber-200"
+	},
+	class_c: {
+		label: "Class C",
+		className: "bg-slate-100 text-slate-600 border-slate-200"
+	}
+};
+var VISIT_STATUS_CLASSES = {
+	completed: "bg-emerald-50 text-emerald-700",
+	scheduled: "bg-sky-50 text-sky-700",
+	missed: "bg-rose-50 text-rose-700",
+	cancelled: "bg-slate-100 text-slate-500"
+};
+var POB_STATUS_CLASSES = {
+	delivered: "bg-emerald-50 text-emerald-700",
+	dispatched: "bg-sky-50 text-sky-700",
+	verified: "bg-violet-50 text-violet-700",
+	submitted: "bg-amber-50 text-amber-700"
+};
+var SCHEDULE_STATUS_CLASSES = {
+	completed: "bg-emerald-50 text-emerald-700",
+	pending: "bg-amber-50 text-amber-700",
+	missed: "bg-rose-50 text-rose-700",
+	rescheduled: "bg-sky-50 text-sky-700"
+};
+function formatDate(value) {
+	if (!value) return null;
+	const datePart = String(value).slice(0, 10);
+	const d = /* @__PURE__ */ new Date(`${datePart}T00:00:00`);
+	if (Number.isNaN(d.getTime())) return datePart;
+	return d.toLocaleDateString("en-IN", {
+		day: "2-digit",
+		month: "short",
+		year: "numeric"
+	});
+}
+function formatDayLabel(daysUntil) {
+	if (daysUntil === null || daysUntil === void 0) return null;
+	if (daysUntil === 0) return "Today";
+	if (daysUntil === 1) return "Tomorrow";
+	return `In ${daysUntil}d`;
+}
+function formatCurrency(amount) {
+	return `₹${Number(amount || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
+}
+function DoctorView({ doctor, visits = [], pobOrders = [], samples = [], schedules = [], sponsorships = [], stats = {} }) {
+	const [activeTab, setActiveTab] = useState("overview");
+	const tier = TIER_LABELS[doctor.tier] || TIER_LABELS.class_c;
+	const initial = (doctor.name || "D").replace(/^Dr\.?\s*/i, "").charAt(0).toUpperCase() || "D";
+	const tabs = [
+		{
+			id: "overview",
+			label: "Overview",
+			icon: FileText
+		},
+		{
+			id: "visits",
+			label: "Visits",
+			count: stats.total_visits || 0,
+			icon: CalendarClock
+		},
+		{
+			id: "pob",
+			label: "POB Orders",
+			count: stats.pob_count || 0,
+			icon: Package
+		},
+		{
+			id: "samples",
+			label: "Samples",
+			count: stats.samples_count || 0,
+			icon: Gift
+		},
+		{
+			id: "more",
+			label: "Schedules & More",
+			count: (schedules.length || 0) + (sponsorships.length || 0),
+			icon: Handshake
+		}
+	];
+	const latestVisit = visits[0] || null;
+	return /* @__PURE__ */ jsx(MRLayout, {
+		title: doctor.name || "Doctor Profile",
+		children: /* @__PURE__ */ jsxs("div", {
+			className: "space-y-4",
+			children: [
+				/* @__PURE__ */ jsxs(Link, {
+					href: "/mr/doctors",
+					className: "inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-slate-900 transition-colors",
+					children: [/* @__PURE__ */ jsx(ArrowLeft, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ jsx("span", { children: "Back to Doctors" })]
+				}),
+				/* @__PURE__ */ jsxs("div", {
+					className: "bg-white rounded-xl border border-slate-200/80 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4",
+					children: [/* @__PURE__ */ jsxs("div", {
+						className: "flex items-start gap-3.5 min-w-0",
+						children: [/* @__PURE__ */ jsx("div", {
+							className: "w-12 h-12 rounded-xl bg-slate-900 text-white font-bold text-lg flex items-center justify-center shrink-0",
+							children: initial
+						}), /* @__PURE__ */ jsxs("div", {
+							className: "min-w-0",
+							children: [
+								/* @__PURE__ */ jsxs("div", {
+									className: "flex flex-wrap items-center gap-2",
+									children: [
+										/* @__PURE__ */ jsx("h2", {
+											className: "text-base sm:text-lg font-bold text-slate-900 truncate",
+											children: doctor.name
+										}),
+										/* @__PURE__ */ jsx("span", {
+											className: `text-[10px] font-semibold px-2 py-0.5 rounded-full border ${tier.className}`,
+											children: tier.label
+										}),
+										/* @__PURE__ */ jsx("span", {
+											className: `text-[10px] font-semibold px-2 py-0.5 rounded-full capitalize ${doctor.status === "active" ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"}`,
+											children: doctor.status
+										})
+									]
+								}),
+								/* @__PURE__ */ jsxs("p", {
+									className: "text-xs text-slate-500 mt-0.5 truncate",
+									children: [doctor.specialization, doctor.qualification ? ` · ${doctor.qualification}` : ""]
+								}),
+								/* @__PURE__ */ jsxs("p", {
+									className: "text-xs text-slate-600 mt-1 flex items-center gap-1.5 truncate",
+									children: [/* @__PURE__ */ jsx(Building2, { className: "w-3.5 h-3.5 text-slate-400 shrink-0" }), /* @__PURE__ */ jsx("span", {
+										className: "truncate",
+										children: doctor.clinic_hospital_name
+									})]
+								})
+							]
+						})]
+					}), /* @__PURE__ */ jsxs("div", {
+						className: "flex items-center gap-2 shrink-0",
+						children: [doctor.phone && /* @__PURE__ */ jsxs("a", {
+							href: `tel:${doctor.phone.replace(/\s+/g, "")}`,
+							className: "flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium transition-colors",
+							children: [/* @__PURE__ */ jsx(Phone, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ jsx("span", { children: "Call" })]
+						}), /* @__PURE__ */ jsxs(Link, {
+							href: `/mr/doctors/${doctor.id}/edit`,
+							className: "flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-medium transition-colors",
+							children: [/* @__PURE__ */ jsx(Pencil, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ jsx("span", { children: "Edit" })]
+						})]
+					})]
+				}),
+				/* @__PURE__ */ jsxs("div", {
+					className: "grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3",
+					children: [
+						/* @__PURE__ */ jsxs("div", {
+							className: "bg-white rounded-xl border border-slate-200/80 px-3.5 py-2.5",
+							children: [/* @__PURE__ */ jsx("span", {
+								className: "text-[10px] font-medium text-slate-400 uppercase tracking-wider block",
+								children: "Visits (This Month)"
+							}), /* @__PURE__ */ jsxs("p", {
+								className: "text-base font-bold text-slate-900 mt-0.5",
+								children: [
+									stats.total_visits || 0,
+									" ",
+									/* @__PURE__ */ jsxs("span", {
+										className: "text-xs font-normal text-slate-400",
+										children: [
+											"(",
+											stats.completed_this_month || 0,
+											"/",
+											doctor.target_frequency_per_month || 0,
+											")"
+										]
+									})
+								]
+							})]
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "bg-white rounded-xl border border-slate-200/80 px-3.5 py-2.5",
+							children: [/* @__PURE__ */ jsx("span", {
+								className: "text-[10px] font-medium text-slate-400 uppercase tracking-wider block",
+								children: "POB Orders"
+							}), /* @__PURE__ */ jsxs("p", {
+								className: "text-base font-bold text-slate-900 mt-0.5",
+								children: [
+									stats.pob_count || 0,
+									" ",
+									/* @__PURE__ */ jsxs("span", {
+										className: "text-xs font-normal text-slate-400",
+										children: [
+											"(",
+											formatCurrency(stats.pob_total_amount),
+											")"
+										]
+									})
+								]
+							})]
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "bg-white rounded-xl border border-slate-200/80 px-3.5 py-2.5",
+							children: [/* @__PURE__ */ jsx("span", {
+								className: "text-[10px] font-medium text-slate-400 uppercase tracking-wider block",
+								children: "Samples Logged"
+							}), /* @__PURE__ */ jsx("p", {
+								className: "text-base font-bold text-slate-900 mt-0.5",
+								children: stats.samples_count || 0
+							})]
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "bg-white rounded-xl border border-slate-200/80 px-3.5 py-2.5",
+							children: [/* @__PURE__ */ jsx("span", {
+								className: "text-[10px] font-medium text-slate-400 uppercase tracking-wider block",
+								children: "Pending Follow-ups"
+							}), /* @__PURE__ */ jsx("p", {
+								className: "text-base font-bold text-slate-900 mt-0.5",
+								children: stats.schedules_pending || 0
+							})]
+						})
+					]
+				}),
+				/* @__PURE__ */ jsx("div", {
+					className: "flex items-center gap-1.5 overflow-x-auto pb-0.5",
+					children: tabs.map((tab) => {
+						const Icon = tab.icon;
+						const isActive = activeTab === tab.id;
+						return /* @__PURE__ */ jsxs("button", {
+							type: "button",
+							onClick: () => setActiveTab(tab.id),
+							className: `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${isActive ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-200/70"}`,
+							children: [
+								/* @__PURE__ */ jsx(Icon, { className: "w-3.5 h-3.5" }),
+								/* @__PURE__ */ jsx("span", { children: tab.label }),
+								tab.count !== void 0 && /* @__PURE__ */ jsx("span", {
+									className: `text-[10px] px-1.5 py-0.2 rounded-full ${isActive ? "bg-white/20 text-white" : "bg-slate-200/70 text-slate-600"}`,
+									children: tab.count
+								})
+							]
+						}, tab.id);
+					})
+				}),
+				activeTab === "overview" && /* @__PURE__ */ jsxs("div", {
+					className: "grid grid-cols-1 lg:grid-cols-3 gap-4",
+					children: [/* @__PURE__ */ jsxs("div", {
+						className: "lg:col-span-2 bg-white rounded-xl border border-slate-200/80 p-4 space-y-4",
+						children: [
+							/* @__PURE__ */ jsx("h3", {
+								className: "text-xs font-semibold text-slate-500 uppercase tracking-wider",
+								children: "Contact & Clinic Details"
+							}),
+							/* @__PURE__ */ jsxs("div", {
+								className: "grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs",
+								children: [
+									/* @__PURE__ */ jsxs("div", {
+										className: "flex items-start gap-2.5",
+										children: [/* @__PURE__ */ jsx(Phone, { className: "w-4 h-4 text-slate-400 shrink-0 mt-0.5" }), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
+											className: "text-[11px] text-slate-400 block",
+											children: "Phone"
+										}), /* @__PURE__ */ jsx("span", {
+											className: "font-medium text-slate-800",
+											children: doctor.phone || "—"
+										})] })]
+									}),
+									/* @__PURE__ */ jsxs("div", {
+										className: "flex items-start gap-2.5",
+										children: [/* @__PURE__ */ jsx(Mail, { className: "w-4 h-4 text-slate-400 shrink-0 mt-0.5" }), /* @__PURE__ */ jsxs("div", {
+											className: "min-w-0",
+											children: [/* @__PURE__ */ jsx("span", {
+												className: "text-[11px] text-slate-400 block",
+												children: "Email"
+											}), /* @__PURE__ */ jsx("span", {
+												className: "font-medium text-slate-800 break-all",
+												children: doctor.email || "—"
+											})]
+										})]
+									}),
+									/* @__PURE__ */ jsxs("div", {
+										className: "flex items-start gap-2.5 sm:col-span-2",
+										children: [/* @__PURE__ */ jsx(MapPin, { className: "w-4 h-4 text-slate-400 shrink-0 mt-0.5" }), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
+											className: "text-[11px] text-slate-400 block",
+											children: "Address & Territory"
+										}), /* @__PURE__ */ jsx("span", {
+											className: "font-medium text-slate-800",
+											children: [
+												doctor.address,
+												doctor.territory,
+												doctor.city
+											].filter(Boolean).join(", ") || "—"
+										})] })]
+									}),
+									/* @__PURE__ */ jsxs("div", {
+										className: "flex items-start gap-2.5",
+										children: [/* @__PURE__ */ jsx(Clock, { className: "w-4 h-4 text-slate-400 shrink-0 mt-0.5" }), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
+											className: "text-[11px] text-slate-400 block",
+											children: "Visiting Hours"
+										}), /* @__PURE__ */ jsx("span", {
+											className: "font-medium text-slate-800",
+											children: doctor.visiting_hours || "—"
+										})] })]
+									}),
+									/* @__PURE__ */ jsxs("div", {
+										className: "flex items-start gap-2.5",
+										children: [/* @__PURE__ */ jsx(Calendar, { className: "w-4 h-4 text-slate-400 shrink-0 mt-0.5" }), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
+											className: "text-[11px] text-slate-400 block",
+											children: "Visiting Days"
+										}), /* @__PURE__ */ jsx("span", {
+											className: "font-medium text-slate-800",
+											children: doctor.visiting_days || "—"
+										})] })]
+									}),
+									/* @__PURE__ */ jsxs("div", {
+										className: "flex items-start gap-2.5",
+										children: [/* @__PURE__ */ jsx(Target, { className: "w-4 h-4 text-slate-400 shrink-0 mt-0.5" }), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
+											className: "text-[11px] text-slate-400 block",
+											children: "Target Frequency"
+										}), /* @__PURE__ */ jsxs("span", {
+											className: "font-medium text-slate-800",
+											children: [doctor.target_frequency_per_month, " visits / month"]
+										})] })]
+									})
+								]
+							}),
+							doctor.notes && /* @__PURE__ */ jsxs("div", {
+								className: "pt-3 border-t border-slate-100",
+								children: [/* @__PURE__ */ jsx("span", {
+									className: "text-[11px] font-medium text-slate-400 block mb-1",
+									children: "Detailing Notes"
+								}), /* @__PURE__ */ jsx("p", {
+									className: "text-xs text-slate-700 leading-relaxed whitespace-pre-line",
+									children: doctor.notes
+								})]
+							})
+						]
+					}), /* @__PURE__ */ jsxs("div", {
+						className: "space-y-4",
+						children: [/* @__PURE__ */ jsxs("div", {
+							className: "bg-white rounded-xl border border-slate-200/80 p-4 space-y-3",
+							children: [
+								/* @__PURE__ */ jsx("h3", {
+									className: "text-xs font-semibold text-slate-500 uppercase tracking-wider",
+									children: "Special Dates"
+								}),
+								/* @__PURE__ */ jsxs("div", {
+									className: "flex items-center justify-between gap-2 text-xs",
+									children: [/* @__PURE__ */ jsxs("span", {
+										className: "inline-flex items-center gap-2 text-slate-600",
+										children: [/* @__PURE__ */ jsx(Cake, { className: "w-4 h-4 text-pink-500" }), /* @__PURE__ */ jsx("span", { children: "Birthday" })]
+									}), /* @__PURE__ */ jsxs("div", {
+										className: "text-right",
+										children: [/* @__PURE__ */ jsx("span", {
+											className: "font-medium text-slate-800 block",
+											children: formatDate(doctor.birthday) || "Not set"
+										}), doctor.birthday_days_until !== null && doctor.birthday_days_until !== void 0 && /* @__PURE__ */ jsx("span", {
+											className: "text-[10px] text-pink-600 font-medium",
+											children: formatDayLabel(doctor.birthday_days_until)
+										})]
+									})]
+								}),
+								/* @__PURE__ */ jsxs("div", {
+									className: "flex items-center justify-between gap-2 text-xs pt-2.5 border-t border-slate-100",
+									children: [/* @__PURE__ */ jsxs("span", {
+										className: "inline-flex items-center gap-2 text-slate-600",
+										children: [/* @__PURE__ */ jsx(Heart, { className: "w-4 h-4 text-rose-500" }), /* @__PURE__ */ jsx("span", { children: "Anniversary" })]
+									}), /* @__PURE__ */ jsxs("div", {
+										className: "text-right",
+										children: [/* @__PURE__ */ jsx("span", {
+											className: "font-medium text-slate-800 block",
+											children: formatDate(doctor.anniversary) || "Not set"
+										}), doctor.anniversary_days_until !== null && doctor.anniversary_days_until !== void 0 && /* @__PURE__ */ jsx("span", {
+											className: "text-[10px] text-rose-600 font-medium",
+											children: formatDayLabel(doctor.anniversary_days_until)
+										})]
+									})]
+								})
+							]
+						}), /* @__PURE__ */ jsxs("div", {
+							className: "bg-white rounded-xl border border-slate-200/80 p-4 space-y-2",
+							children: [/* @__PURE__ */ jsxs("div", {
+								className: "flex items-center justify-between",
+								children: [/* @__PURE__ */ jsx("h3", {
+									className: "text-xs font-semibold text-slate-500 uppercase tracking-wider",
+									children: "Last Visit"
+								}), visits.length > 0 && /* @__PURE__ */ jsx("button", {
+									type: "button",
+									onClick: () => setActiveTab("visits"),
+									className: "text-[11px] font-medium text-teal-700 hover:underline cursor-pointer",
+									children: "View all"
+								})]
+							}), latestVisit ? /* @__PURE__ */ jsxs("div", {
+								className: "text-xs space-y-1",
+								children: [
+									/* @__PURE__ */ jsxs("p", {
+										className: "font-medium text-slate-800",
+										children: [formatDate(latestVisit.visit_date), latestVisit.visit_time ? ` · ${latestVisit.visit_time}` : ""]
+									}),
+									/* @__PURE__ */ jsxs("p", {
+										className: "text-[11px] text-slate-500 capitalize",
+										children: [
+											latestVisit.call_type?.replace("_", " ") || "Visit",
+											" · ",
+											latestVisit.status
+										]
+									}),
+									latestVisit.remarks && /* @__PURE__ */ jsx("p", {
+										className: "text-slate-600 pt-1 line-clamp-3",
+										children: latestVisit.remarks
+									})
+								]
+							}) : /* @__PURE__ */ jsx("p", {
+								className: "text-xs text-slate-400",
+								children: "No visits recorded yet."
+							})]
+						})]
+					})]
+				}),
+				activeTab === "visits" && /* @__PURE__ */ jsx("div", {
+					className: "bg-white rounded-xl border border-slate-200/80 divide-y divide-slate-100 overflow-hidden",
+					children: visits.length === 0 ? /* @__PURE__ */ jsx("p", {
+						className: "py-10 text-center text-xs text-slate-400",
+						children: "No visit history recorded for this doctor."
+					}) : visits.map((visit) => /* @__PURE__ */ jsxs("div", {
+						className: "p-3.5 sm:px-4 space-y-1.5",
+						children: [
+							/* @__PURE__ */ jsxs("div", {
+								className: "flex flex-wrap items-center justify-between gap-2",
+								children: [/* @__PURE__ */ jsxs("div", {
+									className: "flex items-center gap-2 text-xs",
+									children: [
+										/* @__PURE__ */ jsx("span", {
+											className: "font-semibold text-slate-900",
+											children: formatDate(visit.visit_date)
+										}),
+										visit.visit_time && /* @__PURE__ */ jsx("span", {
+											className: "text-slate-400",
+											children: visit.visit_time
+										}),
+										/* @__PURE__ */ jsxs("span", {
+											className: "text-slate-400 capitalize",
+											children: ["· ", visit.call_type?.replace("_", " ") || "Visit"]
+										})
+									]
+								}), /* @__PURE__ */ jsx("span", {
+									className: `text-[10px] font-semibold px-2 py-0.5 rounded-full capitalize ${VISIT_STATUS_CLASSES[visit.status] || "bg-slate-100 text-slate-600"}`,
+									children: visit.status
+								})]
+							}),
+							Array.isArray(visit.products_detailed) && visit.products_detailed.length > 0 && /* @__PURE__ */ jsxs("p", {
+								className: "text-xs text-slate-600",
+								children: [
+									/* @__PURE__ */ jsx("span", {
+										className: "text-slate-400",
+										children: "Detailed:"
+									}),
+									" ",
+									visit.products_detailed.join(", ")
+								]
+							}),
+							visit.samples_given && /* @__PURE__ */ jsxs("p", {
+								className: "text-xs text-slate-600",
+								children: [
+									/* @__PURE__ */ jsx("span", {
+										className: "text-slate-400",
+										children: "Samples:"
+									}),
+									" ",
+									visit.samples_given
+								]
+							}),
+							visit.doctor_feedback && /* @__PURE__ */ jsxs("p", {
+								className: "text-xs text-slate-600",
+								children: [
+									/* @__PURE__ */ jsx("span", {
+										className: "text-slate-400",
+										children: "Feedback:"
+									}),
+									" ",
+									/* @__PURE__ */ jsx("span", {
+										className: "capitalize",
+										children: visit.doctor_feedback.replace(/_/g, " ")
+									})
+								]
+							}),
+							visit.remarks && /* @__PURE__ */ jsx("p", {
+								className: "text-xs text-slate-500",
+								children: visit.remarks
+							})
+						]
+					}, visit.id))
+				}),
+				activeTab === "pob" && /* @__PURE__ */ jsx("div", {
+					className: "bg-white rounded-xl border border-slate-200/80 divide-y divide-slate-100 overflow-hidden",
+					children: pobOrders.length === 0 ? /* @__PURE__ */ jsx("p", {
+						className: "py-10 text-center text-xs text-slate-400",
+						children: "No POB orders linked to this doctor."
+					}) : pobOrders.map((order) => /* @__PURE__ */ jsxs("div", {
+						className: "p-3.5 sm:px-4 space-y-1.5",
+						children: [/* @__PURE__ */ jsxs("div", {
+							className: "flex flex-wrap items-center justify-between gap-2",
+							children: [/* @__PURE__ */ jsxs("div", {
+								className: "min-w-0",
+								children: [/* @__PURE__ */ jsxs("p", {
+									className: "text-xs sm:text-sm font-semibold text-slate-900",
+									children: [
+										order.order_no,
+										" ",
+										/* @__PURE__ */ jsxs("span", {
+											className: "font-normal text-slate-500",
+											children: ["· ", order.chemist_name]
+										})
+									]
+								}), /* @__PURE__ */ jsxs("p", {
+									className: "text-[11px] text-slate-400",
+									children: [
+										formatDate(order.created_at),
+										" · ",
+										order.items_count,
+										" item(s)"
+									]
+								})]
+							}), /* @__PURE__ */ jsxs("div", {
+								className: "flex items-center gap-2 shrink-0",
+								children: [/* @__PURE__ */ jsx("span", {
+									className: "text-xs font-bold text-slate-900",
+									children: formatCurrency(order.total_amount)
+								}), /* @__PURE__ */ jsx("span", {
+									className: `text-[10px] font-semibold px-2 py-0.5 rounded-full capitalize ${POB_STATUS_CLASSES[order.status] || "bg-slate-100 text-slate-600"}`,
+									children: order.status
+								})]
+							})]
+						}), order.notes && /* @__PURE__ */ jsx("p", {
+							className: "text-xs text-slate-500",
+							children: order.notes
+						})]
+					}, order.id))
+				}),
+				activeTab === "samples" && /* @__PURE__ */ jsx("div", {
+					className: "bg-white rounded-xl border border-slate-200/80 divide-y divide-slate-100 overflow-hidden",
+					children: samples.length === 0 ? /* @__PURE__ */ jsx("p", {
+						className: "py-10 text-center text-xs text-slate-400",
+						children: "No sample distributions recorded yet."
+					}) : samples.map((sample) => /* @__PURE__ */ jsxs("div", {
+						className: "p-3.5 sm:px-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5",
+						children: [/* @__PURE__ */ jsxs("div", {
+							className: "min-w-0",
+							children: [/* @__PURE__ */ jsx("p", {
+								className: "text-xs sm:text-sm font-medium text-slate-900",
+								children: sample.samples_given
+							}), Array.isArray(sample.products_detailed) && sample.products_detailed.length > 0 && /* @__PURE__ */ jsxs("p", {
+								className: "text-[11px] text-slate-400 truncate",
+								children: ["Detailed: ", sample.products_detailed.join(", ")]
+							})]
+						}), /* @__PURE__ */ jsx("span", {
+							className: "text-[11px] text-slate-500 shrink-0",
+							children: formatDate(sample.visit_date)
+						})]
+					}, sample.id))
+				}),
+				activeTab === "more" && /* @__PURE__ */ jsxs("div", {
+					className: "space-y-4",
+					children: [/* @__PURE__ */ jsxs("section", {
+						className: "space-y-1.5",
+						children: [/* @__PURE__ */ jsxs("h3", {
+							className: "px-1 text-xs font-semibold text-slate-500 uppercase tracking-wider",
+							children: [
+								"Schedules & Follow-ups (",
+								schedules.length,
+								")"
+							]
+						}), /* @__PURE__ */ jsx("div", {
+							className: "bg-white rounded-xl border border-slate-200/80 divide-y divide-slate-100 overflow-hidden",
+							children: schedules.length === 0 ? /* @__PURE__ */ jsx("p", {
+								className: "py-8 text-center text-xs text-slate-400",
+								children: "No scheduled calls or visits."
+							}) : schedules.map((sch) => /* @__PURE__ */ jsxs("div", {
+								className: "p-3.5 sm:px-4 space-y-1",
+								children: [
+									/* @__PURE__ */ jsxs("div", {
+										className: "flex flex-wrap items-center justify-between gap-2",
+										children: [/* @__PURE__ */ jsx("span", {
+											className: "text-xs font-semibold text-slate-900",
+											children: sch.purpose
+										}), /* @__PURE__ */ jsx("span", {
+											className: `text-[10px] font-semibold px-2 py-0.5 rounded-full capitalize ${SCHEDULE_STATUS_CLASSES[sch.status] || "bg-slate-100 text-slate-600"}`,
+											children: sch.status
+										})]
+									}),
+									/* @__PURE__ */ jsxs("p", {
+										className: "text-[11px] text-slate-400 capitalize",
+										children: [
+											formatDate(sch.scheduled_date),
+											" · ",
+											sch.action_type,
+											" · ",
+											sch.priority,
+											" priority"
+										]
+									}),
+									sch.outcome_note && /* @__PURE__ */ jsxs("p", {
+										className: "text-xs text-slate-600 flex items-start gap-1.5 pt-0.5",
+										children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" }), /* @__PURE__ */ jsx("span", { children: sch.outcome_note })]
+									})
+								]
+							}, sch.id))
+						})]
+					}), /* @__PURE__ */ jsxs("section", {
+						className: "space-y-1.5",
+						children: [/* @__PURE__ */ jsxs("h3", {
+							className: "px-1 text-xs font-semibold text-slate-500 uppercase tracking-wider",
+							children: [
+								"Sponsorships (",
+								sponsorships.length,
+								")"
+							]
+						}), /* @__PURE__ */ jsx("div", {
+							className: "bg-white rounded-xl border border-slate-200/80 divide-y divide-slate-100 overflow-hidden",
+							children: sponsorships.length === 0 ? /* @__PURE__ */ jsx("p", {
+								className: "py-8 text-center text-xs text-slate-400",
+								children: "No sponsorships recorded."
+							}) : sponsorships.map((sp) => /* @__PURE__ */ jsxs("div", {
+								className: "p-3.5 sm:px-4 flex flex-wrap items-center justify-between gap-2",
+								children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("p", {
+									className: "text-xs font-semibold text-slate-900",
+									children: sp.title
+								}), /* @__PURE__ */ jsxs("p", {
+									className: "text-[11px] text-slate-400 capitalize",
+									children: [sp.type?.replace("_", " "), sp.event_date ? ` · ${formatDate(sp.event_date)}` : ""]
+								})] }), /* @__PURE__ */ jsxs("div", {
+									className: "flex items-center gap-2",
+									children: [/* @__PURE__ */ jsx("span", {
+										className: "text-xs font-bold text-slate-900",
+										children: formatCurrency(sp.amount)
+									}), /* @__PURE__ */ jsx("span", {
+										className: "text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 capitalize",
+										children: sp.status
+									})]
+								})]
+							}, sp.id))
+						})]
+					})]
+				})
+			]
 		})
 	});
 }
@@ -10626,15 +11514,16 @@ function Doctors({ initialFilters = {} }) {
 									children: [
 										/* @__PURE__ */ jsxs("div", {
 											className: "flex items-start justify-between gap-2",
-											children: [/* @__PURE__ */ jsxs("div", {
-												className: "flex items-center gap-3 min-w-0",
+											children: [/* @__PURE__ */ jsxs(Link, {
+												href: `/mr/doctors/${doc.id}`,
+												className: "flex items-center gap-3 min-w-0 flex-1 group/doc",
 												children: [/* @__PURE__ */ jsx("div", {
 													className: "w-10 h-10 rounded-xl bg-slate-900 text-white font-semibold text-xs flex items-center justify-center shrink-0",
 													children: doc.name.replace("Dr. ", "").charAt(0)
 												}), /* @__PURE__ */ jsxs("div", {
 													className: "min-w-0 flex-1",
 													children: [/* @__PURE__ */ jsx("h3", {
-														className: "text-sm font-semibold text-slate-800 truncate leading-tight",
+														className: "text-sm font-semibold text-slate-800 group-hover/doc:text-teal-700 transition-colors truncate leading-tight",
 														children: doc.name
 													}), doc.qualification && /* @__PURE__ */ jsx("p", {
 														className: "text-[11px] text-slate-400 truncate mt-0.5",
@@ -10705,9 +11594,8 @@ function Doctors({ initialFilters = {} }) {
 									}), /* @__PURE__ */ jsxs("div", {
 										className: "flex items-center gap-1",
 										children: [
-											/* @__PURE__ */ jsx("button", {
-												type: "button",
-												onClick: () => setProfileDoctor(doc),
+											/* @__PURE__ */ jsx(Link, {
+												href: `/mr/doctors/${doc.id}`,
 												className: "p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-white transition-colors cursor-pointer",
 												title: "View Full Profile",
 												children: /* @__PURE__ */ jsx(Eye, { className: "w-4 h-4" })
@@ -10775,12 +11663,19 @@ function Doctors({ initialFilters = {} }) {
 										return /* @__PURE__ */ jsxs("tr", {
 											className: "hover:bg-slate-50/60 transition-colors",
 											children: [
-												/* @__PURE__ */ jsxs("td", {
+												/* @__PURE__ */ jsx("td", {
 													className: "py-3.5 px-4 font-bold text-slate-900",
-													children: [/* @__PURE__ */ jsx("div", { children: doc.name }), doc.qualification && /* @__PURE__ */ jsx("div", {
-														className: "text-[10px] text-slate-500 font-normal",
-														children: doc.qualification
-													})]
+													children: /* @__PURE__ */ jsxs(Link, {
+														href: `/mr/doctors/${doc.id}`,
+														className: "block group/doc",
+														children: [/* @__PURE__ */ jsx("div", {
+															className: "group-hover/doc:text-teal-700 transition-colors",
+															children: doc.name
+														}), doc.qualification && /* @__PURE__ */ jsx("div", {
+															className: "text-[10px] text-slate-500 font-normal",
+															children: doc.qualification
+														})]
+													})
 												}),
 												/* @__PURE__ */ jsx("td", {
 													className: "py-3.5 px-4",
@@ -10825,9 +11720,8 @@ function Doctors({ initialFilters = {} }) {
 													children: /* @__PURE__ */ jsxs("div", {
 														className: "flex items-center justify-end gap-1",
 														children: [
-															/* @__PURE__ */ jsx("button", {
-																type: "button",
-																onClick: () => setProfileDoctor(doc),
+															/* @__PURE__ */ jsx(Link, {
+																href: `/mr/doctors/${doc.id}`,
 																className: "p-1 text-slate-400 hover:text-slate-900 transition-colors cursor-pointer",
 																title: "View",
 																children: /* @__PURE__ */ jsx(Eye, { className: "w-4 h-4" })
@@ -10938,6 +11832,26 @@ function Doctors({ initialFilters = {} }) {
 									}), /* @__PURE__ */ jsx("span", {
 										className: "text-slate-700",
 										children: profileDoctor.visiting_hours
+									})]
+								}),
+								profileDoctor.birthday && /* @__PURE__ */ jsxs("div", {
+									className: "flex items-center justify-between",
+									children: [/* @__PURE__ */ jsx("span", {
+										className: "text-slate-500",
+										children: "Birthday:"
+									}), /* @__PURE__ */ jsx("span", {
+										className: "font-medium text-pink-700",
+										children: String(profileDoctor.birthday).slice(0, 10)
+									})]
+								}),
+								profileDoctor.anniversary && /* @__PURE__ */ jsxs("div", {
+									className: "flex items-center justify-between",
+									children: [/* @__PURE__ */ jsx("span", {
+										className: "text-slate-500",
+										children: "Anniversary:"
+									}), /* @__PURE__ */ jsx("span", {
+										className: "font-medium text-rose-700",
+										children: String(profileDoctor.anniversary).slice(0, 10)
 									})]
 								})
 							]
@@ -23022,7 +23936,9 @@ createServer((page) => createInertiaApp({
 			"./Pages/auth/LoginPage.jsx": LoginPage_exports,
 			"./Pages/mr/Dashboard.jsx": Dashboard_exports,
 			"./Pages/mr/Detailing.jsx": Detailing_exports,
+			"./Pages/mr/DoctorCelebrations.jsx": DoctorCelebrations_exports,
 			"./Pages/mr/DoctorForm.jsx": DoctorForm_exports,
+			"./Pages/mr/DoctorView.jsx": DoctorView_exports,
 			"./Pages/mr/Doctors.jsx": Doctors_exports,
 			"./Pages/mr/Products.jsx": Products_exports,
 			"./Pages/mr/Schedule.jsx": Schedule_exports,

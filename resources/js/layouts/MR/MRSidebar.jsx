@@ -17,6 +17,7 @@ import {
   UserCheck,
   FileText,
   MapPin,
+  Cake,
   LogOut,
   X,
   Search,
@@ -79,6 +80,12 @@ export default function MRSidebar({ isOpen, onClose }) {
           path: '/mr/doctors',
           icon: Users,
           active: isParentActive('/mr/doctors'),
+        },
+        {
+          name: 'Celebrations',
+          path: '/mr/celebrations',
+          icon: Cake,
+          active: isParentActive('/mr/celebrations'),
         },
         {
           name: 'Calls & Visits Planner',

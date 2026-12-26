@@ -2,10 +2,14 @@
 
 namespace App\Http\Controllers\MR;
 
+use App\Console\Commands\SendDoctorCelebrationReminders;
 use App\Http\Controllers\Controller;
 use App\Models\Doctor;
+use App\Models\Visit;
+use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -44,6 +48,235 @@ class MRDoctorController extends Controller
             'mode' => 'edit',
             'doctorId' => $id,
         ]);
+    }
+
+    /**
+     * Render the one-shot Doctor Profile view with visit, POB, sample, schedule, and sponsorship history.
+     */
+    public function view(Request $request, int $id): Response
+    {
+        $userId = $request->user()->id;
+        $doctor = Doctor::forUser($userId)->findOrFail($id);
+
+        $visits = Visit::forUser($userId)
+            ->where('doctor_id', $doctor->id)
+            ->orderByDesc('visit_date')
+            ->orderByDesc('id')
+            ->get();
+
+        $pobOrders = DB::table('pob_orders')
+            ->where('user_id', $userId)
+            ->where('doctor_id', $doctor->id)
+            ->orderByDesc('created_at')
+            ->get();
+
+        $schedules = DB::table('mr_schedules')
+            ->where('user_id', $userId)
+            ->where('doctor_id', $doctor->id)
+            ->orderByDesc('scheduled_date')
+            ->orderByDesc('id')
+            ->get();
+
+        $sponsorships = DB::table('sponsorships')
+            ->where('user_id', $userId)
+            ->where('doctor_id', $doctor->id)
+            ->orderByDesc('event_date')
+            ->orderByDesc('id')
+            ->get();
+
+        $samples = $visits
+            ->filter(fn (Visit $visit) => filled($visit->samples_given))
+            ->values()
+            ->map(fn (Visit $visit) => [
+                'id' => $visit->id,
+                'visit_date' => $visit->visit_date?->format('Y-m-d'),
+                'visit_time' => $visit->visit_time,
+                'call_type' => $visit->call_type,
+                'samples_given' => $visit->samples_given,
+                'products_detailed' => $visit->products_detailed ?? [],
+                'remarks' => $visit->remarks,
+            ]);
+
+        $completedVisitsThisMonth = $visits
+            ->filter(fn (Visit $visit) => $visit->status === 'completed'
+                && $visit->visit_date
+                && $visit->visit_date->isSameMonth(Carbon::today()))
+            ->count();
+
+        $stats = [
+            'total_visits' => $visits->count(),
+            'completed_visits' => $visits->where('status', 'completed')->count(),
+            'completed_this_month' => $completedVisitsThisMonth,
+            'pob_count' => $pobOrders->count(),
+            'pob_total_amount' => (float) $pobOrders->sum('total_amount'),
+            'samples_count' => $samples->count(),
+            'schedules_pending' => $schedules->where('status', 'pending')->count(),
+            'sponsorships_count' => $sponsorships->count(),
+            'sponsorships_total' => (float) $sponsorships->sum('amount'),
+        ];
+
+        return Inertia::render('mr/DoctorView', [
+            'doctor' => [
+                ...$doctor->toArray(),
+                'birthday_days_until' => Doctor::daysUntilNextOccurrence($doctor->birthday),
+                'anniversary_days_until' => Doctor::daysUntilNextOccurrence($doctor->anniversary),
+            ],
+            'visits' => $visits,
+            'pobOrders' => $pobOrders->map(function ($order) {
+                $order->items = is_string($order->items_json)
+                    ? (json_decode($order->items_json, true) ?? [])
+                    : ($order->items_json ?? []);
+
+                return $order;
+            })->values(),
+            'samples' => $samples,
+            'schedules' => $schedules,
+            'sponsorships' => $sponsorships,
+            'stats' => $stats,
+        ]);
+    }
+
+    /**
+     * Render the Upcoming Doctor Birthdays & Anniversaries page.
+     */
+    public function celebrations(Request $request): Response
+    {
+        $days = (int) $request->query('days', 30);
+        if (! in_array($days, [7, 30, 60, 90, 365], true)) {
+            $days = 30;
+        }
+
+        $events = $this->buildCelebrationsData($request->user()->id, $days);
+
+        return Inertia::render('mr/DoctorCelebrations', [
+            'events' => $events['items'],
+            'summary' => $events['summary'],
+            'selectedDays' => $days,
+        ]);
+    }
+
+    /**
+     * API: List upcoming doctor birthdays and anniversaries for the authenticated MR.
+     */
+    public function celebrationsApi(Request $request): JsonResponse
+    {
+        $days = max(1, min(365, (int) $request->query('days', 30)));
+        $events = $this->buildCelebrationsData($request->user()->id, $days);
+
+        return response()->json([
+            'success' => true,
+            'data' => $events['items'],
+            'summary' => $events['summary'],
+        ]);
+    }
+
+    /**
+     * Build sorted upcoming birthday and anniversary events for an MR.
+     *
+     * @return array{items: array<int, array<string, mixed>>, summary: array<string, int>}
+     */
+    private function buildCelebrationsData(int $userId, int $days): array
+    {
+        $today = Carbon::today();
+
+        $doctors = Doctor::forUser($userId)
+            ->active()
+            ->where(function ($query) {
+                $query->whereNotNull('birthday')
+                    ->orWhereNotNull('anniversary');
+            })
+            ->get([
+                'id',
+                'name',
+                'qualification',
+                'specialization',
+                'clinic_hospital_name',
+                'territory',
+                'city',
+                'phone',
+                'email',
+                'tier',
+                'birthday',
+                'anniversary',
+            ]);
+
+        $items = [];
+        $todayCount = 0;
+        $weekCount = 0;
+        $birthdayCount = 0;
+        $anniversaryCount = 0;
+
+        foreach ($doctors as $doctor) {
+            foreach (['birthday', 'anniversary'] as $type) {
+                $date = $doctor->{$type};
+                if (! $date) {
+                    continue;
+                }
+
+                $daysUntil = Doctor::daysUntilNextOccurrence($date, $today);
+                if ($daysUntil === null) {
+                    continue;
+                }
+
+                $nextDate = Doctor::safeAnnualDate($today->year, (int) $date->month, (int) $date->day);
+                if ($nextDate->lt($today)) {
+                    $nextDate = Doctor::safeAnnualDate($today->year + 1, (int) $date->month, (int) $date->day);
+                }
+
+                if ($daysUntil === 0) {
+                    $todayCount++;
+                }
+                if ($daysUntil <= 7) {
+                    $weekCount++;
+                }
+                if ($type === 'birthday') {
+                    $birthdayCount++;
+                } else {
+                    $anniversaryCount++;
+                }
+
+                if ($daysUntil <= $days) {
+                    $items[] = [
+                        'id' => "{$doctor->id}-{$type}",
+                        'doctor_id' => $doctor->id,
+                        'doctor_name' => $doctor->name,
+                        'qualification' => $doctor->qualification,
+                        'specialization' => $doctor->specialization,
+                        'clinic_hospital_name' => $doctor->clinic_hospital_name,
+                        'territory' => $doctor->territory,
+                        'city' => $doctor->city,
+                        'phone' => $doctor->phone,
+                        'email' => $doctor->email,
+                        'tier' => $doctor->tier,
+                        'type' => $type,
+                        'original_date' => $date->format('Y-m-d'),
+                        'upcoming_date' => $nextDate->format('Y-m-d'),
+                        'display_date' => $nextDate->format('d M'),
+                        'days_until' => $daysUntil,
+                        'years_count' => $nextDate->year > $date->year ? ($nextDate->year - $date->year) : null,
+                    ];
+                }
+            }
+        }
+
+        usort($items, function (array $a, array $b): int {
+            if ($a['days_until'] !== $b['days_until']) {
+                return $a['days_until'] <=> $b['days_until'];
+            }
+
+            return strcmp($a['doctor_name'], $b['doctor_name']);
+        });
+
+        return [
+            'items' => $items,
+            'summary' => [
+                'today_count' => $todayCount,
+                'week_count' => $weekCount,
+                'birthday_count' => $birthdayCount,
+                'anniversary_count' => $anniversaryCount,
+                'total_doctors_with_dates' => $doctors->count(),
+            ],
+        ];
     }
 
     // API: List doctors belonging to the authenticated MR with filters.
@@ -110,6 +343,8 @@ class MRDoctorController extends Controller
             'city' => ['nullable', 'string', 'max:255'],
             'phone' => ['required', 'string', 'max:50'],
             'email' => ['nullable', 'email', 'max:255'],
+            'birthday' => ['nullable', 'date'],
+            'anniversary' => ['nullable', 'date'],
             'visiting_hours' => ['nullable', 'string', 'max:255'],
             'visiting_days' => ['nullable', 'string', 'max:255'],
             'tier' => ['required', 'in:core,class_a,class_b,class_c'],
@@ -122,6 +357,7 @@ class MRDoctorController extends Controller
         $validated['status'] = $validated['status'] ?? 'active';
 
         $doctor = Doctor::create($validated);
+        SendDoctorCelebrationReminders::sendForDoctor($doctor);
 
         return response()->json([
             'success' => true,
@@ -160,6 +396,8 @@ class MRDoctorController extends Controller
             'city' => ['nullable', 'string', 'max:255'],
             'phone' => ['sometimes', 'required', 'string', 'max:50'],
             'email' => ['nullable', 'email', 'max:255'],
+            'birthday' => ['nullable', 'date'],
+            'anniversary' => ['nullable', 'date'],
             'visiting_hours' => ['nullable', 'string', 'max:255'],
             'visiting_days' => ['nullable', 'string', 'max:255'],
             'tier' => ['sometimes', 'required', 'in:core,class_a,class_b,class_c'],
@@ -169,11 +407,13 @@ class MRDoctorController extends Controller
         ]);
 
         $doctor->update($validated);
+        $freshDoctor = $doctor->fresh();
+        SendDoctorCelebrationReminders::sendForDoctor($freshDoctor);
 
         return response()->json([
             'success' => true,
             'message' => 'Doctor details updated successfully.',
-            'data' => $doctor->fresh(),
+            'data' => $freshDoctor,
         ]);
     }
 

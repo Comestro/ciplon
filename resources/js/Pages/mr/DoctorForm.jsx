@@ -82,6 +82,8 @@ export default function DoctorForm({ mode = 'create', doctorId = null }) {
     city: '',
     phone: '',
     email: '',
+    birthday: '',
+    anniversary: '',
     visiting_hours: '',
     visiting_days: '',
     tier: 'core',
@@ -113,6 +115,8 @@ export default function DoctorForm({ mode = 'create', doctorId = null }) {
               city: doc.city || '',
               phone: doc.phone || '',
               email: doc.email || '',
+              birthday: doc.birthday ? String(doc.birthday).slice(0, 10) : '',
+              anniversary: doc.anniversary ? String(doc.anniversary).slice(0, 10) : '',
               visiting_hours: doc.visiting_hours || '',
               visiting_days: doc.visiting_days || '',
               tier: doc.tier || 'core',
@@ -547,6 +551,45 @@ export default function DoctorForm({ mode = 'create', doctorId = null }) {
                     onChange={handleChange}
                     className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 focus:border-teal-600 focus:bg-white rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600/15 transition-all"
                   />
+                </div>
+              </div>
+
+              {/* Special Dates (Birthday & Anniversary) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    Doctor Birthday
+                  </label>
+                  <input
+                    type="date"
+                    name="birthday"
+                    value={formData.birthday}
+                    onChange={handleChange}
+                    className={`w-full px-3.5 py-2.5 bg-slate-50 border rounded-xl text-xs text-slate-900 focus:outline-none focus:bg-white focus:ring-2 focus:ring-teal-600/15 transition-all ${
+                      errors.birthday ? 'border-rose-400 focus:border-rose-500' : 'border-slate-200 focus:border-teal-600'
+                    }`}
+                  />
+                  {errors.birthday && (
+                    <p className="text-[11px] text-rose-600 mt-1">{errors.birthday[0]}</p>
+                  )}
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    Anniversary Date
+                  </label>
+                  <input
+                    type="date"
+                    name="anniversary"
+                    value={formData.anniversary}
+                    onChange={handleChange}
+                    className={`w-full px-3.5 py-2.5 bg-slate-50 border rounded-xl text-xs text-slate-900 focus:outline-none focus:bg-white focus:ring-2 focus:ring-teal-600/15 transition-all ${
+                      errors.anniversary ? 'border-rose-400 focus:border-rose-500' : 'border-slate-200 focus:border-teal-600'
+                    }`}
+                  />
+                  {errors.anniversary && (
+                    <p className="text-[11px] text-rose-600 mt-1">{errors.anniversary[0]}</p>
+                  )}
                 </div>
               </div>
 

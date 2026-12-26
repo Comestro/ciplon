@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Doctor;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 
 class DoctorSeeder extends Seeder
@@ -22,6 +23,8 @@ class DoctorSeeder extends Seeder
             $mrUsers = collect([$mrUser]);
         }
 
+        $today = Carbon::today();
+
         $sampleDoctors = [
             [
                 'name' => 'Dr. Rajesh Kulkarni',
@@ -33,6 +36,8 @@ class DoctorSeeder extends Seeder
                 'city' => 'Mumbai',
                 'phone' => '+91 98201 12345',
                 'email' => 'dr.kulkarni@lifelineclinic.in',
+                'birthday' => $today->copy()->subYears(45)->format('Y-m-d'),
+                'anniversary' => $today->copy()->addDays(20)->subYears(17)->format('Y-m-d'),
                 'visiting_hours' => '10:00 AM - 01:30 PM, 06:00 PM - 08:30 PM',
                 'visiting_days' => 'Mon - Sat',
                 'tier' => 'class_a',
@@ -50,6 +55,8 @@ class DoctorSeeder extends Seeder
                 'city' => 'Mumbai',
                 'phone' => '+91 98202 23456',
                 'email' => 'sunitamehta.cardio@gmail.com',
+                'birthday' => $today->copy()->addDays(3)->subYears(42)->format('Y-m-d'),
+                'anniversary' => $today->copy()->addDays(45)->subYears(14)->format('Y-m-d'),
                 'visiting_hours' => '11:00 AM - 02:00 PM',
                 'visiting_days' => 'Mon, Wed, Fri',
                 'tier' => 'core',
@@ -67,6 +74,8 @@ class DoctorSeeder extends Seeder
                 'city' => 'Mumbai',
                 'phone' => '+91 98203 34567',
                 'email' => 'dr.singhania@apexmetabolic.org',
+                'birthday' => $today->copy()->addDays(12)->subYears(50)->format('Y-m-d'),
+                'anniversary' => $today->copy()->subYears(18)->format('Y-m-d'),
                 'visiting_hours' => '04:00 PM - 08:00 PM',
                 'visiting_days' => 'Tue, Thu, Sat',
                 'tier' => 'core',
@@ -84,6 +93,8 @@ class DoctorSeeder extends Seeder
                 'city' => 'Mumbai',
                 'phone' => '+91 98204 45678',
                 'email' => 'dr.ananyasen@orthocare.com',
+                'birthday' => $today->copy()->addDays(1)->subYears(36)->format('Y-m-d'),
+                'anniversary' => null,
                 'visiting_hours' => '09:30 AM - 12:30 PM, 05:30 PM - 08:00 PM',
                 'visiting_days' => 'Mon - Fri',
                 'tier' => 'class_a',
@@ -101,6 +112,8 @@ class DoctorSeeder extends Seeder
                 'city' => 'Mumbai',
                 'phone' => '+91 98205 56789',
                 'email' => 'priya.deshmukh@pedicare.in',
+                'birthday' => $today->copy()->addDays(7)->subYears(34)->format('Y-m-d'),
+                'anniversary' => $today->copy()->addDays(2)->subYears(6)->format('Y-m-d'),
                 'visiting_hours' => '10:00 AM - 01:00 PM, 05:00 PM - 07:30 PM',
                 'visiting_days' => 'Mon - Sat',
                 'tier' => 'class_b',
@@ -118,6 +131,8 @@ class DoctorSeeder extends Seeder
                 'city' => 'Mumbai',
                 'phone' => '+91 98206 67890',
                 'email' => 'dr.amitjoshi@citychest.com',
+                'birthday' => $today->copy()->addDays(38)->subYears(41)->format('Y-m-d'),
+                'anniversary' => $today->copy()->addDays(65)->subYears(11)->format('Y-m-d'),
                 'visiting_hours' => '11:30 AM - 02:30 PM',
                 'visiting_days' => 'Mon - Fri',
                 'tier' => 'class_a',
@@ -135,6 +150,8 @@ class DoctorSeeder extends Seeder
                 'city' => 'Mumbai',
                 'phone' => '+91 98207 78901',
                 'email' => 'drneha.agarwal@blossomclinic.com',
+                'birthday' => $today->copy()->addDays(55)->subYears(37)->format('Y-m-d'),
+                'anniversary' => $today->copy()->addDays(5)->subYears(9)->format('Y-m-d'),
                 'visiting_hours' => '04:30 PM - 08:30 PM',
                 'visiting_days' => 'Mon, Tue, Thu, Fri',
                 'tier' => 'class_b',
@@ -152,6 +169,8 @@ class DoctorSeeder extends Seeder
                 'city' => 'Mumbai',
                 'phone' => '+91 98208 89012',
                 'email' => 'harish.nambiar@dermacare.in',
+                'birthday' => $today->copy()->addDays(120)->subYears(48)->format('Y-m-d'),
+                'anniversary' => null,
                 'visiting_hours' => '10:00 AM - 01:00 PM',
                 'visiting_days' => 'Tue - Sat',
                 'tier' => 'class_c',

@@ -53,8 +53,5 @@ createInertiaApp({
       </>
     );
   },
-  progress: {
-    color: '#0d9488',
-    showSpinner: false,
-  },
+  progress: false,
 });

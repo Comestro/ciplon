@@ -383,20 +383,23 @@ export default function Doctors({ initialFilters = {} }) {
                   {/* Card Header */}
                   <div className="p-5 pb-3 space-y-3 flex-1">
                     <div className="flex items-start justify-between gap-2">
-                      <div className="flex items-center gap-3 min-w-0">
+                      <Link
+                        href={`/mr/doctors/${doc.id}`}
+                        className="flex items-center gap-3 min-w-0 flex-1 group/doc"
+                      >
                         {/* Avatar Initials */}
                         <div className="w-10 h-10 rounded-xl bg-slate-900 text-white font-semibold text-xs flex items-center justify-center shrink-0">
                           {doc.name.replace('Dr. ', '').charAt(0)}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <h3 className="text-sm font-semibold text-slate-800 truncate leading-tight">
+                          <h3 className="text-sm font-semibold text-slate-800 group-hover/doc:text-teal-700 transition-colors truncate leading-tight">
                             {doc.name}
                           </h3>
                           {doc.qualification && (
                             <p className="text-[11px] text-slate-400 truncate mt-0.5">{doc.qualification}</p>
                           )}
                         </div>
-                      </div>
+                      </Link>
 
                       {/* Tier Badge */}
                       <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider shrink-0 border ${tierInfo.bg} ${tierInfo.text} ${tierInfo.border}`}>
@@ -452,14 +455,13 @@ export default function Doctors({ initialFilters = {} }) {
                     </div>
 
                     <div className="flex items-center gap-1">
-                      <button
-                        type="button"
-                        onClick={() => setProfileDoctor(doc)}
+                      <Link
+                        href={`/mr/doctors/${doc.id}`}
                         className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-white transition-colors cursor-pointer"
                         title="View Full Profile"
                       >
                         <Eye className="w-4 h-4" />
-                      </button>
+                      </Link>
                       <Link href={`/mr/doctors/${doc.id}/edit`} className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-white transition-colors cursor-pointer" title="Edit Doctor Details"><Edit2 className="w-4 h-4" /></Link>
                       <button
                         type="button"
@@ -497,8 +499,10 @@ export default function Doctors({ initialFilters = {} }) {
                     return (
                       <tr key={doc.id} className="hover:bg-slate-50/60 transition-colors">
                         <td className="py-3.5 px-4 font-bold text-slate-900">
-                          <div>{doc.name}</div>
-                          {doc.qualification && <div className="text-[10px] text-slate-500 font-normal">{doc.qualification}</div>}
+                          <Link href={`/mr/doctors/${doc.id}`} className="block group/doc">
+                            <div className="group-hover/doc:text-teal-700 transition-colors">{doc.name}</div>
+                            {doc.qualification && <div className="text-[10px] text-slate-500 font-normal">{doc.qualification}</div>}
+                          </Link>
                         </td>
                         <td className="py-3.5 px-4">
                           <span className="font-semibold text-slate-800">{doc.specialization}</span>
@@ -522,14 +526,13 @@ export default function Doctors({ initialFilters = {} }) {
                         </td>
                         <td className="py-3.5 px-4 text-right">
                           <div className="flex items-center justify-end gap-1">
-                            <button
-                              type="button"
-                              onClick={() => setProfileDoctor(doc)}
+                            <Link
+                              href={`/mr/doctors/${doc.id}`}
                               className="p-1 text-slate-400 hover:text-slate-900 transition-colors cursor-pointer"
                               title="View"
                             >
                               <Eye className="w-4 h-4" />
-                            </button>
+                            </Link>
                             <Link href={`/mr/doctors/${doc.id}/edit`} className="p-1 text-slate-400 hover:text-slate-900 transition-colors cursor-pointer" title="Edit"><Edit2 className="w-4 h-4" /></Link>
                             <button
                               type="button"
@@ -596,6 +599,18 @@ export default function Doctors({ initialFilters = {} }) {
                 <div className="flex items-center justify-between">
                   <span className="text-slate-500">Visiting Hours:</span>
                   <span className="text-slate-700">{profileDoctor.visiting_hours}</span>
+                </div>
+              )}
+              {profileDoctor.birthday && (
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-500">Birthday:</span>
+                  <span className="font-medium text-pink-700">{String(profileDoctor.birthday).slice(0, 10)}</span>
+                </div>
+              )}
+              {profileDoctor.anniversary && (
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-500">Anniversary:</span>
+                  <span className="font-medium text-rose-700">{String(profileDoctor.anniversary).slice(0, 10)}</span>
                 </div>
               )}
             </div>
