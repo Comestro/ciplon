@@ -79,7 +79,7 @@ function DottedArrow() {
 
 export default function CiplomaxCd3Slide({ boxImageUrl = '/images/diplomax_cd3.png' }) {
   return (
-    <div className="relative w-full min-h-full shrink-0 flex flex-col justify-between overflow-x-clip bg-gradient-to-br from-[#eef6fc] via-white to-[#f6f4fc] select-none">
+    <div className="relative w-full min-h-full flex-1 shrink-0 flex flex-col justify-between overflow-x-clip bg-gradient-to-br from-[#eef6fc] via-white to-[#f6f4fc] select-none">
       {/* Subtle geometric polygonal light facets */}
       <div
         aria-hidden="true"

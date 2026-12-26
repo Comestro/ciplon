@@ -24,6 +24,7 @@ import MRLayout from '../../layouts/MR/MRLayout';
 import ManufacturerTrustProof from '../../components/common/ManufacturerTrustProof';
 import DoctorSearchSelect from '../../components/mr/DoctorSearchSelect';
 import CiplomaxCd3Slide from '../../components/mr/slides/CiplomaxCd3Slide';
+import DiclotrypFortSlide from '../../components/mr/slides/DiclotrypFortSlide';
 import toast from 'react-hot-toast';
 import { resolveProductImageUrl } from '../../utils/media';
 
@@ -139,8 +140,9 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
   const activeProductName = activeSlide?.type === 'product' ? (activeSlide.data?.brand_name || '').toLowerCase() : '';
   const isFullBleedSlide =
     activeSlide?.type === 'product' &&
-    (activeProductName.includes('ciplomax') || activeProductName.includes('diplomax')) &&
-    activeProductName.includes('cd3');
+    (((activeProductName.includes('ciplomax') || activeProductName.includes('diplomax')) &&
+      activeProductName.includes('cd3')) ||
+      activeProductName.includes('diclotryp'));
 
   // Toggle individual product selection
   const handleToggleProduct = (id) => {
@@ -847,6 +849,11 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
 
                   if (isCiplomaxCd3) {
                     return <CiplomaxCd3Slide boxImageUrl={imageUrl} />;
+                  }
+
+                  const isDiclotrypFort = normalizedName.includes('diclotryp');
+                  if (isDiclotrypFort) {
+                    return <DiclotrypFortSlide boxImageUrl={imageUrl} />;
                   }
 
                   return (
