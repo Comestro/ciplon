@@ -8764,6 +8764,378 @@ function ManufacturerTrustProof({ compact = false }) {
 		]
 	});
 }
+// resources/js/components/mr/DoctorSearchSelect.jsx
+var SPECIALTY_OPTIONS$2 = [
+	"General Medicine",
+	"Cardiology",
+	"Diabetology",
+	"Orthopedics",
+	"Pediatrics",
+	"Pulmonology",
+	"Gynecology",
+	"Dermatology",
+	"Neurology",
+	"Gastroenterology",
+	"ENT",
+	"Ophthalmology"
+];
+var INITIAL_QUICK_FORM = {
+	name: "",
+	specialization: "General Medicine",
+	clinic_hospital_name: "",
+	territory: "",
+	phone: "",
+	tier: "class_a",
+	target_frequency_per_month: 2
+};
+function DoctorSearchSelect({ doctors = [], value = "", onChange, onDoctorCreated, placeholder = "Select Doctor...", required = false }) {
+	const [isOpen, setIsOpen] = useState(false);
+	const [query, setQuery] = useState("");
+	const [isQuickCreateOpen, setIsQuickCreateOpen] = useState(false);
+	const [quickForm, setQuickForm] = useState(INITIAL_QUICK_FORM);
+	const [creating, setCreating] = useState(false);
+	const [quickErrors, setQuickErrors] = useState({});
+	const wrapperRef = useRef(null);
+	const searchInputRef = useRef(null);
+	const selectedDoctor = useMemo(() => doctors.find((d) => String(d.id) === String(value)) || null, [doctors, value]);
+	const filteredDoctors = useMemo(() => {
+		const q = query.trim().toLowerCase();
+		if (!q) return doctors;
+		return doctors.filter((d) => d.name?.toLowerCase().includes(q) || d.specialization?.toLowerCase().includes(q) || d.clinic_hospital_name?.toLowerCase().includes(q) || d.territory?.toLowerCase().includes(q) || d.phone?.toLowerCase().includes(q));
+	}, [doctors, query]);
+	useEffect(() => {
+		const handleClickOutside = (event) => {
+			if (wrapperRef.current && !wrapperRef.current.contains(event.target)) setIsOpen(false);
+		};
+		document.addEventListener("mousedown", handleClickOutside);
+		return () => document.removeEventListener("mousedown", handleClickOutside);
+	}, []);
+	useEffect(() => {
+		if (isOpen && searchInputRef.current) searchInputRef.current.focus();
+	}, [isOpen]);
+	const handleSelect = (doc) => {
+		onChange(String(doc.id));
+		setIsOpen(false);
+		setQuery("");
+	};
+	const handleQuickCreateSubmit = async (e) => {
+		e.preventDefault();
+		e.stopPropagation();
+		setCreating(true);
+		setQuickErrors({});
+		try {
+			const res = await axios.post("/api/v1/mr/doctors", quickForm);
+			if (res.data?.success && res.data?.data) {
+				const created = res.data.data;
+				toast.success(`${created.name} added to your directory.`);
+				if (typeof onDoctorCreated === "function") onDoctorCreated(created);
+				onChange(String(created.id));
+				setIsQuickCreateOpen(false);
+				setQuickForm(INITIAL_QUICK_FORM);
+				setIsOpen(false);
+				setQuery("");
+			}
+		} catch (err) {
+			if (err.response?.status === 422 && err.response?.data?.errors) setQuickErrors(err.response.data.errors);
+			else toast.error(err.response?.data?.message || "Could not create doctor.");
+		} finally {
+			setCreating(false);
+		}
+	};
+	return /* @__PURE__ */ jsxs("div", {
+		className: "flex items-center gap-2",
+		ref: wrapperRef,
+		children: [
+			required && /* @__PURE__ */ jsx("input", {
+				type: "text",
+				value: value || "",
+				onChange: () => {},
+				required: true,
+				tabIndex: -1,
+				"aria-hidden": "true",
+				className: "sr-only"
+			}),
+			/* @__PURE__ */ jsxs("div", {
+				className: "relative flex-1 min-w-0",
+				children: [/* @__PURE__ */ jsxs("button", {
+					type: "button",
+					onClick: () => setIsOpen((prev) => !prev),
+					className: "w-full bg-white border border-slate-200/80 hover:border-slate-300 rounded-xl px-3 py-2 text-xs text-left flex items-center justify-between gap-2 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 cursor-pointer",
+					children: [/* @__PURE__ */ jsx("span", {
+						className: `truncate ${selectedDoctor ? "text-slate-900 font-medium" : "text-slate-400"}`,
+						children: selectedDoctor ? `${selectedDoctor.name} (${selectedDoctor.specialization})` : placeholder
+					}), /* @__PURE__ */ jsx(ChevronDown, { className: `w-4 h-4 text-slate-400 shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}` })]
+				}), isOpen && /* @__PURE__ */ jsxs("div", {
+					className: "absolute left-0 right-0 mt-1.5 z-50 bg-white rounded-xl border border-slate-200 shadow-xl overflow-hidden",
+					children: [/* @__PURE__ */ jsx("div", {
+						className: "p-2 border-b border-slate-100 bg-slate-50/70",
+						children: /* @__PURE__ */ jsxs("div", {
+							className: "relative",
+							children: [
+								/* @__PURE__ */ jsx(Search, { className: "w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" }),
+								/* @__PURE__ */ jsx("input", {
+									ref: searchInputRef,
+									type: "text",
+									value: query,
+									onChange: (e) => setQuery(e.target.value),
+									placeholder: "Search name, specialty, clinic...",
+									className: "w-full pl-8 pr-7 py-1.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-slate-400"
+								}),
+								query && /* @__PURE__ */ jsx("button", {
+									type: "button",
+									onClick: () => setQuery(""),
+									className: "absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer",
+									children: /* @__PURE__ */ jsx(X, { className: "w-3 h-3" })
+								})
+							]
+						})
+					}), /* @__PURE__ */ jsx("div", {
+						className: "max-h-52 overflow-y-auto divide-y divide-slate-50",
+						children: filteredDoctors.length === 0 ? /* @__PURE__ */ jsxs("div", {
+							className: "py-5 px-3 text-center space-y-2",
+							children: [/* @__PURE__ */ jsx("p", {
+								className: "text-[11px] text-slate-400",
+								children: "No matching doctors found."
+							}), /* @__PURE__ */ jsxs("button", {
+								type: "button",
+								onClick: () => {
+									setQuickForm((prev) => ({
+										...prev,
+										name: query.trim()
+									}));
+									setIsQuickCreateOpen(true);
+									setIsOpen(false);
+								},
+								className: "inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-medium cursor-pointer",
+								children: [/* @__PURE__ */ jsx(Plus, { className: "w-3 h-3" }), /* @__PURE__ */ jsxs("span", { children: ["Add ", query.trim() ? `"${query.trim()}"` : "New Doctor"] })]
+							})]
+						}) : filteredDoctors.map((doc) => {
+							const isSelected = String(doc.id) === String(value);
+							return /* @__PURE__ */ jsxs("button", {
+								type: "button",
+								onClick: () => handleSelect(doc),
+								className: `w-full px-3 py-2 text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ${isSelected ? "bg-slate-100" : "hover:bg-slate-50"}`,
+								children: [/* @__PURE__ */ jsxs("div", {
+									className: "min-w-0",
+									children: [/* @__PURE__ */ jsx("p", {
+										className: "text-xs font-medium text-slate-900 truncate",
+										children: doc.name
+									}), /* @__PURE__ */ jsxs("p", {
+										className: "text-[10px] text-slate-400 truncate",
+										children: [doc.specialization, doc.clinic_hospital_name ? ` · ${doc.clinic_hospital_name}` : ""]
+									})]
+								}), isSelected && /* @__PURE__ */ jsx(Check, { className: "w-3.5 h-3.5 text-teal-600 shrink-0" })]
+							}, doc.id);
+						})
+					})]
+				})]
+			}),
+			/* @__PURE__ */ jsx("button", {
+				type: "button",
+				onClick: () => {
+					setQuickErrors({});
+					setQuickForm((prev) => ({
+						...INITIAL_QUICK_FORM,
+						name: query.trim() || prev.name
+					}));
+					setIsQuickCreateOpen(true);
+					setIsOpen(false);
+				},
+				title: "Quick add doctor",
+				"aria-label": "Quick add doctor",
+				className: "w-9 h-9 rounded-xl border border-slate-200 bg-white hover:bg-slate-900 hover:border-slate-900 text-slate-600 hover:text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer",
+				children: /* @__PURE__ */ jsx(Plus, { className: "w-4 h-4" })
+			}),
+			isQuickCreateOpen && /* @__PURE__ */ jsx("div", {
+				className: "fixed inset-0 z-[70] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs",
+				onClick: (e) => {
+					if (e.target === e.currentTarget) setIsQuickCreateOpen(false);
+				},
+				children: /* @__PURE__ */ jsxs("div", {
+					className: "bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-md p-5 space-y-4",
+					children: [/* @__PURE__ */ jsxs("div", {
+						className: "flex items-center justify-between",
+						children: [/* @__PURE__ */ jsx("h3", {
+							className: "text-sm font-bold text-slate-900",
+							children: "Quick Add Doctor"
+						}), /* @__PURE__ */ jsx("button", {
+							type: "button",
+							onClick: () => setIsQuickCreateOpen(false),
+							className: "p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer",
+							children: /* @__PURE__ */ jsx(X, { className: "w-4 h-4" })
+						})]
+					}), /* @__PURE__ */ jsxs("form", {
+						onSubmit: handleQuickCreateSubmit,
+						className: "space-y-3 text-xs",
+						children: [
+							/* @__PURE__ */ jsxs("div", { children: [
+								/* @__PURE__ */ jsxs("label", {
+									className: "block font-medium text-slate-700 mb-1",
+									children: ["Doctor Name ", /* @__PURE__ */ jsx("span", {
+										className: "text-rose-500",
+										children: "*"
+									})]
+								}),
+								/* @__PURE__ */ jsx("input", {
+									type: "text",
+									required: true,
+									value: quickForm.name,
+									onChange: (e) => setQuickForm({
+										...quickForm,
+										name: e.target.value
+									}),
+									placeholder: "e.g. Dr. Ramesh Sharma",
+									className: "w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-slate-900"
+								}),
+								quickErrors.name && /* @__PURE__ */ jsx("p", {
+									className: "text-[11px] text-rose-600 mt-0.5",
+									children: quickErrors.name[0]
+								})
+							] }),
+							/* @__PURE__ */ jsxs("div", {
+								className: "grid grid-cols-1 sm:grid-cols-2 gap-2.5",
+								children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("label", {
+									className: "block font-medium text-slate-700 mb-1",
+									children: ["Specialization ", /* @__PURE__ */ jsx("span", {
+										className: "text-rose-500",
+										children: "*"
+									})]
+								}), /* @__PURE__ */ jsx("select", {
+									value: quickForm.specialization,
+									onChange: (e) => setQuickForm({
+										...quickForm,
+										specialization: e.target.value
+									}),
+									className: "w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-slate-900",
+									children: SPECIALTY_OPTIONS$2.map((sp) => /* @__PURE__ */ jsx("option", {
+										value: sp,
+										children: sp
+									}, sp))
+								})] }), /* @__PURE__ */ jsxs("div", { children: [
+									/* @__PURE__ */ jsxs("label", {
+										className: "block font-medium text-slate-700 mb-1",
+										children: ["Phone ", /* @__PURE__ */ jsx("span", {
+											className: "text-rose-500",
+											children: "*"
+										})]
+									}),
+									/* @__PURE__ */ jsx("input", {
+										type: "text",
+										required: true,
+										value: quickForm.phone,
+										onChange: (e) => setQuickForm({
+											...quickForm,
+											phone: e.target.value
+										}),
+										placeholder: "+91 98765 43210",
+										className: "w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-slate-900"
+									}),
+									quickErrors.phone && /* @__PURE__ */ jsx("p", {
+										className: "text-[11px] text-rose-600 mt-0.5",
+										children: quickErrors.phone[0]
+									})
+								] })]
+							}),
+							/* @__PURE__ */ jsxs("div", { children: [
+								/* @__PURE__ */ jsxs("label", {
+									className: "block font-medium text-slate-700 mb-1",
+									children: ["Clinic / Hospital ", /* @__PURE__ */ jsx("span", {
+										className: "text-rose-500",
+										children: "*"
+									})]
+								}),
+								/* @__PURE__ */ jsx("input", {
+									type: "text",
+									required: true,
+									value: quickForm.clinic_hospital_name,
+									onChange: (e) => setQuickForm({
+										...quickForm,
+										clinic_hospital_name: e.target.value
+									}),
+									placeholder: "e.g. City Care Clinic",
+									className: "w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-slate-900"
+								}),
+								quickErrors.clinic_hospital_name && /* @__PURE__ */ jsx("p", {
+									className: "text-[11px] text-rose-600 mt-0.5",
+									children: quickErrors.clinic_hospital_name[0]
+								})
+							] }),
+							/* @__PURE__ */ jsxs("div", {
+								className: "grid grid-cols-1 sm:grid-cols-2 gap-2.5",
+								children: [/* @__PURE__ */ jsxs("div", { children: [
+									/* @__PURE__ */ jsxs("label", {
+										className: "block font-medium text-slate-700 mb-1",
+										children: ["Territory ", /* @__PURE__ */ jsx("span", {
+											className: "text-rose-500",
+											children: "*"
+										})]
+									}),
+									/* @__PURE__ */ jsx("input", {
+										type: "text",
+										required: true,
+										value: quickForm.territory,
+										onChange: (e) => setQuickForm({
+											...quickForm,
+											territory: e.target.value
+										}),
+										placeholder: "e.g. South Zone",
+										className: "w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-slate-900"
+									}),
+									quickErrors.territory && /* @__PURE__ */ jsx("p", {
+										className: "text-[11px] text-rose-600 mt-0.5",
+										children: quickErrors.territory[0]
+									})
+								] }), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
+									className: "block font-medium text-slate-700 mb-1",
+									children: "Tier"
+								}), /* @__PURE__ */ jsxs("select", {
+									value: quickForm.tier,
+									onChange: (e) => setQuickForm({
+										...quickForm,
+										tier: e.target.value
+									}),
+									className: "w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-slate-900",
+									children: [
+										/* @__PURE__ */ jsx("option", {
+											value: "core",
+											children: "Core KOL"
+										}),
+										/* @__PURE__ */ jsx("option", {
+											value: "class_a",
+											children: "Class A"
+										}),
+										/* @__PURE__ */ jsx("option", {
+											value: "class_b",
+											children: "Class B"
+										}),
+										/* @__PURE__ */ jsx("option", {
+											value: "class_c",
+											children: "Class C"
+										})
+									]
+								})] })]
+							}),
+							/* @__PURE__ */ jsxs("div", {
+								className: "flex items-center justify-end gap-2 pt-2 border-t border-slate-100",
+								children: [/* @__PURE__ */ jsx("button", {
+									type: "button",
+									onClick: () => setIsQuickCreateOpen(false),
+									className: "px-3.5 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 font-medium cursor-pointer",
+									children: "Cancel"
+								}), /* @__PURE__ */ jsxs("button", {
+									type: "submit",
+									disabled: creating,
+									className: "inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-60 text-white font-semibold cursor-pointer",
+									children: [creating && /* @__PURE__ */ jsx(Loader2, { className: "w-3.5 h-3.5 animate-spin" }), /* @__PURE__ */ jsx("span", { children: creating ? "Adding..." : "Save & Select" })]
+								})]
+							})
+						]
+					})]
+				})
+			})
+		]
+	});
+}
 // resources/js/Pages/mr/Detailing.jsx
 var Detailing_exports = /* @__PURE__ */ __exportAll({ default: () => Detailing });
 var AKUMS_PROOF_ITEMS = [
@@ -8787,7 +9159,17 @@ var AKUMS_PROOF_ITEMS = [
 	}
 ];
 function Detailing({ products = [], doctors = [], company = {}, greeting = null }) {
+	const [doctorList, setDoctorList] = useState(doctors);
 	const [selectedDoctorId, setSelectedDoctorId] = useState("");
+	useEffect(() => {
+		setDoctorList(doctors);
+	}, [doctors]);
+	const handleDoctorCreated = (newDoctor) => {
+		setDoctorList((prev) => {
+			if (prev.some((d) => String(d.id) === String(newDoctor.id))) return prev;
+			return [...prev, newDoctor].sort((a, b) => a.name.localeCompare(b.name));
+		});
+	};
 	const [orderedProducts, setOrderedProducts] = useState([]);
 	const [selectedProductIds, setSelectedProductIds] = useState(/* @__PURE__ */ new Set());
 	const [categoryFilter, setCategoryFilter] = useState("all");
@@ -8816,7 +9198,7 @@ function Detailing({ products = [], doctors = [], company = {}, greeting = null 
 			setSelectedProductIds(new Set(products.map((p) => p.id)));
 		}
 	}, [products]);
-	const selectedDoctor = doctors.find((d) => String(d.id) === String(selectedDoctorId));
+	const selectedDoctor = doctorList.find((d) => String(d.id) === String(selectedDoctorId));
 	const includedProducts = orderedProducts.filter((p) => selectedProductIds.has(p.id));
 	includedProducts.length;
 	const slides = [
@@ -9019,21 +9401,15 @@ function Detailing({ products = [], doctors = [], company = {}, greeting = null 
 							children: "Sort medicines for doctor, then start presentation."
 						})] }), /* @__PURE__ */ jsxs("div", {
 							className: "flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5",
-							children: [/* @__PURE__ */ jsxs("select", {
-								value: selectedDoctorId,
-								onChange: (e) => setSelectedDoctorId(e.target.value),
-								className: "py-2 px-3 bg-slate-50/50 border border-slate-200/80 rounded-xl text-xs text-slate-800 font-medium focus:outline-none focus:ring-1 focus:ring-slate-900 cursor-pointer",
-								children: [/* @__PURE__ */ jsx("option", {
-									value: "",
-									children: "General Physician"
-								}), doctors.map((doc) => /* @__PURE__ */ jsxs("option", {
-									value: doc.id,
-									children: [
-										doc.name,
-										" ",
-										doc.specialization ? `(${doc.specialization})` : ""
-									]
-								}, doc.id))]
+							children: [/* @__PURE__ */ jsx("div", {
+								className: "w-full sm:w-72",
+								children: /* @__PURE__ */ jsx(DoctorSearchSelect, {
+									doctors: doctorList,
+									value: selectedDoctorId,
+									onChange: setSelectedDoctorId,
+									onDoctorCreated: handleDoctorCreated,
+									placeholder: "General Physician"
+								})
 							}), /* @__PURE__ */ jsxs("button", {
 								type: "button",
 								onClick: handleStartPresentation,
@@ -13447,6 +13823,16 @@ var CALL_TYPES = [
 ];
 function Visits({ schedules = [], metrics = {}, doctors = [], products = [], todayDate = "", filters = {}, initialFilters = {} }) {
 	const [activeView, setActiveView] = useState(filters.view || "planner");
+	const [doctorList, setDoctorList] = useState(doctors);
+	useEffect(() => {
+		setDoctorList(doctors);
+	}, [doctors]);
+	const handleDoctorCreated = (newDoctor) => {
+		setDoctorList((prev) => {
+			if (prev.some((d) => String(d.id) === String(newDoctor.id))) return prev;
+			return [...prev, newDoctor].sort((a, b) => a.name.localeCompare(b.name));
+		});
+	};
 	const [plannerTab, setPlannerTab] = useState(filters.tab || "today");
 	const [actionFilter, setActionFilter] = useState(filters.action_type || "all");
 	const [statusFilter, setStatusFilter] = useState(filters.status || "all");
@@ -14542,32 +14928,17 @@ function Visits({ schedules = [], metrics = {}, doctors = [], products = [], tod
 												})]
 											})]
 										})]
-									}), scheduleForm.contact_mode === "doctor" ? /* @__PURE__ */ jsx("div", { children: /* @__PURE__ */ jsxs("select", {
+									}), scheduleForm.contact_mode === "doctor" ? /* @__PURE__ */ jsx(DoctorSearchSelect, {
+										doctors: doctorList,
 										value: scheduleForm.doctor_id,
-										onChange: (e) => setScheduleForm((prev) => ({
+										onChange: (docId) => setScheduleForm((prev) => ({
 											...prev,
-											doctor_id: e.target.value
+											doctor_id: docId
 										})),
-										className: "w-full bg-white border border-slate-200/80 rounded-xl px-3 py-2 text-xs focus:ring-1 focus:ring-slate-900 focus:border-slate-900 cursor-pointer",
-										required: true,
-										children: [/* @__PURE__ */ jsxs("option", {
-											value: "",
-											children: [
-												"-- Select Doctor from Your List (",
-												doctors.length,
-												" available) --"
-											]
-										}), doctors.map((d) => /* @__PURE__ */ jsxs("option", {
-											value: d.id,
-											children: [
-												d.name,
-												" (",
-												d.specialization,
-												") - ",
-												d.clinic_hospital_name
-											]
-										}, d.id))]
-									}) }) : /* @__PURE__ */ jsxs("div", {
+										onDoctorCreated: handleDoctorCreated,
+										placeholder: `Search & select doctor (${doctorList.length} available)...`,
+										required: true
+									}) : /* @__PURE__ */ jsxs("div", {
 										className: "grid grid-cols-1 sm:grid-cols-2 gap-2",
 										children: [/* @__PURE__ */ jsx("input", {
 											type: "text",
@@ -14852,27 +15223,16 @@ function Visits({ schedules = [], metrics = {}, doctors = [], products = [], tod
 										className: "text-rose-500",
 										children: "*"
 									})]
-								}), /* @__PURE__ */ jsxs("select", {
+								}), /* @__PURE__ */ jsx(DoctorSearchSelect, {
+									doctors: doctorList,
 									value: detailForm.doctor_id,
-									onChange: (e) => setDetailForm({
-										...detailForm,
-										doctor_id: e.target.value
-									}),
-									className: "w-full bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2 text-xs focus:ring-1 focus:ring-slate-900 focus:border-slate-900 cursor-pointer",
-									required: true,
-									children: [/* @__PURE__ */ jsx("option", {
-										value: "",
-										children: "-- Select Doctor --"
-									}), doctors.map((d) => /* @__PURE__ */ jsxs("option", {
-										value: d.id,
-										children: [
-											d.name,
-											" (",
-											d.specialization,
-											") - ",
-											d.clinic_hospital_name
-										]
-									}, d.id))]
+									onChange: (docId) => setDetailForm((prev) => ({
+										...prev,
+										doctor_id: docId
+									})),
+									onDoctorCreated: handleDoctorCreated,
+									placeholder: "Search & select doctor...",
+									required: true
 								})] }),
 								/* @__PURE__ */ jsxs("div", {
 									className: "grid grid-cols-1 sm:grid-cols-3 gap-2.5",

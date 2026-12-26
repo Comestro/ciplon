@@ -36,6 +36,7 @@ import {
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import MRLayout from '../../layouts/MR/MRLayout';
+import DoctorSearchSelect from '../../components/mr/DoctorSearchSelect';
 import SearchBar from '../../components/common/SearchBar';
 
 const CALL_OUTCOMES = [
@@ -81,6 +82,18 @@ export default function Visits({
 }) {
   // Top-level View: 'planner' (Daily Calls & Visits Checklist) vs 'detailing' (Full DCR & Samples History)
   const [activeView, setActiveView] = useState(filters.view || 'planner');
+  const [doctorList, setDoctorList] = useState(doctors);
+
+  useEffect(() => {
+    setDoctorList(doctors);
+  }, [doctors]);
+
+  const handleDoctorCreated = (newDoctor) => {
+    setDoctorList((prev) => {
+      if (prev.some((d) => String(d.id) === String(newDoctor.id))) return prev;
+      return [...prev, newDoctor].sort((a, b) => a.name.localeCompare(b.name));
+    });
+  };
 
   // Planner Tab & Filters
   const [plannerTab, setPlannerTab] = useState(filters.tab || 'today');
@@ -1239,21 +1252,14 @@ export default function Visits({
                   </div>
 
                   {scheduleForm.contact_mode === 'doctor' ? (
-                    <div>
-                      <select
-                        value={scheduleForm.doctor_id}
-                        onChange={(e) => setScheduleForm(prev => ({ ...prev, doctor_id: e.target.value }))}
-                        className="w-full bg-white border border-slate-200/80 rounded-xl px-3 py-2 text-xs focus:ring-1 focus:ring-slate-900 focus:border-slate-900 cursor-pointer"
-                        required
-                      >
-                        <option value="">-- Select Doctor from Your List ({doctors.length} available) --</option>
-                        {doctors.map(d => (
-                          <option key={d.id} value={d.id}>
-                            {d.name} ({d.specialization}) - {d.clinic_hospital_name}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
+                    <DoctorSearchSelect
+                      doctors={doctorList}
+                      value={scheduleForm.doctor_id}
+                      onChange={(docId) => setScheduleForm((prev) => ({ ...prev, doctor_id: docId }))}
+                      onDoctorCreated={handleDoctorCreated}
+                      placeholder={`Search & select doctor (${doctorList.length} available)...`}
+                      required
+                    />
                   ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       <input
@@ -1555,19 +1561,14 @@ export default function Visits({
                   <label className="block font-medium text-slate-700 mb-1">
                     Doctor Detailed <span className="text-rose-500">*</span>
                   </label>
-                  <select
+                  <DoctorSearchSelect
+                    doctors={doctorList}
                     value={detailForm.doctor_id}
-                    onChange={(e) => setDetailForm({ ...detailForm, doctor_id: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2 text-xs focus:ring-1 focus:ring-slate-900 focus:border-slate-900 cursor-pointer"
+                    onChange={(docId) => setDetailForm((prev) => ({ ...prev, doctor_id: docId }))}
+                    onDoctorCreated={handleDoctorCreated}
+                    placeholder="Search & select doctor..."
                     required
-                  >
-                    <option value="">-- Select Doctor --</option>
-                    {doctors.map(d => (
-                      <option key={d.id} value={d.id}>
-                        {d.name} ({d.specialization}) - {d.clinic_hospital_name}
-                      </option>
-                    ))}
-                  </select>
+                  />
                 </div>
 
                 {/* Date & Time & Call Type */}

@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import MRLayout from '../../layouts/MR/MRLayout';
 import ManufacturerTrustProof from '../../components/common/ManufacturerTrustProof';
+import DoctorSearchSelect from '../../components/mr/DoctorSearchSelect';
 import toast from 'react-hot-toast';
 import { resolveProductImageUrl } from '../../utils/media';
 
@@ -48,7 +49,19 @@ const AKUMS_PROOF_ITEMS = [
 
 export default function Detailing({ products = [], doctors = [], company = {}, greeting = null }) {
   // Setup State
+  const [doctorList, setDoctorList] = useState(doctors);
   const [selectedDoctorId, setSelectedDoctorId] = useState('');
+
+  useEffect(() => {
+    setDoctorList(doctors);
+  }, [doctors]);
+
+  const handleDoctorCreated = (newDoctor) => {
+    setDoctorList((prev) => {
+      if (prev.some((d) => String(d.id) === String(newDoctor.id))) return prev;
+      return [...prev, newDoctor].sort((a, b) => a.name.localeCompare(b.name));
+    });
+  };
   const [orderedProducts, setOrderedProducts] = useState([]);
   const [selectedProductIds, setSelectedProductIds] = useState(new Set());
   const [categoryFilter, setCategoryFilter] = useState('all');
@@ -92,7 +105,7 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
   }, [products]);
 
   // Selected Doctor details
-  const selectedDoctor = doctors.find((d) => String(d.id) === String(selectedDoctorId));
+  const selectedDoctor = doctorList.find((d) => String(d.id) === String(selectedDoctorId));
 
   // Products included in the presentation based on selection
   const includedProducts = orderedProducts.filter((p) => selectedProductIds.has(p.id));
@@ -369,18 +382,15 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
             </div>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-              <select
-                value={selectedDoctorId}
-                onChange={(e) => setSelectedDoctorId(e.target.value)}
-                className="py-2 px-3 bg-slate-50/50 border border-slate-200/80 rounded-xl text-xs text-slate-800 font-medium focus:outline-none focus:ring-1 focus:ring-slate-900 cursor-pointer"
-              >
-                <option value="">General Physician</option>
-                {doctors.map((doc) => (
-                  <option key={doc.id} value={doc.id}>
-                    {doc.name} {doc.specialization ? `(${doc.specialization})` : ''}
-                  </option>
-                ))}
-              </select>
+              <div className="w-full sm:w-72">
+                <DoctorSearchSelect
+                  doctors={doctorList}
+                  value={selectedDoctorId}
+                  onChange={setSelectedDoctorId}
+                  onDoctorCreated={handleDoctorCreated}
+                  placeholder="General Physician"
+                />
+              </div>
 
               <button
                 type="button"
