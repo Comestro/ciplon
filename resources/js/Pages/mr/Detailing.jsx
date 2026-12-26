@@ -25,6 +25,7 @@ import ManufacturerTrustProof from '../../components/common/ManufacturerTrustPro
 import DoctorSearchSelect from '../../components/mr/DoctorSearchSelect';
 import CiplomaxCd3Slide from '../../components/mr/slides/CiplomaxCd3Slide';
 import DiclotrypFortSlide from '../../components/mr/slides/DiclotrypFortSlide';
+import ThrotoxGargleSlide from '../../components/mr/slides/ThrotoxGargleSlide';
 import toast from 'react-hot-toast';
 import { resolveProductImageUrl } from '../../utils/media';
 
@@ -142,7 +143,8 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
     activeSlide?.type === 'product' &&
     (((activeProductName.includes('ciplomax') || activeProductName.includes('diplomax')) &&
       activeProductName.includes('cd3')) ||
-      activeProductName.includes('diclotryp'));
+      activeProductName.includes('diclotryp') ||
+      activeProductName.includes('throtox'));
 
   // Toggle individual product selection
   const handleToggleProduct = (id) => {
@@ -854,6 +856,11 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
                   const isDiclotrypFort = normalizedName.includes('diclotryp');
                   if (isDiclotrypFort) {
                     return <DiclotrypFortSlide boxImageUrl={imageUrl} />;
+                  }
+
+                  const isThrotoxGargle = normalizedName.includes('throtox');
+                  if (isThrotoxGargle) {
+                    return <ThrotoxGargleSlide boxImageUrl={imageUrl} />;
                   }
 
                   return (

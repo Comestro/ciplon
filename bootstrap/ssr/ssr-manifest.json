@@ -68,6 +68,7 @@
   "resources/js/components/mr/DoctorSearchSelect.jsx": [],
   "resources/js/components/mr/slides/CiplomaxCd3Slide.jsx": [],
   "resources/js/components/mr/slides/DiclotrypFortSlide.jsx": [],
+  "resources/js/components/mr/slides/ThrotoxGargleSlide.jsx": [],
   "resources/js/layouts/AdminLayout.jsx": [],
   "resources/js/layouts/MR/MRHeader.jsx": [],
   "resources/js/layouts/MR/MRLayout.jsx": [],
