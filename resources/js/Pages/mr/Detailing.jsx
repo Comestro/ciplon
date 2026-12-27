@@ -89,7 +89,11 @@ const CORPORATE_SLIDES = [
 export default function Detailing({ products = [], doctors = [], company = {}, greeting = null }) {
   // Setup State
   const [doctorList, setDoctorList] = useState(doctors);
-  const [selectedDoctorId, setSelectedDoctorId] = useState('');
+  const [selectedDoctorId, setSelectedDoctorId] = useState(() => {
+    if (typeof window === 'undefined') return '';
+    const params = new URLSearchParams(window.location.search);
+    return params.get('doctor_id') || '';
+  });
 
   useEffect(() => {
     setDoctorList(doctors);
@@ -683,15 +687,15 @@ export default function Detailing({ products = [], doctors = [], company = {}, g
               {/* SLIDE 1: TIME-BASED DOCTOR GREETING                           */}
               {/* ------------------------------------------------------------- */}
               {slides[currentSlideIndex].type === 'greeting' && (
-                <div className="py-12 sm:py-20 text-center space-y-5 max-w-5xl mx-auto">
-                  <p className="text-2xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-[0.22em] text-[#c59324]">
+                <div className="py-12 sm:py-20 text-center space-y-4 max-w-6xl mx-auto px-4">
+                  <p className="text-xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-[0.22em] text-[#c59324]">
                     {timeGreeting}
                   </p>
-                  <h1 className="text-5xl sm:text-7xl lg:text-8xl xl:text-9xl font-extrabold text-[#0c2340] tracking-tight leading-none">
+                  <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-[#0c2340] tracking-tight leading-tight sm:whitespace-nowrap">
                     {selectedDoctor ? `${selectedDoctor.name}` : 'Doctor'}!
                   </h1>
                   {selectedDoctor?.specialization && (
-                    <p className="text-base sm:text-xl lg:text-2xl font-medium text-slate-500 pt-2">
+                    <p className="text-sm sm:text-lg lg:text-xl font-medium text-slate-500 pt-1">
                       {selectedDoctor.specialization}
                       {selectedDoctor.clinic_hospital_name ? ` • ${selectedDoctor.clinic_hospital_name}` : ''}
                     </p>

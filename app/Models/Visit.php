@@ -7,10 +7,11 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Visit extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     protected $fillable = [
         'user_id',
@@ -22,6 +23,10 @@ class Visit extends Model
         'products_detailed',
         'doctor_feedback',
         'samples_given',
+        'detailing_items',
+        'input_gifts',
+        'no_pob',
+        'no_input',
         'remarks',
         'next_visit_date',
     ];
@@ -30,6 +35,10 @@ class Visit extends Model
         'visit_date' => 'date:Y-m-d',
         'next_visit_date' => 'date:Y-m-d',
         'products_detailed' => 'array',
+        'detailing_items' => 'array',
+        'input_gifts' => 'array',
+        'no_pob' => 'boolean',
+        'no_input' => 'boolean',
     ];
 
     public function representative(): BelongsTo

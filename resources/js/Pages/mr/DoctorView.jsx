@@ -18,6 +18,7 @@ import {
   CheckCircle2,
   FileText,
   Target,
+  Presentation,
 } from 'lucide-react';
 import MRLayout from '../../layouts/MR/MRLayout';
 
@@ -148,6 +149,13 @@ export default function DoctorView({
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
+            <Link
+              href={`/mr/detailing?doctor_id=${doctor.id}`}
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-medium transition-colors"
+            >
+              <Presentation className="w-3.5 h-3.5" />
+              <span>Slides</span>
+            </Link>
             {doctor.phone && (
               <a
                 href={`tel:${doctor.phone.replace(/\s+/g, '')}`}

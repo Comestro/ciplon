@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EnquiryController;
+use App\Http\Controllers\Admin\GiftController;
 use App\Http\Controllers\Admin\MRTrackingController as AdminMRTrackingController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\RoleController;
@@ -14,6 +15,7 @@ use App\Http\Controllers\CompanyPageController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MR\MRDashboardController;
 use App\Http\Controllers\MR\MRDetailingController;
+use App\Http\Controllers\MR\MRDetailingPobController;
 use App\Http\Controllers\MR\MRDoctorController;
 use App\Http\Controllers\MR\MRProductController;
 use App\Http\Controllers\MR\MRScheduleController;
@@ -119,6 +121,12 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::patch('/enquiries/{enquiry}/status', [EnquiryController::class, 'updateStatus'])->name('enquiries.status');
     Route::delete('/enquiries/{enquiry}', [EnquiryController::class, 'destroy'])->name('enquiries.destroy');
 
+    // Gifts / Promotional Inputs CRUD
+    Route::get('/gifts', [GiftController::class, 'index'])->name('gifts.index');
+    Route::post('/gifts', [GiftController::class, 'store'])->name('gifts.store');
+    Route::put('/gifts/{gift}', [GiftController::class, 'update'])->name('gifts.update');
+    Route::delete('/gifts/{gift}', [GiftController::class, 'destroy'])->name('gifts.destroy');
+
     // Settings
     Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
     Route::post('/settings', [SettingController::class, 'update'])->name('settings.update');
@@ -147,14 +155,22 @@ Route::middleware(['auth', 'mr'])->prefix('mr')->name('mr.')->group(function () 
     Route::get('/doctors/{id}/edit', [MRDoctorController::class, 'edit'])->whereNumber('id')->name('doctors.edit');
     Route::get('/celebrations', [MRDoctorController::class, 'celebrations'])->name('celebrations');
     Route::get('/visits', [MRVisitController::class, 'show'])->name('visits');
+    Route::get('/visits/create', [MRVisitController::class, 'create'])->name('visits.create');
+    Route::get('/visits/{schedule}/edit', [MRVisitController::class, 'edit'])->whereNumber('schedule')->name('visits.edit');
+    Route::get('/detailing-pob', [MRDetailingPobController::class, 'create'])->name('detailing-pob.create');
+    Route::post('/detailing-pob', [MRDetailingPobController::class, 'store'])->name('detailing-pob.store');
+    Route::get('/detailing-pob/{visit}/edit', [MRDetailingPobController::class, 'edit'])->name('detailing-pob.edit');
+    Route::put('/detailing-pob/{visit}', [MRDetailingPobController::class, 'update'])->name('detailing-pob.update');
     Route::get('/products', [MRProductController::class, 'show'])->name('products');
 
     // Calls & Visits Planner / Scheduler
     Route::get('/schedule', fn () => redirect('/mr/visits?view=planner'))->name('schedule');
     Route::get('/follow-ups', fn () => redirect('/mr/visits?view=planner'))->name('followups');
     Route::post('/schedule', [MRScheduleController::class, 'store'])->name('schedule.store');
+    Route::put('/schedule/{schedule}', [MRScheduleController::class, 'update'])->whereNumber('schedule')->name('schedule.update');
     Route::match(['put', 'patch', 'post'], '/schedule/{schedule}/status', [MRScheduleController::class, 'updateStatus'])->name('schedule.status');
     Route::delete('/schedule/{schedule}', [MRScheduleController::class, 'destroy'])->name('schedule.destroy');
+    Route::post('/schedule/{id}/restore', [MRScheduleController::class, 'restore'])->whereNumber('id')->name('schedule.restore');
     Route::get('/detailing', [MRDetailingController::class, 'show'])->name('detailing');
 
     // Real-Time GPS Tracking & Route Sync

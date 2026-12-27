@@ -26,7 +26,8 @@ import {
   Handshake,
   Percent,
   UserCheck,
-  FileText
+  FileText,
+  Gift
 } from 'lucide-react';
 
 export default function AdminSidebar({ isOpen, onClose }) {
@@ -119,6 +120,12 @@ export default function AdminSidebar({ isOpen, onClose }) {
           icon: FolderTree,
           permission: 'categories.view',
           active: currentPath === '/admin/category' || currentPath === '/admin/categories',
+        },
+        {
+          name: 'Gifts & Inputs',
+          path: '/admin/gifts',
+          icon: Gift,
+          active: isParentActive('/admin/gifts'),
         },
       ],
     },

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Doctor;
 use App\Models\MRSchedule;
 use App\Models\Product;
+use App\Models\User;
 use App\Models\Visit;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
@@ -32,6 +33,12 @@ class MRVisitController extends Controller
         $query = MRSchedule::where('user_id', $userId)
             ->with(['doctor:id,name,specialization,clinic_hospital_name,phone,city,tier,visiting_hours']);
 
+        if ($tab === 'all' && $statusFilter === 'all') {
+            $query->withTrashed();
+        } elseif ($statusFilter === 'deleted') {
+            $query->onlyTrashed();
+        }
+
         // Tab Filter
         if ($tab === 'today') {
             $query->whereDate('scheduled_date', $today);
@@ -47,7 +54,7 @@ class MRVisitController extends Controller
         }
 
         // Status Filter
-        if ($statusFilter !== 'all') {
+        if ($statusFilter !== 'all' && $statusFilter !== 'deleted') {
             $query->where('status', $statusFilter);
         }
 
@@ -127,17 +134,134 @@ class MRVisitController extends Controller
     }
 
     /**
+     * Render the full-screen step-by-step Create Visit / Call wizard page.
+     */
+    public function create(Request $request): Response
+    {
+        $userId = $request->user()->id;
+        $today = Carbon::today()->toDateString();
+
+        $lastVisitDates = Visit::forUser($userId)
+            ->where('status', 'completed')
+            ->selectRaw('doctor_id, MAX(visit_date) as last_visited_at')
+            ->groupBy('doctor_id')
+            ->pluck('last_visited_at', 'doctor_id');
+
+        $doctors = Doctor::where('user_id', $userId)
+            ->where('status', 'active')
+            ->select('id', 'name', 'qualification', 'specialization', 'clinic_hospital_name', 'territory', 'city', 'phone', 'visiting_hours', 'tier')
+            ->orderBy('name')
+            ->get()
+            ->map(function (Doctor $doctor) use ($lastVisitDates) {
+                return [
+                    ...$doctor->toArray(),
+                    'last_visited_at' => $lastVisitDates->get($doctor->id),
+                ];
+            })
+            ->values();
+
+        $colleagues = User::where('id', '!=', $userId)
+            ->select('id', 'name', 'role', 'email')
+            ->orderBy('name')
+            ->get();
+
+        return Inertia::render('mr/VisitCreate', [
+            'doctors' => $doctors,
+            'colleagues' => $colleagues,
+            'todayDate' => $today,
+            'initialActionType' => in_array($request->query('action_type'), ['call', 'visit'], true)
+                ? $request->query('action_type')
+                : null,
+        ]);
+    }
+
+    /**
+     * Render the full-screen Edit Visit / Call page.
+     */
+    public function edit(Request $request, MRSchedule $schedule): Response
+    {
+        if ($schedule->user_id !== $request->user()->id) {
+            abort(403);
+        }
+
+        $userId = $request->user()->id;
+        $today = Carbon::today()->toDateString();
+
+        $lastVisitDates = Visit::forUser($userId)
+            ->where('status', 'completed')
+            ->selectRaw('doctor_id, MAX(visit_date) as last_visited_at')
+            ->groupBy('doctor_id')
+            ->pluck('last_visited_at', 'doctor_id');
+
+        $doctors = Doctor::where('user_id', $userId)
+            ->where('status', 'active')
+            ->select('id', 'name', 'qualification', 'specialization', 'clinic_hospital_name', 'territory', 'city', 'phone', 'visiting_hours', 'tier')
+            ->orderBy('name')
+            ->get()
+            ->map(function (Doctor $doctor) use ($lastVisitDates) {
+                return [
+                    ...$doctor->toArray(),
+                    'last_visited_at' => $lastVisitDates->get($doctor->id),
+                ];
+            })
+            ->values();
+
+        $colleagues = User::where('id', '!=', $userId)
+            ->select('id', 'name', 'role', 'email')
+            ->orderBy('name')
+            ->get();
+
+        $schedule->load('doctor:id,name,qualification,specialization,clinic_hospital_name,territory,city,phone,visiting_hours,tier');
+
+        return Inertia::render('mr/VisitCreate', [
+            'doctors' => $doctors,
+            'colleagues' => $colleagues,
+            'todayDate' => $today,
+            'initialActionType' => $schedule->action_type,
+            'schedule' => [
+                'id' => $schedule->id,
+                'doctor_id' => $schedule->doctor_id,
+                'custom_contact_name' => $schedule->custom_contact_name,
+                'contact_type' => $schedule->contact_type,
+                'action_type' => $schedule->action_type,
+                'scheduled_date' => $schedule->scheduled_date?->format('Y-m-d'),
+                'priority' => $schedule->priority,
+                'purpose' => $schedule->purpose,
+                'notes' => $schedule->notes,
+                'work_with' => $schedule->work_with ?? [],
+                'status' => $schedule->status,
+                'outcome_note' => $schedule->outcome_note,
+                'doctor' => $schedule->doctor ? [
+                    ...$schedule->doctor->toArray(),
+                    'last_visited_at' => $lastVisitDates->get($schedule->doctor->id),
+                ] : null,
+            ],
+        ]);
+    }
+
+    /**
      * API: List visits for the authenticated MR with filters.
      */
     public function index(Request $request): JsonResponse
     {
         $userId = $request->user()->id;
 
+        $statusFilter = $request->query('status');
+        $dateFilter = $request->query('date');
+
         $query = Visit::forUser($userId)
             ->with(['doctor:id,name,qualification,specialization,clinic_hospital_name,territory,tier,phone'])
-            ->filterByStatus($request->query('status'))
-            ->filterByDate($request->query('date'))
+            ->filterByDate($dateFilter)
             ->filterByDoctor($request->query('doctor_id'));
+
+        if ($statusFilter === 'deleted') {
+            $query->onlyTrashed();
+        } else {
+            if (blank($statusFilter) || $statusFilter === 'all') {
+                $query->withTrashed();
+            }
+            $query->filterByStatus($statusFilter);
+        }
 
         if ($request->filled('search')) {
             $term = trim($request->query('search'));
@@ -263,7 +387,7 @@ class MRVisitController extends Controller
     }
 
     /**
-     * API: Delete / cancel a visit record.
+     * API: Soft-delete a visit record.
      */
     public function destroy(Request $request, int $id): JsonResponse
     {
@@ -272,7 +396,22 @@ class MRVisitController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Visit record removed successfully.',
+            'message' => 'Visit moved to deleted.',
+        ]);
+    }
+
+    /**
+     * API: Restore a soft-deleted visit record.
+     */
+    public function restore(Request $request, int $id): JsonResponse
+    {
+        $visit = Visit::withTrashed()->forUser($request->user()->id)->findOrFail($id);
+        $visit->restore();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Visit record restored successfully.',
+            'data' => $visit,
         ]);
     }
 }

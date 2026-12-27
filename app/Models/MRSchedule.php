@@ -5,10 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class MRSchedule extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     protected $table = 'mr_schedules';
 
@@ -22,6 +23,7 @@ class MRSchedule extends Model
         'priority',
         'purpose',
         'notes',
+        'work_with',
         'status',
         'completed_at',
         'outcome_note',
@@ -31,6 +33,7 @@ class MRSchedule extends Model
     protected $casts = [
         'scheduled_date' => 'date',
         'completed_at' => 'datetime',
+        'work_with' => 'array',
     ];
 
     public function user(): BelongsTo

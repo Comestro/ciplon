@@ -30,6 +30,12 @@ class MRScheduleController extends Controller
         $query = MRSchedule::where('user_id', $userId)
             ->with(['doctor:id,name,specialization,clinic_hospital_name,phone,city,tier,visiting_hours']);
 
+        if ($tab === 'all' && $statusFilter === 'all') {
+            $query->withTrashed();
+        } elseif ($statusFilter === 'deleted') {
+            $query->onlyTrashed();
+        }
+
         // Apply Tab Filter
         if ($tab === 'today') {
             $query->whereDate('scheduled_date', $today);
@@ -45,7 +51,7 @@ class MRScheduleController extends Controller
         }
 
         // Status Filter
-        if ($statusFilter !== 'all') {
+        if ($statusFilter !== 'all' && $statusFilter !== 'deleted') {
             $query->where('status', $statusFilter);
         }
 
@@ -132,6 +138,9 @@ class MRScheduleController extends Controller
             'priority' => ['required', 'string', 'in:high,normal,low'],
             'purpose' => ['required', 'string', 'max:500'],
             'notes' => ['nullable', 'string'],
+            'work_with' => ['nullable', 'array'],
+            'work_with.*' => ['integer', 'exists:users,id'],
+            'redirect_to' => ['nullable', 'string'],
         ]);
 
         if (empty($validated['doctor_id']) && empty($validated['custom_contact_name'])) {
@@ -140,7 +149,7 @@ class MRScheduleController extends Controller
             ]);
         }
 
-        $request->user()->mrSchedules()->create([
+        $schedule = $request->user()->mrSchedules()->create([
             'doctor_id' => $validated['doctor_id'] ?? null,
             'custom_contact_name' => $validated['custom_contact_name'] ?? null,
             'contact_type' => $validated['contact_type'],
@@ -149,10 +158,20 @@ class MRScheduleController extends Controller
             'priority' => $validated['priority'],
             'purpose' => $validated['purpose'],
             'notes' => $validated['notes'] ?? null,
+            'work_with' => $validated['work_with'] ?? null,
             'status' => 'pending',
         ]);
 
         $label = $validated['action_type'] === 'call' ? 'Call' : 'Visit';
+
+        if (($validated['redirect_to'] ?? null) === 'detailing-pob' && $schedule->doctor_id) {
+            return redirect("/mr/detailing-pob?doctor_id={$schedule->doctor_id}&schedule_id={$schedule->id}")
+                ->with('success', "{$label} created. Log Detailing / POB below.");
+        }
+
+        if (! empty($validated['redirect_to']) && str_starts_with($validated['redirect_to'], '/mr/')) {
+            return redirect($validated['redirect_to'])->with('success', "{$label} created successfully.");
+        }
 
         return redirect()->back()->with('success', "{$label} scheduled successfully.");
     }
@@ -197,7 +216,66 @@ class MRScheduleController extends Controller
     }
 
     /**
-     * Delete a scheduled call or visit.
+     * Update an existing planned or logged call/visit.
+     */
+    public function update(Request $request, MRSchedule $schedule): RedirectResponse
+    {
+        if ($schedule->user_id !== $request->user()->id) {
+            abort(403);
+        }
+
+        $validated = $request->validate([
+            'doctor_id' => ['nullable', 'exists:doctors,id'],
+            'custom_contact_name' => ['nullable', 'string', 'max:255'],
+            'contact_type' => ['required', 'string', 'in:doctor,chemist,hospital,stockist'],
+            'action_type' => ['required', 'string', 'in:visit,call'],
+            'scheduled_date' => ['required', 'date'],
+            'priority' => ['required', 'string', 'in:high,normal,low'],
+            'purpose' => ['required', 'string', 'max:500'],
+            'notes' => ['nullable', 'string'],
+            'work_with' => ['nullable', 'array'],
+            'work_with.*' => ['integer', 'exists:users,id'],
+            'status' => ['nullable', 'string', 'in:pending,completed,missed,rescheduled'],
+            'outcome_note' => ['nullable', 'string', 'max:1000'],
+        ]);
+
+        if (empty($validated['doctor_id']) && empty($validated['custom_contact_name'])) {
+            return redirect()->back()->withErrors([
+                'doctor_id' => 'Please select a registered doctor or enter a custom contact name.',
+            ]);
+        }
+
+        $updates = [
+            'doctor_id' => $validated['contact_type'] === 'doctor' ? ($validated['doctor_id'] ?? null) : null,
+            'custom_contact_name' => $validated['contact_type'] === 'doctor' ? null : ($validated['custom_contact_name'] ?? null),
+            'contact_type' => $validated['contact_type'],
+            'action_type' => $validated['action_type'],
+            'scheduled_date' => $validated['scheduled_date'],
+            'priority' => $validated['priority'],
+            'purpose' => $validated['purpose'],
+            'notes' => $validated['notes'] ?? null,
+            'work_with' => $validated['work_with'] ?? null,
+            'outcome_note' => array_key_exists('outcome_note', $validated) ? $validated['outcome_note'] : $schedule->outcome_note,
+        ];
+
+        if (! empty($validated['status'])) {
+            $updates['status'] = $validated['status'];
+            if ($validated['status'] === 'completed' && ! $schedule->completed_at) {
+                $updates['completed_at'] = now();
+            } elseif ($validated['status'] === 'pending') {
+                $updates['completed_at'] = null;
+            }
+        }
+
+        $schedule->update($updates);
+
+        $label = $validated['action_type'] === 'call' ? 'Call' : 'Visit';
+
+        return redirect('/mr/visits?view=planner')->with('success', "{$label} updated successfully.");
+    }
+
+    /**
+     * Soft-delete a scheduled call or visit.
      */
     public function destroy(Request $request, MRSchedule $schedule): RedirectResponse
     {
@@ -207,6 +285,22 @@ class MRScheduleController extends Controller
 
         $schedule->delete();
 
-        return redirect()->back()->with('success', 'Scheduled item removed.');
+        return redirect()->back()->with('success', 'Item moved to deleted. View it under the All tab or Deleted filter.');
+    }
+
+    /**
+     * Restore a soft-deleted scheduled call or visit.
+     */
+    public function restore(Request $request, int $id): RedirectResponse
+    {
+        $schedule = MRSchedule::withTrashed()->findOrFail($id);
+
+        if ($schedule->user_id !== $request->user()->id) {
+            abort(403);
+        }
+
+        $schedule->restore();
+
+        return redirect()->back()->with('success', 'Item restored successfully.');
     }
 }

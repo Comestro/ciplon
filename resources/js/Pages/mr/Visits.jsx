@@ -18,7 +18,8 @@ import {
   ChevronRight, 
   Building2, 
   Stethoscope, 
-  Pill, 
+  Pill,
+  Presentation, 
   FileText, 
   Trash2, 
   RefreshCw, 
@@ -180,8 +181,13 @@ export default function Visits({
   // Client-side filtering for Planner
   const filteredSchedules = useMemo(() => {
     return schedules.filter(item => {
+      const isDeleted = Boolean(item.deleted_at);
       if (actionFilter !== 'all' && item.action_type !== actionFilter) return false;
-      if (statusFilter !== 'all' && item.status !== statusFilter) return false;
+      if (statusFilter === 'deleted') {
+        if (!isDeleted) return false;
+      } else if (statusFilter !== 'all') {
+        if (isDeleted || item.status !== statusFilter) return false;
+      }
       if (plannerSearch.trim()) {
         const q = plannerSearch.toLowerCase();
         const docName = item.doctor?.name?.toLowerCase() || '';
@@ -207,6 +213,21 @@ export default function Visits({
       search: plannerSearch,
       view: 'planner'
     }, { preserveState: true, preserveScroll: true });
+  };
+
+  // Planner Status Filter Change (fetch from server when toggling deleted view)
+  const handleStatusFilterChange = (newStatus) => {
+    const prevStatus = statusFilter;
+    setStatusFilter(newStatus);
+    if (newStatus === 'deleted' || prevStatus === 'deleted' || (newStatus === 'all' && plannerTab === 'all')) {
+      router.get('/mr/visits', {
+        tab: plannerTab,
+        action_type: actionFilter,
+        status: newStatus,
+        search: plannerSearch,
+        view: 'planner'
+      }, { preserveState: true, preserveScroll: true });
+    }
   };
 
   // Open Outcome Modal
@@ -257,12 +278,20 @@ export default function Visits({
     });
   };
 
-  // Delete Planner item
+  // Soft-delete Planner item
   const handlePlannerDelete = (scheduleId) => {
-    if (!confirm('Are you sure you want to remove this item from your schedule?')) return;
+    if (!confirm('Move this item to deleted? You can view or restore it under the All tab or Deleted filter.')) return;
     router.delete(`/mr/schedule/${scheduleId}`, {
       preserveScroll: true,
       onError: () => toast.error('Failed to remove item.')
+    });
+  };
+
+  // Restore soft-deleted Planner item
+  const handlePlannerRestore = (scheduleId) => {
+    router.post(`/mr/schedule/${scheduleId}/restore`, {}, {
+      preserveScroll: true,
+      onError: () => toast.error('Failed to restore item.')
     });
   };
 
@@ -367,17 +396,30 @@ export default function Visits({
     }
   };
 
-  // Delete Detailing Log
+  // Soft-delete Detailing Log
   const handleDeleteDetailing = async (visitId) => {
-    if (!confirm('Are you sure you want to delete this detailing log?')) return;
+    if (!confirm('Move this detailing log to deleted? You can view or restore it under All Status or Deleted filter.')) return;
     try {
       const res = await axios.delete(`/api/v1/mr/visits/${visitId}`);
       if (res.data?.success) {
-        toast.success('Detailing log removed.');
+        toast.success('Detailing log moved to deleted.');
         fetchDetailingVisits();
       }
     } catch {
       toast.error('Failed to remove log.');
+    }
+  };
+
+  // Restore soft-deleted Detailing Log
+  const handleRestoreDetailing = async (visitId) => {
+    try {
+      const res = await axios.post(`/api/v1/mr/visits/${visitId}/restore`);
+      if (res.data?.success) {
+        toast.success('Detailing log restored.');
+        fetchDetailingVisits();
+      }
+    } catch {
+      toast.error('Failed to restore log.');
     }
   };
 
@@ -403,177 +445,70 @@ export default function Visits({
     <MRLayout title="Visits & Daily Planner">
       <div className="space-y-6">
 
-        {/* Unified Top Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200/80">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">
-              <CalendarClock className="w-4 h-4 text-slate-700" />
-              <span>Field Operations</span>
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
-                {todayDate ? new Date(todayDate).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) : 'Today'}
-              </span>
-            </div>
-            <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-800">
-              Visits & Daily Planner
-            </h1>
-            <p className="text-xs text-slate-500 font-normal mt-0.5">
-              Plan scheduled calls and clinic visits, check off completed interactions, and record product detailing logs.
-            </p>
-          </div>
-
-          {/* Primary Action Button according to active view */}
-          <div className="flex items-center gap-2.5 shrink-0">
-            {activeView === 'planner' ? (
-              <button
-                type="button"
-                onClick={() => setIsScheduleModalOpen(true)}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium transition-colors cursor-pointer"
-              >
-                <Plus className="w-4 h-4 stroke-[2]" />
-                <span>Schedule Call or Visit</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => openDetailingModal()}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium transition-colors cursor-pointer"
-              >
-                <Plus className="w-4 h-4 stroke-[2]" />
-                <span>Log Detailing & Samples</span>
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* Top-Level Segmented Mode Switcher */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-2 rounded-2xl border border-slate-200/80">
-          <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl w-full sm:w-auto">
+        {/* Minimal Top Bar: View Toggle + Inline Count + Primary Action */}
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex items-center gap-1 p-1 bg-slate-200/70 rounded-xl">
             <button
               type="button"
               onClick={() => setActiveView('planner')}
-              className={`flex items-center justify-center gap-2 px-4 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                 activeView === 'planner'
                   ? 'bg-white text-slate-900 font-semibold shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900 font-normal'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              <CalendarClock className={`w-3.5 h-3.5 ${activeView === 'planner' ? 'text-slate-900 stroke-[2]' : 'text-slate-400'}`} />
-              <span>Daily Calls & Planner</span>
-              <span className={`text-[10px] px-1.5 py-0.2 rounded-md font-semibold ${
-                activeView === 'planner' ? 'bg-slate-100 text-slate-800' : 'bg-slate-200/70 text-slate-600'
-              }`}>
-                {metrics.today_total || 0} Today
+              <span>Planner</span>
+              <span className="text-[10px] text-slate-400">
+                {metrics.today_completed || 0}/{metrics.today_total || 0}
               </span>
             </button>
 
             <button
               type="button"
               onClick={() => setActiveView('detailing')}
-              className={`flex items-center justify-center gap-2 px-4 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                 activeView === 'detailing'
                   ? 'bg-white text-slate-900 font-semibold shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900 font-normal'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              <Stethoscope className={`w-3.5 h-3.5 ${activeView === 'detailing' ? 'text-slate-900 stroke-[2]' : 'text-slate-400'}`} />
-              <span>Detailing & Sample Logs</span>
-              <span className={`text-[10px] px-1.5 py-0.2 rounded-md font-semibold ${
-                activeView === 'detailing' ? 'bg-slate-100 text-slate-800' : 'bg-slate-200/70 text-slate-600'
-              }`}>
-                DCR Logs
-              </span>
+              <span>DCR Logs</span>
             </button>
           </div>
 
-          <div className="text-[11px] text-slate-400 px-2 flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-            <span>
-              {activeView === 'planner' 
-                ? 'Check off calls & visits as you complete them on the road' 
-                : 'Clinical detailing history and physician sample disbursements'}
-            </span>
+          <div className="flex items-center gap-3">
+            {activeView === 'planner' && (
+              <span className="hidden sm:inline text-xs text-slate-400">
+                {metrics.today_visits || 0} visits · {metrics.today_calls || 0} calls
+              </span>
+            )}
+
+            {activeView === 'planner' ? (
+              <Link
+                href="/mr/visits/create"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5 stroke-[2.2]" />
+                <span>New Visit / Call</span>
+              </Link>
+            ) : (
+              <Link
+                href="/mr/detailing-pob"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5 stroke-[2.2]" />
+                <span>Log Detailing</span>
+              </Link>
+            )}
           </div>
         </div>
 
         {/* VIEW 1: DAILY CALLS & PLANNER */}
         {activeView === 'planner' && (
-          <div className="space-y-6">
-            
-            {/* Today's Execution Gauge & Counters */}
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              {/* Main Gauge Card */}
-              <div className="md:col-span-2 bg-slate-900 text-white p-5 rounded-2xl border border-slate-800 relative overflow-hidden flex flex-col justify-between">
-                <div className="relative z-10">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-medium text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-                      <TrendingUp className="w-3.5 h-3.5 text-emerald-400" /> Today's Execution Rate
-                    </span>
-                    <span className="text-xs font-semibold bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded-full border border-emerald-500/30">
-                      {metrics.today_completed || 0} of {metrics.today_total || 0} Done
-                    </span>
-                  </div>
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-3xl font-extrabold tracking-tight">{metrics.completion_rate || 0}%</span>
-                    <span className="text-xs text-slate-400 font-normal">
-                      {metrics.today_pending > 0 
-                        ? `${metrics.today_pending} action${metrics.today_pending > 1 ? 's' : ''} remaining today`
-                        : (metrics.today_total > 0 ? 'All scheduled items completed! Great work!' : 'No items scheduled for today yet')}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="relative z-10 mt-4">
-                  <div className="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden p-0.5 border border-slate-700">
-                    <div 
-                      className="h-full bg-emerald-500 rounded-full transition-all duration-500"
-                      style={{ width: `${Math.min(100, Math.max(metrics.completion_rate || 0, metrics.today_total === 0 ? 0 : 5))}%` }}
-                    />
-                  </div>
-                </div>
-
-                <div className="absolute -right-6 -bottom-8 w-32 h-32 rounded-full bg-emerald-500/5 pointer-events-none" />
-              </div>
-
-              {/* Planned Visits Card */}
-              <div className="bg-white p-5 rounded-2xl border border-slate-200/80 flex items-center justify-between">
-                <div>
-                  <span className="text-xs font-medium text-slate-500 block">
-                    Clinic Visits Planned
-                  </span>
-                  <span className="text-2xl font-semibold text-slate-800 mt-1 block">
-                    {metrics.today_visits || 0}
-                  </span>
-                  <span className="text-[11px] text-slate-400 font-normal flex items-center gap-1 mt-0.5">
-                    <MapPin className="w-3 h-3 text-slate-400" /> In-person clinic visits
-                  </span>
-                </div>
-                <div className="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
-                  <Stethoscope className="w-4 h-4 stroke-[2]" />
-                </div>
-              </div>
-
-              {/* Planned Calls Card */}
-              <div className="bg-white p-5 rounded-2xl border border-slate-200/80 flex items-center justify-between">
-                <div>
-                  <span className="text-xs font-medium text-slate-500 block">
-                    Phone Calls Planned
-                  </span>
-                  <span className="text-2xl font-semibold text-slate-800 mt-1 block">
-                    {metrics.today_calls || 0}
-                  </span>
-                  <span className="text-[11px] text-slate-400 font-normal flex items-center gap-1 mt-0.5">
-                    <PhoneCall className="w-3 h-3 text-slate-400" /> Telephonic reminders
-                  </span>
-                </div>
-                <div className="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
-                  <Phone className="w-4 h-4 stroke-[2]" />
-                </div>
-              </div>
-            </div>
-
+          <div className="space-y-3">
             {/* Sub-Tabs & Filter Bar */}
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-4 space-y-3">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="bg-white rounded-xl border border-slate-200/80 p-2.5 sm:p-3 space-y-2">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
                 
                 {/* View Sub-Tabs */}
                 <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl w-full md:w-auto overflow-x-auto">
@@ -686,13 +621,14 @@ export default function Visits({
                   </span>
                   <select
                     value={statusFilter}
-                    onChange={(e) => setStatusFilter(e.target.value)}
+                    onChange={(e) => handleStatusFilterChange(e.target.value)}
                     className="bg-slate-50 border border-slate-200/80 text-slate-700 text-xs rounded-xl px-2.5 py-1 focus:outline-hidden focus:ring-1 focus:ring-slate-900 focus:border-slate-900 cursor-pointer"
                   >
                     <option value="all">All Status</option>
                     <option value="pending">Pending</option>
                     <option value="completed">Completed</option>
                     <option value="missed">Missed</option>
+                    <option value="deleted">Deleted</option>
                   </select>
                 </div>
               </div>
@@ -711,21 +647,21 @@ export default function Visits({
                       ? 'No items match your active filters. Try clearing filters or searching for something else.'
                       : `You have no calls or visits planned in the '${plannerTab}' view.`}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => setIsScheduleModalOpen(true)}
+                  <Link
+                    href="/mr/visits/create"
                     className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-medium hover:bg-slate-800 transition-colors cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5 stroke-[2]" />
                     <span>Add Today's Call or Visit</span>
-                  </button>
+                  </Link>
                 </div>
               ) : (
                 filteredSchedules.map((item) => {
                   const isCall = item.action_type === 'call';
-                  const isCompleted = item.status === 'completed';
-                  const isPending = item.status === 'pending';
-                  const isMissed = item.status === 'missed';
+                  const isDeleted = Boolean(item.deleted_at);
+                  const isCompleted = !isDeleted && item.status === 'completed';
+                  const isPending = !isDeleted && item.status === 'pending';
+                  const isMissed = !isDeleted && item.status === 'missed';
 
                   const doctor = item.doctor;
                   const displayName = doctor ? doctor.name : item.custom_contact_name;
@@ -737,140 +673,143 @@ export default function Visits({
                   return (
                     <div 
                       key={item.id}
-                      className={`bg-white rounded-2xl border transition-colors p-4 sm:p-5 ${
-                        isCompleted 
-                          ? 'border-emerald-200 bg-emerald-50/20' 
-                          : isMissed 
-                            ? 'border-rose-200 bg-rose-50/20'
-                            : 'border-slate-200/80 hover:border-slate-300'
+                      className={`bg-white rounded-xl border transition-colors p-3.5 sm:px-4 sm:py-3.5 ${
+                        isDeleted
+                          ? 'border-slate-200/70 bg-slate-50/70 opacity-75'
+                          : isCompleted 
+                            ? 'border-emerald-200/90 bg-emerald-50/15' 
+                            : isMissed 
+                              ? 'border-rose-200/90 bg-rose-50/15'
+                              : 'border-slate-200/80 hover:border-slate-300'
                       }`}
                     >
-                      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                         
                         {/* Left Details */}
-                        <div className="flex items-start gap-3.5 min-w-0 flex-1">
-                          <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                        <div className="flex items-start gap-3 min-w-0 flex-1">
+                          <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${
                             isCompleted
-                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-100'
+                              ? 'bg-emerald-50 text-emerald-700'
                               : isCall
-                                ? 'bg-sky-50 text-sky-700 border border-sky-100'
-                                : 'bg-slate-100 text-slate-700 border border-slate-200/60'
+                                ? 'bg-sky-50 text-sky-700'
+                                : 'bg-teal-50 text-teal-700'
                           }`}>
                             {isCompleted ? (
                               <CheckCheck className="w-4 h-4 stroke-[2]" />
                             ) : isCall ? (
                               <PhoneCall className="w-4 h-4 stroke-[2]" />
                             ) : (
-                              <MapPin className="w-4 h-4 stroke-[2]" />
+                              <Stethoscope className="w-4 h-4 stroke-[2]" />
                             )}
                           </div>
 
                           <div className="min-w-0 flex-1">
-                            <div className="flex flex-wrap items-center gap-2 mb-1">
-                              <span className={`text-[10px] uppercase font-semibold px-2 py-0.5 rounded-md ${
-                                isCall 
-                                  ? 'bg-sky-50 text-sky-700 border border-sky-100' 
-                                  : 'bg-slate-100 text-slate-700 border border-slate-200/70'
-                              }`}>
-                                {isCall ? 'Phone Call' : 'Clinic Visit'}
-                              </span>
-
-                              {item.priority === 'high' && (
-                                <span className="text-[10px] uppercase font-semibold px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-100">
-                                  High Priority
-                                </span>
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              {doctor ? (
+                                <Link
+                                  href={`/mr/doctors/${doctor.id}`}
+                                  className="text-sm font-semibold text-slate-900 hover:text-teal-700 transition-colors truncate"
+                                >
+                                  {displayName}
+                                </Link>
+                              ) : (
+                                <h4 className="text-sm font-semibold text-slate-900 truncate">
+                                  {displayName}
+                                </h4>
                               )}
 
-                              <span className="inline-flex items-center gap-1 text-[11px] text-slate-500 font-normal bg-slate-50 px-2 py-0.5 rounded-md border border-slate-100">
-                                <Calendar className="w-3 h-3 text-slate-400" />
-                                <span>{new Date(item.scheduled_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+                              <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-md ${
+                                isCall 
+                                  ? 'bg-sky-50 text-sky-700' 
+                                  : 'bg-teal-50 text-teal-700'
+                              }`}>
+                                {isCall ? 'Call' : 'Visit'}
                               </span>
 
                               {isCompleted && (
-                                <span className="inline-flex items-center gap-1 text-[10px] uppercase font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-100">
-                                  <Check className="w-3 h-3 stroke-[2.5]" /> Completed
+                                <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700">
+                                  <Check className="w-3 h-3 stroke-[2.5]" /> Done
                                 </span>
                               )}
+
                               {isMissed && (
-                                <span className="text-[10px] uppercase font-semibold px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-100">
+                                <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-rose-50 text-rose-700">
                                   Missed
                                 </span>
                               )}
-                            </div>
 
-                            <div className="flex items-center gap-2">
-                              <h4 className="text-sm font-semibold text-slate-800 truncate">
-                                {displayName}
-                              </h4>
-                              {doctor?.tier && (
-                                <span className="text-[9px] uppercase font-semibold px-1.5 py-0.2 bg-slate-100 text-slate-700 border border-slate-200 rounded">
-                                  {doctor.tier}
+                              {isDeleted && (
+                                <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-slate-200 text-slate-700">
+                                  Deleted
+                                </span>
+                              )}
+
+                              {item.priority === 'high' && (
+                                <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-rose-50 text-rose-700">
+                                  High
                                 </span>
                               )}
                             </div>
-                            <p className="text-xs text-slate-400 truncate mt-0.5 font-normal">
+
+                            <p className="text-xs text-slate-500 truncate mt-0.5">
                               {subtitle}
+                              <span className="text-slate-300 mx-1.5">·</span>
+                              <span className="text-slate-400">
+                                {new Date(item.scheduled_date).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })}
+                              </span>
                             </p>
 
-                            {/* Purpose & Agenda */}
-                            <div className="mt-2.5 bg-slate-50 rounded-xl p-2.5 border border-slate-100 text-xs">
-                              <div className="flex items-start gap-1.5">
-                                <FileText className="w-3.5 h-3.5 text-slate-500 shrink-0 mt-0.5" />
-                                <div className="min-w-0 flex-1">
-                                  <span className="font-semibold text-slate-700">Purpose: </span>
-                                  <span className="text-slate-600 font-normal">{item.purpose}</span>
-                                </div>
-                              </div>
-                              {item.notes && (
-                                <p className="text-[11px] text-slate-400 mt-1 pl-5 italic">
-                                  Note: {item.notes}
-                                </p>
-                              )}
-                            </div>
+                            {(item.purpose || item.notes) && (
+                              <p className="text-xs text-slate-600 mt-1 line-clamp-2">
+                                {item.purpose}
+                                {item.notes ? <span className="text-slate-400"> — {item.notes}</span> : null}
+                              </p>
+                            )}
 
                             {/* Outcome note display */}
                             {isCompleted && item.outcome_note && (
-                              <div className="mt-2 bg-emerald-50/80 border border-emerald-100 rounded-xl p-2.5 text-xs text-emerald-900 flex items-start gap-2">
-                                <MessageSquare className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
-                                <div>
-                                  <span className="font-semibold text-emerald-900">Outcome: </span>
-                                  <span className="font-normal">{item.outcome_note}</span>
-                                  {item.completed_at && (
-                                    <span className="text-[10px] text-emerald-700 block mt-0.5">
-                                      Logged at {new Date(item.completed_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                                    </span>
-                                  )}
-                                </div>
-                              </div>
+                              <p className="mt-1.5 inline-flex items-start gap-1.5 text-xs text-emerald-800 bg-emerald-50/80 px-2.5 py-1 rounded-lg">
+                                <MessageSquare className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                                <span>{item.outcome_note}</span>
+                              </p>
                             )}
                           </div>
                         </div>
 
-                        {/* Right Action Buttons */}
-                        <div className="flex flex-wrap lg:flex-col items-end gap-2 shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-100">
-                          
-                          {/* When Pending: Mark Called/Visited + Call now */}
+                        {/* Right Action Buttons (simplified for quick field use) */}
+                        <div className="flex flex-wrap items-center gap-1.5 shrink-0 pt-2.5 lg:pt-0 border-t lg:border-t-0 border-slate-100">
                           {isPending && (
-                            <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
-                              {phone && (
-                                <a
-                                  href={`tel:${phone}`}
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200/80 bg-white text-slate-700 hover:bg-slate-50 text-xs font-medium transition-colors cursor-pointer"
-                                  title={`Dial ${phone}`}
-                                >
-                                  <Phone className="w-3.5 h-3.5 text-sky-600" />
-                                  <span>Call {phone}</span>
-                                </a>
-                              )}
-
+                            <>
                               <button
                                 type="button"
                                 onClick={() => openOutcomeModal(item)}
-                                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium text-white bg-slate-900 hover:bg-slate-800 transition-colors cursor-pointer"
+                                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 h-8 px-3.5 rounded-lg text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 transition-colors cursor-pointer"
                               >
-                                <Check className="w-3.5 h-3.5 stroke-[2]" />
-                                <span>{isCall ? 'Mark as Called' : 'Mark as Visited'}</span>
+                                <Check className="w-3.5 h-3.5 stroke-[2.2]" />
+                                <span>{isCall ? 'Done Call' : 'Done Visit'}</span>
                               </button>
+
+                              {doctor && (
+                                <Link
+                                  href={`/mr/detailing?doctor_id=${doctor.id}`}
+                                  className="inline-flex items-center justify-center gap-1 h-8 px-2.5 rounded-lg border border-teal-200 bg-teal-50/70 text-teal-800 hover:bg-teal-100 text-xs font-medium transition-colors"
+                                  title="Show E-Detailing Slides"
+                                >
+                                  <Presentation className="w-3.5 h-3.5" />
+                                  <span>Slides</span>
+                                </Link>
+                              )}
+
+                              {phone && (
+                                <a
+                                  href={`tel:${phone.replace(/\s+/g, '')}`}
+                                  className="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white text-sky-600 hover:bg-sky-50 transition-colors"
+                                  title={`Call ${phone}`}
+                                  aria-label={`Call ${phone}`}
+                                >
+                                  <Phone className="w-3.5 h-3.5" />
+                                </a>
+                              )}
 
                               <button
                                 type="button"
@@ -878,64 +817,92 @@ export default function Visits({
                                   setRescheduleItem(item);
                                   setRescheduleDate(item.scheduled_date);
                                 }}
-                                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+                                className="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-slate-200/80 text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-colors cursor-pointer"
                                 title="Reschedule"
+                                aria-label="Reschedule"
                               >
-                                <RotateCcw className="w-4 h-4" />
+                                <RotateCcw className="w-3.5 h-3.5" />
                               </button>
+
+                              <Link
+                                href={`/mr/visits/${item.id}/edit`}
+                                className="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-slate-200/80 text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-colors"
+                                title="Edit"
+                                aria-label="Edit"
+                              >
+                                <Edit2 className="w-3.5 h-3.5" />
+                              </Link>
 
                               <button
                                 type="button"
                                 onClick={() => handlePlannerDelete(item.id)}
-                                className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                                className="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-slate-200/80 text-slate-400 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50 transition-colors cursor-pointer"
                                 title="Delete"
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </button>
-                            </div>
-                          )}
-
-                          {/* If Visit and doctor, fast link to Log In-Chamber Detailing & Samples */}
-                          {!isCall && doctor && (
-                            <button
-                              type="button"
-                              onClick={() => openDetailingModal(String(doctor.id))}
-                              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200/80 cursor-pointer mt-1 transition-colors"
-                            >
-                              <Pill className="w-3.5 h-3.5 text-slate-500" />
-                              <span>Log Detailing & Samples</span>
-                              <ChevronRight className="w-3 h-3 text-slate-400" />
-                            </button>
-                          )}
-
-                          {/* When Completed: Edit outcome or Reopen */}
-                          {isCompleted && (
-                            <div className="flex items-center gap-2">
-                              <button
-                                type="button"
-                                onClick={() => openOutcomeModal(item)}
-                                className="text-[11px] font-medium text-emerald-800 hover:text-emerald-950 underline cursor-pointer"
-                              >
-                                Edit Outcome
-                              </button>
-                              <span className="text-slate-300">•</span>
-                              <button
-                                type="button"
-                                onClick={() => handlePlannerStatusUpdate(item.id, 'pending')}
-                                className="text-[11px] font-medium text-slate-500 hover:text-slate-800 cursor-pointer"
-                              >
-                                Reopen
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => handlePlannerDelete(item.id)}
-                                className="p-1 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50 ml-1 cursor-pointer"
+                                aria-label="Delete"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
-                            </div>
+                            </>
                           )}
 
+                          {isCompleted && (
+                            <>
+                              {doctor && (
+                                <Link
+                                  href={
+                                    item.visit_id
+                                      ? `/mr/detailing-pob/${item.visit_id}/edit`
+                                      : `/mr/detailing-pob?doctor_id=${doctor.id}&schedule_id=${item.id}`
+                                  }
+                                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-lg border border-slate-200 bg-white text-slate-800 hover:bg-slate-50 text-xs font-semibold transition-colors cursor-pointer"
+                                >
+                                  <Pill className="w-3.5 h-3.5 text-teal-600" />
+                                  <span>{item.visit_id ? 'View / Edit POB' : 'Add POB'}</span>
+                                </Link>
+                              )}
+
+                              {doctor && (
+                                <Link
+                                  href={`/mr/detailing?doctor_id=${doctor.id}`}
+                                  className="inline-flex items-center justify-center gap-1 h-8 px-2.5 rounded-lg border border-teal-200 bg-teal-50/70 text-teal-800 hover:bg-teal-100 text-xs font-medium transition-colors"
+                                  title="Show E-Detailing Slides"
+                                >
+                                  <Presentation className="w-3.5 h-3.5" />
+                                  <span>Slides</span>
+                                </Link>
+                              )}
+
+                              <Link
+                                href={`/mr/visits/${item.id}/edit`}
+                                className="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-slate-200/80 text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-colors"
+                                title="Edit"
+                                aria-label="Edit"
+                              >
+                                <Edit2 className="w-3.5 h-3.5" />
+                              </Link>
+
+                              <button
+                                type="button"
+                                onClick={() => handlePlannerDelete(item.id)}
+                                className="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-slate-200/80 text-slate-400 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50 transition-colors cursor-pointer"
+                                title="Delete"
+                                aria-label="Delete"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </>
+                          )}
+
+                          {isDeleted && (
+                            <button
+                              type="button"
+                              onClick={() => handlePlannerRestore(item.id)}
+                              className="inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 text-xs font-semibold transition-colors cursor-pointer"
+                            >
+                              <RotateCcw className="w-3.5 h-3.5" />
+                              <span>Restore</span>
+                            </button>
+                          )}
                         </div>
 
                       </div>
@@ -993,6 +960,7 @@ export default function Visits({
                     <option value="all">All Status</option>
                     <option value="completed">Completed Calls</option>
                     <option value="scheduled">Scheduled</option>
+                    <option value="deleted">Deleted</option>
                   </select>
                 </div>
               </div>
@@ -1026,11 +994,16 @@ export default function Visits({
               <div className="space-y-3">
                 {visits.map((v) => {
                   const doc = v.doctor;
+                  const isVisitDeleted = Boolean(v.deleted_at);
                   const feedbackObj = FEEDBACK_OPTIONS.find(f => f.value === v.doctor_feedback);
                   return (
                     <div 
                       key={v.id}
-                      className="bg-white rounded-2xl border border-slate-200/80 hover:border-slate-300 p-4 sm:p-5 transition-colors"
+                      className={`rounded-2xl border p-4 sm:p-5 transition-colors ${
+                        isVisitDeleted
+                          ? 'bg-slate-50/70 border-slate-200/70 opacity-75'
+                          : 'bg-white border-slate-200/80 hover:border-slate-300'
+                      }`}
                     >
                       <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
                         
@@ -1046,9 +1019,15 @@ export default function Visits({
                                 {v.call_type?.replace('_', ' ')?.toUpperCase() || 'ROUTINE DETAILING'}
                               </span>
 
-                              <span className="text-[10px] uppercase font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-100">
-                                {v.status?.toUpperCase() || 'COMPLETED'}
-                              </span>
+                              {isVisitDeleted ? (
+                                <span className="text-[10px] uppercase font-semibold px-2 py-0.5 rounded-md bg-slate-200 text-slate-700">
+                                  DELETED
+                                </span>
+                              ) : (
+                                <span className="text-[10px] uppercase font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-100">
+                                  {v.status?.toUpperCase() || 'COMPLETED'}
+                                </span>
+                              )}
 
                               <span className="inline-flex items-center gap-1 text-[11px] text-slate-500 font-normal bg-slate-50 px-2 py-0.5 rounded-md border border-slate-100">
                                 <Calendar className="w-3 h-3 text-slate-400" />
@@ -1082,6 +1061,38 @@ export default function Visits({
                                   <span key={idx} className="inline-flex items-center gap-1 text-[10px] font-medium bg-slate-100 text-slate-700 border border-slate-200/80 px-2 py-0.5 rounded-md">
                                     <Pill className="w-2.5 h-2.5 text-slate-500" />
                                     <span>{prod}</span>
+                                  </span>
+                                ))}
+                              </div>
+                            )}
+
+                            {/* Structured Detailing / POB Items */}
+                            {Array.isArray(v.detailing_items) && v.detailing_items.length > 0 && (
+                              <div className="mt-2.5 flex flex-wrap gap-1.5">
+                                {v.detailing_items.map((item, idx) => (
+                                  <span
+                                    key={idx}
+                                    className="inline-flex items-center gap-1.5 text-[11px] bg-teal-50/70 text-slate-800 border border-teal-200/70 px-2 py-0.5 rounded-lg"
+                                  >
+                                    <span className="font-semibold">{item.brand_name}</span>
+                                    <span className="text-[10px] text-slate-500">
+                                      S:{item.sample_qty || 0} P:{item.pob_qty || 0} RX:{item.rx_qty || 0}
+                                    </span>
+                                  </span>
+                                ))}
+                              </div>
+                            )}
+
+                            {/* Gifts / Inputs Provided */}
+                            {Array.isArray(v.input_gifts) && v.input_gifts.length > 0 && (
+                              <div className="mt-2 flex flex-wrap gap-1.5">
+                                {v.input_gifts.map((g, idx) => (
+                                  <span
+                                    key={idx}
+                                    className="inline-flex items-center gap-1 text-[10px] font-medium bg-violet-50 text-violet-800 border border-violet-200/70 px-2 py-0.5 rounded-full"
+                                  >
+                                    <Gift className="w-2.5 h-2.5" />
+                                    <span>{g.name} ×{g.qty}</span>
                                   </span>
                                 ))}
                               </div>
@@ -1124,38 +1135,35 @@ export default function Visits({
 
                         {/* Actions */}
                         <div className="flex items-center gap-2 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setEditingVisit(v);
-                              setDetailForm({
-                                doctor_id: String(v.doctor_id),
-                                visit_date: v.visit_date,
-                                visit_time: v.visit_time || '11:00 AM',
-                                call_type: v.call_type || 'routine_detailing',
-                                status: v.status || 'completed',
-                                products_detailed: v.products_detailed || [],
-                                doctor_feedback: v.doctor_feedback || 'regular_prescriber',
-                                samples_given: v.samples_given || '',
-                                remarks: v.remarks || '',
-                                next_visit_date: v.next_visit_date || ''
-                              });
-                              setDetailModalOpen(true);
-                            }}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 border border-slate-200 cursor-pointer"
-                          >
-                            <Edit2 className="w-3.5 h-3.5" />
-                            <span>Edit Log</span>
-                          </button>
+                          {isVisitDeleted ? (
+                            <button
+                              type="button"
+                              onClick={() => handleRestoreDetailing(v.id)}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 bg-white border border-slate-300 cursor-pointer"
+                            >
+                              <RotateCcw className="w-3.5 h-3.5" />
+                              <span>Restore</span>
+                            </button>
+                          ) : (
+                            <>
+                              <Link
+                                href={`/mr/detailing-pob/${v.id}/edit`}
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 border border-slate-200 cursor-pointer"
+                              >
+                                <Edit2 className="w-3.5 h-3.5" />
+                                <span>View / Edit</span>
+                              </Link>
 
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteDetailing(v.id)}
-                            className="p-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 border border-slate-200 cursor-pointer"
-                            title="Delete"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteDetailing(v.id)}
+                                className="p-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 border border-slate-200 cursor-pointer"
+                                title="Delete"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            </>
+                          )}
                         </div>
 
                       </div>
@@ -1453,23 +1461,54 @@ export default function Visits({
                   />
                 </div>
 
-                <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
-                  <button
-                    type="button"
-                    onClick={() => setOutcomeModalSchedule(null)}
-                    className="px-3.5 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100 text-xs font-medium cursor-pointer"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="button"
-                    disabled={isPlannerSubmitting}
-                    onClick={() => handlePlannerStatusUpdate(outcomeModalSchedule.id, 'completed', outcomeNote)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium transition-colors cursor-pointer disabled:opacity-50"
-                  >
-                    <Check className="w-4 h-4 stroke-[2]" />
-                    <span>Confirm Completion</span>
-                  </button>
+                <div className="pt-2 border-t border-slate-100 space-y-2">
+                  {outcomeModalSchedule.doctor_id && !outcomeModalSchedule.visit_id ? (
+                    <>
+                      <button
+                        type="button"
+                        disabled={isPlannerSubmitting}
+                        onClick={() => {
+                          const docId = outcomeModalSchedule.doctor_id;
+                          const schId = outcomeModalSchedule.id;
+                          setIsPlannerSubmitting(true);
+                          router.put(
+                            `/mr/schedule/${schId}/status`,
+                            { status: 'completed', outcome_note: outcomeNote },
+                            {
+                              preserveScroll: false,
+                              onSuccess: () => {
+                                setOutcomeModalSchedule(null);
+                                router.visit(`/mr/detailing-pob?doctor_id=${docId}&schedule_id=${schId}`);
+                              },
+                              onFinish: () => setIsPlannerSubmitting(false),
+                            }
+                          );
+                        }}
+                        className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
+                      >
+                        <Pill className="w-3.5 h-3.5" />
+                        <span>Complete &amp; Log Detailing / POB</span>
+                      </button>
+                      <button
+                        type="button"
+                        disabled={isPlannerSubmitting}
+                        onClick={() => handlePlannerStatusUpdate(outcomeModalSchedule.id, 'completed', outcomeNote)}
+                        className="w-full py-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 text-xs font-medium transition-colors cursor-pointer disabled:opacity-50"
+                      >
+                        Skip POB &amp; just mark done
+                      </button>
+                    </>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={isPlannerSubmitting}
+                      onClick={() => handlePlannerStatusUpdate(outcomeModalSchedule.id, 'completed', outcomeNote)}
+                      className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
+                    >
+                      <Check className="w-4 h-4 stroke-[2]" />
+                      <span>Confirm Completion</span>
+                    </button>
+                  )}
                 </div>
               </div>
             </div>

@@ -53,6 +53,7 @@ Route::middleware(['auth:sanctum', 'mr'])->prefix('v1/mr')->group(function () {
     Route::get('/visits/{id}', [MRVisitController::class, 'showVisit']);
     Route::put('/visits/{id}', [MRVisitController::class, 'update']);
     Route::delete('/visits/{id}', [MRVisitController::class, 'destroy']);
+    Route::post('/visits/{id}/restore', [MRVisitController::class, 'restore']);
     Route::get('/products', [MRProductController::class, 'index']);
     Route::get('/products/{id}', [MRProductController::class, 'showProduct']);
     Route::get('/corporate-slides', [MRProductController::class, 'corporateSlides']);

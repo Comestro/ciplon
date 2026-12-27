@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { usePage, router } from '@inertiajs/react';
+import { usePage, router, Link } from '@inertiajs/react';
 import { 
   ShoppingBag, 
   Plus, 
@@ -245,6 +245,13 @@ export default function PobOrder({
           </div>
 
           <div className="flex items-center gap-2.5">
+            <Link
+              href="/mr/detailing-pob"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors cursor-pointer"
+            >
+              <Stethoscope className="w-4 h-4 text-teal-600" />
+              <span>Detailing / POB</span>
+            </Link>
             <button
               type="button"
               onClick={openBookModal}
