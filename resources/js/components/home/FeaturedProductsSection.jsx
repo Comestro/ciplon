@@ -90,11 +90,11 @@ export default function FeaturedProductsSection({ products = [], onOpenEnquiryMo
                 </div>
 
                 {/* Compact Product Visual */}
-                <div className="w-full h-28 sm:h-40 flex items-center justify-center p-2 my-1.5 bg-gradient-to-b from-slate-50/50 via-white to-slate-50/30 rounded-xl relative overflow-hidden">
+                <div className="w-full h-28 sm:h-40 flex items-center justify-center p-2 my-1.5 bg-white rounded-xl relative overflow-hidden">
                   <img
                     src={item.image}
                     alt={item.name}
-                    className="max-h-full max-w-full object-contain filter drop-shadow-sm transition-transform duration-300 group-hover:scale-105"
+                    className="max-h-full max-w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>
 

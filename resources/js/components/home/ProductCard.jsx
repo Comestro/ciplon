@@ -50,14 +50,14 @@ export default function ProductCard({ product }) {
           </div>
         )}
 
-        <div className="relative w-full h-28 sm:h-40 bg-gradient-to-b from-slate-50/50 via-white to-slate-50/30 rounded-xl flex items-center justify-center p-2 my-1.5 overflow-hidden">
+        <div className="relative w-full h-28 sm:h-40 bg-white rounded-xl flex items-center justify-center p-2 my-1.5 overflow-hidden">
           {imageUrl && !imgError ? (
             <img
               src={imageUrl}
               alt={brandName}
               onError={() => setImgError(true)}
               loading="lazy"
-              className="max-h-full max-w-full object-contain filter drop-shadow-sm group-hover:scale-105 transition-transform duration-300"
+              className="max-h-full max-w-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300"
             />
           ) : (
             <div className="w-11 h-11 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-[#c59324] group-hover:scale-105 transition-transform duration-200">

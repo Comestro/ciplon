@@ -220,7 +220,7 @@ export default function ProductDetailsPage({ product, relatedProducts: initialRe
                   <img
                     src={images[selectedImageIndex]}
                     alt={brandName}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="w-full h-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
                     onError={(e) => {
                       e.currentTarget.style.display = 'none';
                     }}
@@ -249,7 +249,7 @@ export default function ProductDetailsPage({ product, relatedProducts: initialRe
                           : 'border border-slate-200/80 bg-slate-50 hover:bg-white'
                       }`}
                     >
-                      <img src={imgUrl} alt="" className="w-full h-full object-contain rounded-lg" />
+                      <img src={imgUrl} alt="" className="w-full h-full object-contain mix-blend-multiply rounded-lg" />
                     </button>
                   ))}
                 </div>
